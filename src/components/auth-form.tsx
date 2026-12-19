@@ -1,0 +1,53 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { backend, friendlyError } from "@/lib/backend";
+
+export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
+  const router = useRouter();
+  const params = useSearchParams();
+  const fromGuest = params.get("from") === "guest";
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(form: FormData) {
+    setError(null);
+    const email = String(form.get("email") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+    const name = String(form.get("name") ?? "").trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Enter a valid email address.");
+    if (password.length < 8) return setError("Use a password of at least 8 characters.");
+    setBusy(true);
+    const res = mode === "signup"
+      ? await backend().auth.signUp.email({ email, password, name: name || email.split("@")[0] })
+      : await backend().auth.signIn.email({ email, password });
+    setBusy(false);
+    if (res.error) return setError(friendlyError(res.error as { code?: string }));
+    router.replace(fromGuest ? "/dashboard?import=guest" : "/dashboard");
+  }
+
+  return (
+    <form action={submit} className="space-y-4" noValidate>
+      {fromGuest ? <p className="rounded-md bg-accent p-3 text-sm text-accent-foreground">Your guest draft will be offered for import after you {mode === "signup" ? "create your account" : "sign in"}.</p> : null}
+      {mode === "signup" ? (
+        <div className="space-y-1"><label htmlFor="name" className="text-sm font-medium">Name</label><Input id="name" name="name" autoComplete="name" /></div>
+      ) : null}
+      <div className="space-y-1"><label htmlFor="email" className="text-sm font-medium">Email</label><Input id="email" name="email" type="email" autoComplete="email" required /></div>
+      <div className="space-y-1">
+        <label htmlFor="password" className="text-sm font-medium">Password</label>
+        <Input id="password" name="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} required />
+        {mode === "signup" ? <p className="text-xs text-muted-foreground">At least 8 characters.</p> : null}
+      </div>
+      {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+      <Button type="submit" className="w-full" size="lg" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : null}{mode === "signup" ? "Create account" : "Sign in"}</Button>
+      <p className="text-center text-sm text-muted-foreground">
+        {mode === "signup" ? <>Have an account? <Link className="underline" href={`/signin${fromGuest ? "?from=guest" : ""}`}>Sign in</Link></> : <>New here? <Link className="underline" href={`/signup${fromGuest ? "?from=guest" : ""}`}>Create an account</Link></>}
+      </p>
+    </form>
+  );
+}
