@@ -1,0 +1,27 @@
+{
+  "name": "universal-portfolio",
+  "env": {
+    "production": {
+      // Production trusts only its own Amplify URLs (added automatically), not the local dev server.
+      "backend": {
+        "auth": {
+          "appName": "Universal Portfolio",
+          "emailAndPassword": { "enabled": true }
+        }
+      }
+    },
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Universal Portfolio",
+      "emailAndPassword": { "enabled": true },
+      "trustedOrigins": ["http://localhost:3000"]
+    }
+  }
+}
