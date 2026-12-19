@@ -1,0 +1,110 @@
+import type { CSSProperties } from "react";
+import type { ThemeId, ThemeSettings } from "@/lib/schema";
+
+/** A visual theme: tokens only. It never touches content, so switching themes cannot lose data. */
+export interface ThemeDefinition {
+  id: ThemeId;
+  name: string;
+  description: string;
+  fonts: { heading: string; body: string; chip: string };
+  tokens: Record<string, string>;
+  light: Record<string, string>;
+  dark: Record<string, string>;
+}
+
+const FONT_SANS = "var(--font-inter), system-ui, sans-serif";
+const FONT_SERIF = "var(--font-fraunces), Georgia, serif";
+const FONT_MONO = "var(--font-mono-jb), ui-monospace, monospace";
+const FONT_DISPLAY = "var(--font-grotesk), var(--font-inter), sans-serif";
+
+export const themes: ThemeDefinition[] = [
+  {
+    id: "minimal",
+    name: "Minimal",
+    description: "Neutral, generous whitespace, clear type.",
+    fonts: { heading: FONT_SANS, body: FONT_SANS, chip: FONT_SANS },
+    tokens: {
+      "--pf-width": "60rem", "--pf-space": "4.5rem", "--pf-radius": "0.75rem", "--pf-h1-size": "3.4rem", "--pf-h2-size": "1.5rem",
+      "--pf-heading-weight": "650", "--pf-heading-tracking": "-0.02em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
+      "--pf-card-min": "17rem", "--pf-section-rule": "0",
+    },
+    light: { "--pf-bg": "#ffffff", "--pf-fg": "#18181b", "--pf-muted": "#5b5b66", "--pf-card": "#fafafa", "--pf-border": "#e4e4e7",
+      "--pf-card-border": "1px solid #ececf0", "--pf-card-shadow": "none", "--pf-chip-bg": "#f1f1f4", "--pf-chip-fg": "#3f3f46" },
+    dark: { "--pf-bg": "#0f0f12", "--pf-fg": "#f4f4f5", "--pf-muted": "#a1a1aa", "--pf-card": "#17171b", "--pf-border": "#2a2a31",
+      "--pf-card-border": "1px solid #26262c", "--pf-card-shadow": "none", "--pf-chip-bg": "#232329", "--pf-chip-fg": "#d4d4d8" },
+  },
+  {
+    id: "editorial",
+    name: "Editorial",
+    description: "Serif headlines, strong hierarchy, story-led.",
+    fonts: { heading: FONT_SERIF, body: FONT_SANS, chip: FONT_SANS },
+    tokens: {
+      "--pf-width": "56rem", "--pf-space": "5rem", "--pf-radius": "0.25rem", "--pf-h1-size": "4.4rem", "--pf-h2-size": "2.1rem",
+      "--pf-heading-weight": "500", "--pf-heading-tracking": "-0.015em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
+      "--pf-card-min": "20rem", "--pf-section-rule": "1px solid var(--pf-border)",
+    },
+    light: { "--pf-bg": "#fbf8f3", "--pf-fg": "#1f1a14", "--pf-muted": "#6b6257", "--pf-card": "#fffdf9", "--pf-border": "#e5ddd0",
+      "--pf-card-border": "1px solid #e9e1d4", "--pf-card-shadow": "none", "--pf-chip-bg": "#f1ebe1", "--pf-chip-fg": "#4a4036" },
+    dark: { "--pf-bg": "#16130f", "--pf-fg": "#f3ede4", "--pf-muted": "#b3a897", "--pf-card": "#1e1a15", "--pf-border": "#3a332a",
+      "--pf-card-border": "1px solid #342d25", "--pf-card-shadow": "none", "--pf-chip-bg": "#2a241d", "--pf-chip-fg": "#e2d7c7" },
+  },
+  {
+    id: "technical",
+    name: "Technical",
+    description: "Precise grid, mono labels, specs up front.",
+    fonts: { heading: FONT_DISPLAY, body: FONT_SANS, chip: FONT_MONO },
+    tokens: {
+      "--pf-width": "68rem", "--pf-space": "3.75rem", "--pf-radius": "0.25rem", "--pf-h1-size": "3.6rem", "--pf-h2-size": "0.95rem",
+      "--pf-heading-weight": "600", "--pf-heading-tracking": "0.06em", "--pf-h2-transform": "uppercase", "--pf-h2-prefix": "'//'",
+      "--pf-card-min": "16rem", "--pf-section-rule": "1px dashed var(--pf-border)",
+    },
+    light: { "--pf-bg": "#f6f7f9", "--pf-fg": "#0d1117", "--pf-muted": "#57606a", "--pf-card": "#ffffff", "--pf-border": "#d0d7de",
+      "--pf-card-border": "1px solid #d0d7de", "--pf-card-shadow": "none", "--pf-chip-bg": "#eaeef2", "--pf-chip-fg": "#24292f" },
+    dark: { "--pf-bg": "#0b0f14", "--pf-fg": "#e6edf3", "--pf-muted": "#8b949e", "--pf-card": "#11161d", "--pf-border": "#30363d",
+      "--pf-card-border": "1px solid #30363d", "--pf-card-shadow": "none", "--pf-chip-bg": "#1b222c", "--pf-chip-fg": "#c9d1d9" },
+  },
+  {
+    id: "showcase",
+    name: "Showcase",
+    description: "Big imagery, bold display type, visual-first.",
+    fonts: { heading: FONT_DISPLAY, body: FONT_SANS, chip: FONT_SANS },
+    tokens: {
+      "--pf-width": "74rem", "--pf-space": "5.5rem", "--pf-radius": "1.25rem", "--pf-h1-size": "5rem", "--pf-h2-size": "2.4rem",
+      "--pf-heading-weight": "700", "--pf-heading-tracking": "-0.035em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
+      "--pf-card-min": "22rem", "--pf-section-rule": "0",
+    },
+    light: { "--pf-bg": "#f3f2ef", "--pf-fg": "#111111", "--pf-muted": "#5f5d58", "--pf-card": "#ffffff", "--pf-border": "#dedbd4",
+      "--pf-card-border": "0", "--pf-card-shadow": "0 10px 30px -12px rgba(0,0,0,.18)", "--pf-chip-bg": "#e8e6e0", "--pf-chip-fg": "#2b2a27" },
+    dark: { "--pf-bg": "#0a0a0a", "--pf-fg": "#fafafa", "--pf-muted": "#a3a3a3", "--pf-card": "#161616", "--pf-border": "#2b2b2b",
+      "--pf-card-border": "0", "--pf-card-shadow": "0 10px 30px -12px rgba(0,0,0,.7)", "--pf-chip-bg": "#202020", "--pf-chip-fg": "#e5e5e5" },
+  },
+];
+
+/** Accent colours, each with a light-mode and dark-mode value chosen for >= 4.5:1 contrast against the theme backgrounds. */
+export const accents: Record<ThemeSettings["accent"], { label: string; light: string; dark: string }> = {
+  blue: { label: "Blue", light: "#1d4ed8", dark: "#7aa2ff" },
+  teal: { label: "Teal", light: "#0f766e", dark: "#4fd1c5" },
+  orange: { label: "Orange", light: "#c2410c", dark: "#fb923c" },
+  rose: { label: "Rose", light: "#be123c", dark: "#fb7185" },
+  violet: { label: "Violet", light: "#6d28d9", dark: "#b69cff" },
+  slate: { label: "Slate", light: "#334155", dark: "#cbd5e1" },
+};
+
+export const themeMap = Object.fromEntries(themes.map((t) => [t.id, t])) as Record<ThemeId, ThemeDefinition>;
+
+export function themeStyle(settings: ThemeSettings): CSSProperties {
+  const t = themeMap[settings.id] ?? themes[0];
+  const mode = settings.mode === "dark" ? t.dark : t.light;
+  const accent = accents[settings.accent] ?? accents.blue;
+  const a = settings.mode === "dark" ? accent.dark : accent.light;
+  return {
+    ...t.tokens,
+    ...mode,
+    "--pf-accent": a,
+    "--pf-accent-fg": settings.mode === "dark" ? "#0b0b0b" : "#ffffff",
+    "--pf-font-heading": t.fonts.heading,
+    "--pf-font-body": t.fonts.body,
+    "--pf-font-chip": t.fonts.chip,
+    "--pf-font-mono": FONT_MONO,
+  } as CSSProperties;
+}
