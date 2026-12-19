@@ -1,0 +1,300 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Loader2, Monitor, Palette, Plus, Smartphone, User, LayoutList } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { blockDefinitions, getBlockDefinition, type BlockCategory, type Field } from "@/blocks/definitions";
+import { FieldForm } from "@/components/editor/field-form";
+import { SectionList } from "@/components/editor/section-list";
+import { CsvImport, GithubImport } from "@/components/editor/block-tools";
+import { EditorEnvProvider, type EditorEnv } from "@/components/editor/editor-env";
+import { PortfolioRenderer } from "@/components/portfolio/portfolio-renderer";
+import { staticResolver } from "@/components/portfolio/assets";
+import { collectAssetKeys, createBlock, isUploadedKey, parseDoc } from "@/lib/doc";
+import { accentIds, newId, themeIds, type Block, type PortfolioDoc, type Profile } from "@/lib/schema";
+import { accents, themeMap } from "@/lib/themes";
+import { cn } from "@/lib/utils";
+
+export interface Persistence {
+  mode: "guest" | "owner";
+  save: (doc: PortfolioDoc) => Promise<void>;
+  publish?: (doc: PortfolioDoc) => Promise<void>;
+  unpublish?: () => Promise<void>;
+  slug?: string;
+  publishedAt?: string | null;
+  env: EditorEnv;
+}
+
+type Tab = "sections" | "profile" | "theme";
+type SaveState = "saved" | "saving" | "dirty" | "error";
+
+const profileFields: Field[] = [
+  { kind: "text", name: "name", label: "Full name" },
+  { kind: "text", name: "headline", label: "Headline", placeholder: "Mechanical design engineer" },
+  { kind: "textarea", name: "bio", label: "Short bio" },
+  { kind: "text", name: "location", label: "Location (optional)" },
+  { kind: "text", name: "email", label: "Contact email (shown publicly if the contact section shows it)" },
+  { kind: "asset", name: "avatar", label: "Profile photo", accept: "image" },
+  { kind: "list", name: "links", label: "Professional links", itemLabel: "Link", max: 12, fields: [
+    { kind: "text", name: "label", label: "Label", placeholder: "LinkedIn" },
+    { kind: "url", name: "url", label: "URL" },
+  ] },
+];
+
+const categoryLabels: Record<BlockCategory, string> = { profile: "Profile", work: "Work", media: "Media", data: "Data", general: "General" };
+
+export function Builder({ initial, persistence, heading }: { initial: PortfolioDoc; persistence: Persistence; heading: string }) {
+  const [doc, setDoc] = useState<PortfolioDoc>(initial);
+  const [tab, setTab] = useState<Tab>("sections");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
+  const [lastSaved, setLastSaved] = useState<PortfolioDoc>(initial);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const validation = useMemo(() => parseDoc(doc), [doc]);
+  const error = validation.ok ? saveError : validation.error;
+  const save: SaveState = saveError ? "error" : saving ? "saving" : doc !== lastSaved ? "dirty" : "saved";
+  const [publishing, setPublishing] = useState(false);
+  const [publishedAt, setPublishedAt] = useState(persistence.publishedAt ?? null);
+  const [publishMsg, setPublishMsg] = useState<string | null>(null);
+  // Debounced autosave of valid documents. Invalid documents are never saved; the error is shown instead.
+  useEffect(() => {
+    if (doc === lastSaved || !validation.ok) return;
+    const valid = validation.doc;
+    const t = setTimeout(async () => {
+      setSaving(true);
+      try { await persistence.save(valid); setSaveError(null); setLastSaved(doc); }
+      catch (e) { setSaveError(e instanceof Error ? e.message : "Could not save."); }
+      finally { setSaving(false); }
+    }, 700);
+    return () => clearTimeout(t);
+  }, [doc, lastSaved, validation, persistence]);
+
+  // Warn before leaving with unsaved changes.
+  useEffect(() => {
+    const h = (e: BeforeUnloadEvent) => { if (save === "dirty" || save === "saving") e.preventDefault(); };
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, [save]);
+
+  // Signed URLs for the owner's own uploads.
+  const [signed, setSigned] = useState<Record<string, string>>({});
+  const keys = useMemo(() => collectAssetKeys(doc).filter(isUploadedKey), [doc]);
+  useEffect(() => {
+    const missing = keys.filter((k) => !signed[k]);
+    if (!missing.length || persistence.mode !== "owner") return;
+    fetch("/api/assets/urls", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ keys: missing }) })
+      .then((r) => (r.ok ? r.json() : { urls: {} }))
+      .then((j) => setSigned((s) => ({ ...s, ...j.urls })))
+      .catch(() => {});
+  }, [keys, signed, persistence.mode]);
+  const resolver = useMemo(() => staticResolver(signed), [signed]);
+
+  const setBlocks = useCallback((blocks: Block[]) => setDoc((d) => ({ ...d, blocks })), []);
+  const updateBlock = (id: string, patch: Partial<Block>) => setDoc((d) => ({ ...d, blocks: d.blocks.map((b) => (b.id === id ? { ...b, ...patch } : b)) }));
+  const selected = doc.blocks.find((b) => b.id === selectedId) ?? null;
+
+  function addBlock(type: string) {
+    const block = createBlock(type);
+    setDoc((d) => {
+      const i = selectedId ? d.blocks.findIndex((b) => b.id === selectedId) : -1;
+      const blocks = [...d.blocks];
+      blocks.splice(i >= 0 ? i + 1 : blocks.length, 0, block);
+      return { ...d, blocks };
+    });
+    setAdding(false);
+    setSelectedId(block.id);
+    setTimeout(() => document.getElementById(`s-${block.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+  }
+
+  function duplicate(id: string) {
+    setDoc((d) => {
+      const i = d.blocks.findIndex((b) => b.id === id);
+      const copy = { ...structuredClone(d.blocks[i]), id: newId() };
+      const blocks = [...d.blocks];
+      blocks.splice(i + 1, 0, copy);
+      return { ...d, blocks };
+    });
+  }
+
+  async function publish() {
+    if (!persistence.publish) return;
+    const parsed = parseDoc(doc);
+    if (!parsed.ok) { setPublishMsg(`Fix this before publishing: ${parsed.error}`); return; }
+    if (parsed.doc.isDemo && !confirm("This portfolio still contains the fictional sample content. Publish it anyway, labelled as a demo?")) return;
+    setPublishing(true); setPublishMsg(null);
+    try {
+      await persistence.publish(parsed.doc);
+      setPublishedAt(new Date().toISOString());
+      setPublishMsg("Published. The public page now shows this version.");
+    } catch (e) { setPublishMsg(e instanceof Error ? e.message : "Publishing failed."); }
+    finally { setPublishing(false); }
+  }
+
+  async function unpublish() {
+    if (!persistence.unpublish || !confirm("Take the public page offline? The draft stays.")) return;
+    setPublishing(true);
+    try { await persistence.unpublish(); setPublishedAt(null); setPublishMsg("Unpublished. The public link now shows not found."); }
+    catch (e) { setPublishMsg(e instanceof Error ? e.message : "Could not unpublish."); }
+    finally { setPublishing(false); }
+  }
+
+  const grouped = (Object.keys(categoryLabels) as BlockCategory[]).map((c) => ({ c, defs: blockDefinitions.filter((d) => d.category === c) }));
+
+  return (
+    <EditorEnvProvider value={persistence.env}>
+      <div className="flex h-dvh flex-col bg-muted/30">
+        {/* Toolbar */}
+        <header className="flex flex-wrap items-center gap-2 border-b bg-background px-3 py-2">
+          <Link href={persistence.mode === "owner" ? "/dashboard" : "/"} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={16} /> {persistence.mode === "owner" ? "Dashboard" : "Home"}</Link>
+          <span className="mx-1 h-5 w-px bg-border" />
+          <h1 className="truncate text-sm font-semibold">{heading}</h1>
+          <SaveBadge state={save} guest={persistence.mode === "guest"} />
+          <div className="ml-auto flex items-center gap-1.5">
+            <div className="hidden rounded-lg border p-0.5 md:flex" role="group" aria-label="Preview size">
+              <Button size="sm" variant={device === "desktop" ? "secondary" : "ghost"} onClick={() => setDevice("desktop")} aria-pressed={device === "desktop"}><Monitor /> Desktop</Button>
+              <Button size="sm" variant={device === "mobile" ? "secondary" : "ghost"} onClick={() => setDevice("mobile")} aria-pressed={device === "mobile"}><Smartphone /> Mobile</Button>
+            </div>
+            {persistence.mode === "owner" ? (
+              <>
+                {publishedAt && persistence.slug ? <Button size="sm" variant="outline" render={<a href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer" />} nativeButton={false}><ExternalLink /> View live</Button> : null}
+                {publishedAt ? <Button size="sm" variant="ghost" onClick={unpublish} disabled={publishing}>Unpublish</Button> : null}
+                <Button size="sm" onClick={publish} disabled={publishing || !!error}>{publishing ? <Loader2 className="animate-spin" /> : <Globe />}{publishedAt ? "Publish changes" : "Publish"}</Button>
+              </>
+            ) : (
+              <Button size="sm" render={<Link href="/signup?from=guest" />} nativeButton={false}><Globe /> Sign up to publish</Button>
+            )}
+          </div>
+        </header>
+        {publishMsg || error ? (
+          <div role="status" className={cn("flex items-center gap-2 border-b px-3 py-1.5 text-xs", error ? "bg-destructive/10 text-destructive" : "bg-accent text-accent-foreground")}>
+            {error ? <AlertTriangle size={14} /> : <Check size={14} />}
+            <span>{error ? `Not saved: ${error}` : publishMsg}</span>
+            {!error && publishedAt && persistence.slug ? <a className="underline" href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer">/p/{persistence.slug}</a> : null}
+          </div>
+        ) : null}
+        {/* Mobile switch */}
+        <div className="flex border-b bg-background md:hidden" role="tablist">
+          {(["edit", "preview"] as const).map((v) => (
+            <button key={v} role="tab" aria-selected={mobileView === v} onClick={() => setMobileView(v)} className={cn("flex-1 py-2 text-sm capitalize", mobileView === v && "border-b-2 border-primary font-semibold")}>{v}</button>
+          ))}
+        </div>
+
+        <div className="flex min-h-0 flex-1">
+          {/* Side panel */}
+          <aside className={cn("w-full shrink-0 flex-col border-r bg-background md:flex md:w-[360px]", mobileView === "edit" ? "flex" : "hidden")} aria-label="Editor">
+            <nav className="flex border-b" role="tablist" aria-label="Editor panels">
+              {([["sections", LayoutList, "Sections"], ["profile", User, "Profile"], ["theme", Palette, "Theme"]] as const).map(([id, Icon, label]) => (
+                <button key={id} role="tab" aria-selected={tab === id} onClick={() => { setTab(id); setAdding(false); }}
+                  className={cn("flex flex-1 items-center justify-center gap-1.5 py-2.5 text-sm", tab === id ? "border-b-2 border-primary font-semibold" : "text-muted-foreground")}>
+                  <Icon size={15} /> {label}
+                </button>
+              ))}
+            </nav>
+            <div className="min-h-0 flex-1 overflow-y-auto p-3">
+              {tab === "sections" && !selected && !adding ? (
+                <div className="space-y-3">
+                  <p className="text-xs text-muted-foreground">Drag to reorder (or focus a handle and use Space and the arrow keys). Click a section to edit it.</p>
+                  <SectionList blocks={doc.blocks} selectedId={selectedId} onSelect={setSelectedId} onChange={setBlocks} onDuplicate={duplicate} />
+                  <Button variant="outline" className="w-full" onClick={() => setAdding(true)}><Plus /> Add section</Button>
+                </div>
+              ) : null}
+              {tab === "sections" && adding ? (
+                <div className="space-y-4">
+                  <Button variant="ghost" size="sm" onClick={() => setAdding(false)}><ArrowLeft /> Back</Button>
+                  {grouped.map(({ c, defs }) => (
+                    <div key={c}>
+                      <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{categoryLabels[c]}</h3>
+                      <ul className="space-y-1.5">
+                        {defs.map((d) => (
+                          <li key={d.type}>
+                            <button onClick={() => addBlock(d.type)} className="w-full rounded-lg border bg-card px-3 py-2 text-left hover:border-primary">
+                              <span className="block text-sm font-medium">{d.label}</span>
+                              <span className="block text-xs text-muted-foreground">{d.description}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+              {tab === "sections" && selected && !adding ? (
+                <div className="space-y-4" key={selected.id}>
+                  <Button variant="ghost" size="sm" onClick={() => setSelectedId(null)}><ArrowLeft /> All sections</Button>
+                  <div>
+                    <p className="text-xs text-muted-foreground">{getBlockDefinition(selected.type)?.label}</p>
+                    <label htmlFor="block-title" className="mt-2 block text-xs font-medium">Section heading</label>
+                    <input id="block-title" value={selected.title} onChange={(e) => updateBlock(selected.id, { title: e.target.value })}
+                      className="mt-1 h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm" placeholder="(no heading)" />
+                  </div>
+                  {selected.type === "repos" ? <GithubImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} /> : null}
+                  {selected.type === "chart" ? <CsvImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} /> : null}
+                  {selected.type === "hero" ? <p className="rounded-md bg-muted p-2 text-xs">Name, headline, photo and links come from the Profile tab.</p> : null}
+                  <FieldForm fields={getBlockDefinition(selected.type)?.fields ?? []} data={selected.data as Record<string, unknown>} onChange={(data) => updateBlock(selected.id, { data })} path={selected.id} />
+                </div>
+              ) : null}
+              {tab === "profile" ? (
+                <div className="space-y-3">
+                  <p className="text-xs text-muted-foreground">Used by the hero and contact sections in every theme.</p>
+                  <FieldForm fields={profileFields} data={doc.profile as unknown as Record<string, unknown>} onChange={(p) => setDoc((d) => ({ ...d, profile: p as unknown as Profile }))} path="profile" />
+                </div>
+              ) : null}
+              {tab === "theme" ? (
+                <div className="space-y-5">
+                  <p className="text-xs text-muted-foreground">Themes change only the look. Your content and section order stay exactly as they are.</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {themeIds.map((id) => (
+                      <button key={id} onClick={() => setDoc((d) => ({ ...d, theme: { ...d.theme, id } }))} aria-pressed={doc.theme.id === id}
+                        className={cn("rounded-lg border p-2.5 text-left", doc.theme.id === id && "border-primary ring-1 ring-primary")}>
+                        <span className="block text-sm font-semibold" style={{ fontFamily: themeMap[id].fonts.heading }}>{themeMap[id].name}</span>
+                        <span className="block text-[11px] text-muted-foreground">{themeMap[id].description}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <div>
+                    <p className="mb-1.5 text-xs font-medium">Mode</p>
+                    <div className="flex gap-2">
+                      {(["light", "dark"] as const).map((m) => <Button key={m} size="sm" variant={doc.theme.mode === m ? "secondary" : "outline"} aria-pressed={doc.theme.mode === m} onClick={() => setDoc((d) => ({ ...d, theme: { ...d.theme, mode: m } }))} className="capitalize">{m}</Button>)}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="mb-1.5 text-xs font-medium">Accent colour</p>
+                    <div className="flex flex-wrap gap-2">
+                      {accentIds.map((a) => (
+                        <button key={a} title={accents[a].label} aria-label={accents[a].label} aria-pressed={doc.theme.accent === a} onClick={() => setDoc((d) => ({ ...d, theme: { ...d.theme, accent: a } }))}
+                          className={cn("h-8 w-8 rounded-full border-2", doc.theme.accent === a ? "border-foreground" : "border-transparent")} style={{ background: accents[a].light }} />
+                      ))}
+                    </div>
+                  </div>
+                  {doc.isDemo ? (
+                    <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+                      <p>This portfolio contains fictional sample content and shows a demo banner.</p>
+                      <Button size="xs" variant="outline" className="mt-2" onClick={() => { if (confirm("Remove the demo banner? Only do this after replacing the sample content with your own.")) setDoc((d) => ({ ...d, isDemo: false })); }}>I replaced the sample content</Button>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          </aside>
+
+          {/* Live preview */}
+          <section className={cn("min-w-0 flex-1 overflow-auto md:block", mobileView === "preview" ? "block" : "hidden")} aria-label="Live preview">
+            <div className={cn("mx-auto my-0 bg-background shadow-sm md:my-4", device === "mobile" ? "max-w-[390px] overflow-hidden rounded-[1.5rem] border-[6px] border-neutral-800" : "max-w-none md:mx-4")}>
+              <PortfolioRenderer doc={doc} resolver={resolver} device={device} footer />
+            </div>
+          </section>
+        </div>
+      </div>
+    </EditorEnvProvider>
+  );
+}
+
+function SaveBadge({ state, guest }: { state: SaveState; guest: boolean }) {
+  const where = guest ? "in this browser" : "";
+  const text = state === "saved" ? `Saved ${where}` : state === "saving" ? "Saving…" : state === "dirty" ? "Unsaved changes" : "Save failed";
+  return <span className={cn("rounded-full px-2 py-0.5 text-[11px]", state === "error" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground")} aria-live="polite">{text}</span>;
+}
