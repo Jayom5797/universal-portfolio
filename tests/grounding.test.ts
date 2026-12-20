@@ -28,6 +28,14 @@ describe("grounding guard", () => {
     expect(r.kept).toHaveLength(0);
   });
 
+  it("accepts a reworded achievement built from stated facts, but not invented ones", () => {
+    const resume = "Experience: Approximately 26 years. Personnel supervised: 45–50. Injection moulding plant.";
+    const ok = groundOps([{ op: "add_facet", facetType: "achievements", data: { items: [{ title: "26 years of experience in injection moulding" }, { title: "Supervised 45–50 personnel" }] } }], resume, new Map());
+    expect(ok.kept).toHaveLength(1);
+    const bad = groundOps([{ op: "add_facet", facetType: "achievements", data: { items: [{ title: "Won national award for plant efficiency" }] } }], resume, new Map());
+    expect(bad.kept).toHaveLength(0);
+  });
+
   it("does not block style or layout changes", () => {
     const r = groundOps([{ op: "set_theme", theme: { id: "minimal", mode: "dark" } }, { op: "move_facet", facetId: "x", position: 2 }], said, new Map());
     expect(r.kept).toHaveLength(2);

@@ -129,3 +129,48 @@ describe("Prism AI operations", () => {
     expect(assessCompleteness(docFromPreset("developer", true)).gaps.some((g) => g.id === "demo")).toBe(true);
   });
 });
+
+import { oneQuestion } from "@/lib/ai/protocol";
+describe("one question per turn", () => {
+  it("keeps statements and the first question only", () => {
+    expect(oneQuestion("I added your roles. Do you have a GitHub profile? Also, any live links? And a photo?")).toBe("I added your roles. Do you have a GitHub profile?");
+    expect(oneQuestion("Done. Which template do you like?")).toBe("Done. Which template do you like?");
+    expect(oneQuestion("No questions here.")).toBe("No questions here.");
+  });
+});
+
+import { normalizeTurn } from "@/lib/ai/protocol";
+describe("turn shaping", () => {
+  it("appends the top missing question when the reply asks nothing", () => {
+    const { result } = normalizeTurn({ reply: "I added your roles.", quickReplies: ["Yes", "Skip"], missing: [{ topic: "projects", question: "Do you have a project to show?" }, { topic: "photo", question: "A photo?" }] });
+    expect(result.reply).toBe("I added your roles. Do you have a project to show?");
+  });
+  it("merges a second skills facet into the first", () => {
+    let doc = docFromPreset("blank", false);
+    const ctx = contextFor(doc, []);
+    doc = applyDocOp(doc, { op: "add_facet", facetType: "skills", data: { groups: [{ name: "Skills", items: ["ABS", "PP"] }] } }, ctx).doc;
+    const r = applyDocOp(doc, { op: "add_facet", facetType: "skills", data: { groups: [{ name: "Skills", items: ["PP", "Nylon"] }] } }, ctx);
+    expect(r.outcome.ok).toBe(true);
+    expect(r.doc.blocks.filter((b) => b.type === "skills")).toHaveLength(1);
+    expect((r.doc.blocks.find((b) => b.type === "skills")!.data as { groups: { items: string[] }[] }).groups[0].items).toEqual(["ABS", "PP", "Nylon"]);
+  });
+});
+
+import { avoidRepeat } from "@/lib/ai/protocol";
+describe("no repeated questions", () => {
+  const base = { operations: [], quickReplies: ["Skip"], templateSuggestions: [], profession: null };
+  it("replaces a repeated question with the next missing topic", () => {
+    const r = avoidRepeat({ ...base, reply: "Your foundation is set. Would you like to add any projects or work samples to showcase your work?", missing: [{ topic: "projects", question: "Would you like to add projects?" }, { topic: "photo", question: "Do you have a profile photo to add?" }] },
+      ["Next, would you like to add any projects, case studies, or work samples to showcase your work?"]);
+    expect(r.reply).toBe("Your foundation is set. Do you have a profile photo to add?");
+  });
+  it("ends with a closing line when nothing new is left", () => {
+    const r = avoidRepeat({ ...base, reply: "Would you like to add projects or work samples?", missing: [] }, ["Would you like to add any projects or work samples?"]);
+    expect(r.reply).toContain("Your draft is ready");
+    expect(r.reply).not.toContain("?");
+  });
+  it("keeps a new question", () => {
+    const r = avoidRepeat({ ...base, reply: "Do you have a profile photo?", missing: [] }, ["Would you like to add projects?"]);
+    expect(r.reply).toBe("Do you have a profile photo?");
+  });
+});
