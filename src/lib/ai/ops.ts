@@ -1,5 +1,6 @@
 import { getBlockDefinition, type Field } from "@/blocks/definitions";
 import { createBlock, parseDoc } from "@/lib/doc";
+import { hasItems } from "@/lib/ai/completeness";
 import { presetMap } from "@/lib/presets";
 import type { AssetRef, Block, PortfolioDoc } from "@/lib/schema";
 import type { AiOp, OpOutcome } from "@/lib/ai/protocol";
@@ -40,8 +41,10 @@ function sanitizeAssets(value: unknown, ctx: OpContext, dropped: string[]): unkn
   return value;
 }
 
+const WORK_SAMPLE = new Set(["model3d", "gallery", "document", "caseStudy", "repos", "chart", "resources", "publications", "testimonials"]);
+
 /** Facet types a portfolio needs only once; a second "add" merges into the first. */
-const SINGLE_INSTANCE = new Set(["hero", "about", "skills", "experience", "education", "achievements", "contact"]);
+const SINGLE_INSTANCE = new Set(["hero", "about", "skills", "experience", "education", "achievements", "equipment", "contact"]);
 
 function mergeInto(doc: PortfolioDoc, target: Block, data: Record<string, unknown>, op: AiOp): ApplyResult {
   const cur = target.data as Record<string, any>;
@@ -177,6 +180,8 @@ export function applyDocOp(doc: PortfolioDoc, op: AiOp, ctx: OpContext): ApplyRe
       if (!preset) return fail(doc, op, `Unknown template "${op.presetId ?? ""}".`);
       const remaining = [...doc.blocks];
       const ordered: Block[] = [];
+      // On a portfolio with content, do not add empty work-sample facets the person may have nothing for.
+      const hasContent = doc.blocks.filter((b) => b.type !== "hero" && b.type !== "contact" && hasItems(b)).length >= 2;
       const usedTypes = new Set<string>();
       for (const s of preset.sections) {
         // The sample presets repeat some types with demo titles ("Bracket model (STL)"); a real portfolio gets one of each.
@@ -184,7 +189,7 @@ export function applyDocOp(doc: PortfolioDoc, op: AiOp, ctx: OpContext): ApplyRe
         usedTypes.add(s.type);
         const i = remaining.findIndex((b) => b.type === s.type);
         if (i >= 0) ordered.push(remaining.splice(i, 1)[0]);
-        else ordered.push(createBlock(s.type, s.title));
+        else if (!hasContent || !WORK_SAMPLE.has(s.type)) ordered.push(createBlock(s.type, s.title));
       }
       // Facets the template does not use are kept, before the contact facet.
       const contactAt = ordered.findIndex((b) => b.type === "contact");

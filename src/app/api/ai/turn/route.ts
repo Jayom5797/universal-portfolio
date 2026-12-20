@@ -2,7 +2,7 @@ import { Output, jsonSchema, streamText } from "ai";
 import { z } from "zod";
 import { parseDoc } from "@/lib/doc";
 import { avoidRepeat, normalizeTurn, questionOf, turnRequest, turnResult, type AiOp, type InvalidOp, type TurnEvent, type TurnResult } from "@/lib/ai/protocol";
-import { extractFacts, factsBrief, factsToOps } from "@/lib/server/ai/resume";
+import { designLayout, extractFacts, factSections, factsBrief, factsToOps } from "@/lib/server/ai/resume";
 import { groundOps } from "@/lib/ai/grounding";
 import { facetHandles } from "@/lib/ai/catalog";
 import { getServerUser } from "@/lib/server/backend";
@@ -53,6 +53,8 @@ export async function POST(request: Request) {
         const attachments = [];
         const extractorOps: AiOp[] = [];
         const resumeTexts: string[] = [];
+        let designed = false;
+        const designAsks: { topic: string; question: string }[] = [];
         for (const a of body.data.attachments) {
           if (a.kind === "resume" && a.asset) {
             send({ type: "status", text: `Reading ${a.name}…` });
@@ -62,7 +64,11 @@ export async function POST(request: Request) {
             send({ type: "status", text: `Read ${r.text.length.toLocaleString("en")} characters${r.truncated ? " (long résumé, the first part is used)" : ""}. Finding your experience, education and skills…` });
             const facts = await extractFacts(r.text);
             if (facts) {
-              const ops = factsToOps(parsedDoc.doc, facts);
+              send({ type: "status", text: "Designing sections for your work…" });
+              const available = Object.keys(factSections(facts));
+              const design = await designLayout(facts, available);
+              if (design) { designed = true; designAsks.push(...design.asks); }
+              const ops = factsToOps(parsedDoc.doc, facts, design);
               extractorOps.push(...ops);
               attachments.push({ ...a, brief: factsBrief(facts, ops) });
               send({ type: "status", text: `Found ${ops.length} things to add. Planning your Prism…` });
@@ -125,6 +131,18 @@ export async function POST(request: Request) {
             const g = groundOps(out.result.operations, grounding, facetTypes);
             out.result.operations = g.kept;
             out.invalid = [...out.invalid, ...g.dropped];
+            if (designed) {
+              // The designed layout replaces template picking on this turn.
+              out.result.templateSuggestions = [];
+              const filledTypes = new Set(extractorOps.filter((o) => o.op === "add_facet" || o.op === "update_facet").map((o) => (o.op === "add_facet" ? o.facetType : facetTypes.get(o.facetId ?? "")) ?? ""));
+              out.result.operations = out.result.operations.filter((o) => {
+                if (o.op === "apply_template" || o.op === "set_theme") return false;
+                if (o.op === "set_profile") return false;
+                const t = o.op === "add_facet" ? o.facetType : facetTypes.get(o.facetId ?? "");
+                return !(t && filledTypes.has(t));
+              });
+              out.result.missing = [...designAsks, ...out.result.missing].slice(0, 6);
+            }
             // Extracted résumé facts are applied first; the model's own operations follow.
             send({ type: "final", result: { ...out.result, operations: [...extractorOps, ...out.result.operations].slice(0, 40) }, invalid: out.invalid, model: id });
             controller.close();
