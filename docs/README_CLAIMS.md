@@ -15,7 +15,8 @@ One row per README claim. Status: `built` (exists and was checked), `partial`, `
 | Theme switch never changes content | built | `core.test.ts`, `guest-flow.cjs` |
 | Guest draft in browser, survives reload | built | `guest-flow.cjs` |
 | Guest draft import after sign-up | partial | Code in `src/app/dashboard/page.tsx`; not covered by an automated test |
-| GLB viewer: rotate, zoom, reset, full screen, fallback | built | `model-viewer.tsx`; GLB load checked in `guest-flow.cjs` and `owner-flow.cjs`. Full screen not automated |
+| GLB viewer: rotate, zoom, reset, full screen, fallback | built | three.js in `model-viewer.tsx` (replaced Google model-viewer to reach individual parts); load checked in `guest-flow.cjs`, `owner-flow.cjs`. Full screen not automated |
+| GLB exploded view (slider, − / +, keyboard, camera follows) | built | `model-viewer.tsx`; `explode-flow.cjs` (12-part sample GLB, 11 checks). Not tried on a real customer CAD GLB yet |
 | STL viewer | built | `model-viewer.tsx`; WebGL canvas checked in `guest-flow.cjs` |
 | PDF preview with paging and download | built | `pdf-viewer.tsx`. `pdf-upload.cjs` uploads generated multi-page and image-based PDFs. Five real CAD drawing PDFs (3 to 9 pages, JPEG-based) uploaded without a crash and rendered 20/20 next to the 3D viewers; paging 1→2 checked. Those files are not in the repo |
 | Charts from values or CSV, line-numbered errors | built | `tools-flow.cjs` |

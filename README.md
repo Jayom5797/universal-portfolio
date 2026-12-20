@@ -82,7 +82,7 @@ Placement and internship applications cluster around the winter break. Students 
 
 - 🧭 **Profession templates** seed a sensible set of sections for developers, CAD engineers, architects, researchers, teachers and analysts, plus a blank start.
 - 🎨 **Themes are separate from content.** Minimal, Editorial, Technical and Showcase, each light or dark, with six accents. Switching changes only CSS variables.
-- 🧊 **Real work samples:** rotatable GLB and STL models, in-page PDF previews, charts from typed values or CSV, GitHub repository import, publication entries with DOI links.
+- 🧊 **Real work samples:** rotatable GLB and STL models with an exploded view for assemblies, in-page PDF previews, charts from typed values or CSV, GitHub repository import, publication entries with DOI links.
 - ❄️ **Winter Wrap · My 2026:** a year-in-review template (highlights, numbers by month, milestones, plans for 2027) to share over the holidays, then turn into a hiring portfolio by switching template sections, not rewriting.
 - 🔗 **Publish to `/p/your-name`**: a server-rendered page from an explicit snapshot.
 
@@ -140,7 +140,8 @@ Every example person and number is fictional and the page carries a demo banner.
 
 | Tool | Format | What the code does |
 |---|---|---|
-| Google model-viewer | GLB | Rotate, zoom, reset, full screen; fallback image and message if loading fails |
+| three.js GLTFLoader (Draco, Meshopt) + OrbitControls | GLB | Rotate, zoom, reset, full screen; fallback image and message if loading fails |
+| Exploded view | GLB assemblies | Slider plus − / + buttons push each part away from the assembly centre and back the camera off to keep them in frame. Needs parts exported as separate objects; single-mesh files show no control |
 | three.js STLLoader + OrbitControls | STL (ASCII or binary) | Centres and frames the mesh, configurable colour, same controls |
 | PDF.js | PDF | Page-by-page canvas preview with paging and optional download |
 | Recharts | Values or CSV | Bar, line or pie in theme colours; CSV errors name the bad line |
@@ -232,7 +233,7 @@ flowchart TB
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | UI | Tailwind CSS 4, shadcn/ui (Base UI), lucide icons |
 | Editor | dnd-kit (pointer + keyboard sorting), Zod 4 |
-| Media | @google/model-viewer (GLB), three.js STLLoader (STL), PDF.js, Recharts |
+| Media | three.js (GLTFLoader with Draco and Meshopt for GLB, STLLoader for STL), PDF.js, Recharts |
 | Hosting | AWS Amplify Gen 3 (Next.js adapter, managed WAF) |
 | Auth and data | Amplify Gen 3 auth and managed Postgres with row level security |
 | Files | Amazon S3 with presigned POST and signed GET |
@@ -247,7 +248,7 @@ AI used: none. The MVP has no generative AI features.
 | Component | Today | Planned | Why |
 |---|---|---|---|
 | Uploaded files | Kept until the bucket is deleted | Delete files no draft or snapshot references | Storage cost and privacy |
-| CAD formats | GLB and STL | STEP conversion on upload | Engineers export STEP more often than GLB |
+| CAD formats | GLB and STL; exploded view for multi-part GLB | STEP conversion on upload | Engineers export STEP more often than GLB |
 | Credentials | Self-reported or source-linked | Issuer-verified badges | A link is not proof |
 | Email | Verification off for instant sign-up | Require verification | Prevent typo and throwaway accounts |
 
@@ -376,6 +377,7 @@ node tests/e2e/guest-flow.cjs <base-url> <screenshot-dir>
 node tests/e2e/tools-flow.cjs <base-url>
 node tests/e2e/owner-flow.cjs <base-url> <screenshot-dir>
 node tests/e2e/pdf-upload.cjs <base-url> [your.pdf ...]
+node tests/e2e/explode-flow.cjs <base-url> <screenshot-dir>
 ```
 
 Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `owner-flow.cjs` creates two `@example.com` test users on the target backend; delete them afterwards with `aws amplifygen3 backend user delete`. Run it against `preview`, not production.

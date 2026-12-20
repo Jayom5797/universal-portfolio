@@ -56,6 +56,10 @@ Drafts and snapshots are separate tables, so no column of a draft is ever readab
 - Cause: the viewer called `destroy()` on the PDF.js document proxy when the file changed. PDF.js 6 moved `destroy()` to the loading task, so the cleanup threw and React unmounted the editor. Fix: destroy the loading task; every section is now wrapped in an error boundary.
 - Second issue found with real CAD exports (JPEG pages): pages often stayed blank on the CAD page. Measured: 0 of 5 failed alone, about 12 of 15 failed next to the WebGL viewers. Fixes: the STL viewer draws only while visible and moving; PDF pages render into a `willReadFrequently` (CPU-backed) canvas; decoder assets (`wasm`, `iccs`, `cmaps`, `standard_fonts`) are served from `/pdfjs/`; a "Rendering page" indicator shows during the 3 to 7 s render. After: 20 of 20.
 
+## 3D viewer and exploded view
+
+GLB and STL both render with three.js (`src/components/media/model-viewer.tsx`). Google model-viewer was dropped because it does not expose individual parts. Parts are found by descending from the root through single-child wrapper nodes and taking the children of the first node that branches; failing that, the individual meshes. Each part moves along the line from the assembly centre to its own centre, up to 1.2× that distance, converted into its parent's coordinate frame. The camera distance scales with the exploded size. Rendering is on demand and at most one frame is queued per tick (an earlier version queued two, which doubled the frame count every tick and froze the page).
+
 ## Known gaps
 
 - Uploaded files are not deleted when they are removed from a block or when a portfolio is deleted (no cleanup job yet).
