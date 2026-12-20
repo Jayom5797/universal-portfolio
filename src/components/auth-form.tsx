@@ -33,7 +33,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
 
   return (
     <form action={submit} className="space-y-4" noValidate>
-      {fromGuest ? <p className="rounded-md bg-accent p-3 text-sm text-accent-foreground">Your guest draft will be offered for import after you {mode === "signup" ? "create your account" : "sign in"}.</p> : null}
+      {fromGuest ? <p className="rounded-md bg-accent p-3 text-sm text-accent-foreground">Your guest Prism will be offered for import after you {mode === "signup" ? "create your account" : "sign in"}.</p> : null}
       {mode === "signup" ? (
         <div className="space-y-1"><label htmlFor="name" className="text-sm font-medium">Name</label><Input id="name" name="name" autoComplete="name" /></div>
       ) : null}

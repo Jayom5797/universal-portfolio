@@ -21,7 +21,7 @@ export function Onboarding({ initialPreset, onDone, extra, submitLabel, busy }: 
   return (
     <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); onDone({ presetId, themeId, withDemo }); }}>
       <fieldset>
-        <legend className="mb-2 text-sm font-semibold">1 · What do you want to show?</legend>
+        <legend className="mb-2 text-sm font-semibold">1 · Pick a Prism Template</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {presets.map((p) => (
             <button type="button" key={p.id} onClick={() => { setPresetId(p.id); setThemeId(p.theme.id); }} aria-pressed={presetId === p.id}
@@ -33,7 +33,7 @@ export function Onboarding({ initialPreset, onDone, extra, submitLabel, busy }: 
         </div>
       </fieldset>
       <fieldset>
-        <legend className="mb-2 text-sm font-semibold">2 · Pick a look (change it anytime)</legend>
+        <legend className="mb-2 text-sm font-semibold">2 · Pick a theme (change it anytime)</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {themeIds.map((t) => (
             <button type="button" key={t} onClick={() => setThemeId(t)} aria-pressed={themeId === t}
@@ -45,7 +45,7 @@ export function Onboarding({ initialPreset, onDone, extra, submitLabel, busy }: 
         </div>
       </fieldset>
       <label className="flex items-center justify-between gap-4 rounded-lg border bg-card p-3 text-sm">
-        <span><span className="font-medium">Start from sample content</span><span className="block text-xs text-muted-foreground">Fictional example text and files you replace. The page shows a demo banner until you confirm you replaced it.</span></span>
+        <span><span className="font-medium">Start from sample content</span><span className="block text-xs text-muted-foreground">Fictional example text and files you replace. Your Prism shows a demo banner until you confirm you replaced it.</span></span>
         <Switch checked={withDemo} onCheckedChange={(c: boolean) => setWithDemo(c)} aria-label="Start from sample content" />
       </label>
       {extra}

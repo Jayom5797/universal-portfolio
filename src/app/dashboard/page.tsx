@@ -55,7 +55,7 @@ function Dashboard() {
   }
 
   async function remove(p: PortfolioSummary) {
-    if (!confirm(`Delete "${p.title || p.slug}"? This removes the draft and takes /p/${p.slug} offline. It cannot be undone.`)) return;
+    if (!confirm(`Delete "${p.title || p.slug}"? This removes the draft and takes the Prism Profile /p/${p.slug} offline. It cannot be undone.`)) return;
     try { await deletePortfolio(p.id); await refresh(); } catch (e) { setError(e instanceof Error ? e.message : "Delete failed."); }
   }
 
@@ -63,9 +63,9 @@ function Dashboard() {
 
   const slugField = (
     <div className="space-y-1 rounded-lg border bg-card p-3">
-      <label htmlFor="slug" className="text-sm font-medium">3 · Public address</label>
+      <label htmlFor="slug" className="text-sm font-medium">3 · Prism Profile address</label>
       <div className="flex items-center gap-1 text-sm"><span className="text-muted-foreground">/p/</span><Input id="slug" value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} aria-describedby="slug-help" /></div>
-      <p id="slug-help" className="text-xs text-muted-foreground">3 to 40 lowercase letters, numbers or hyphens. Nothing is public until you press Publish.</p>
+      <p id="slug-help" className="text-xs text-muted-foreground">3 to 40 lowercase letters, numbers or hyphens. Nothing is public until you publish your Prism.</p>
     </div>
   );
 
@@ -82,7 +82,7 @@ function Dashboard() {
         {guest ? (
           <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-accent p-4 text-sm">
             <Upload size={18} />
-            <span className="flex-1">You have a guest draft in this browser ({presetMap[guest.presetId]?.name ?? "portfolio"}, {guest.blocks.length} sections). Import it into your account with the address below.</span>
+            <span className="flex-1">You have a guest Prism in this browser ({presetMap[guest.presetId]?.name ?? "portfolio"}, {guest.blocks.length} facets). Import it into your account with the address below.</span>
             <Input className="w-44" value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} aria-label="Address for imported draft" />
             <Button size="sm" disabled={busy} onClick={() => create(guest, true)}>{busy ? <Loader2 className="animate-spin" /> : null}Import draft</Button>
             <Button size="sm" variant="ghost" onClick={() => { if (confirm("Discard the guest draft from this browser?")) { clearGuestDraft(); setGuest(null); } }}>Discard</Button>
@@ -90,20 +90,20 @@ function Dashboard() {
         ) : null}
         {error ? <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p> : null}
         <div className="mb-4 flex items-center justify-between">
-          <h1 className="text-2xl font-semibold tracking-tight">Your portfolios</h1>
-          {!creating ? <Button onClick={() => setCreating(true)}><Plus /> New portfolio</Button> : null}
+          <h1 className="text-2xl font-semibold tracking-tight">Your Prism Portfolios</h1>
+          {!creating ? <Button onClick={() => setCreating(true)}><Plus /> New Prism Portfolio</Button> : null}
         </div>
         {creating ? (
           <div className="mb-8 rounded-xl border bg-background p-5">
-            <Onboarding submitLabel={busy ? "Creating…" : "Create and open editor"} busy={busy} extra={slugField}
+            <Onboarding submitLabel={busy ? "Creating…" : "Create and open Prism Builder"} busy={busy} extra={slugField}
               onDone={(c) => create(docFromPreset(c.presetId, c.withDemo, { ...presetMap[c.presetId].theme, id: c.themeId }))} />
             <Button variant="ghost" className="mt-2" onClick={() => setCreating(false)}>Cancel</Button>
           </div>
         ) : null}
         {items === null ? <p className="text-sm text-muted-foreground">Loading…</p> : items.length === 0 && !creating ? (
           <div className="rounded-xl border border-dashed bg-background p-10 text-center">
-            <p className="font-medium">No portfolios yet.</p>
-            <p className="mt-1 text-sm text-muted-foreground">Create one from a template, or import your guest draft above.</p>
+            <p className="font-medium">No Prism Portfolios yet.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Build your Prism from a Prism Template, or import your guest draft above.</p>
           </div>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">

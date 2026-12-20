@@ -33,7 +33,7 @@ export function AssetField({ label, accept, value, onChange }: { label: string; 
     setError(null);
     const pre = checkFile(accept, file.name, file.size);
     if (!pre.ok) return setError(pre.error);
-    if (!env.canUpload) return setError("Sign in to upload your own files. Guest drafts can use the sample files.");
+    if (!env.canUpload) return setError("Sign in to upload your own files. Guest Prisms can use the sample files.");
     setBusy(true);
     try {
       const sign = await postJson("/api/assets/presign", { kind: accept, name: file.name, size: file.size });

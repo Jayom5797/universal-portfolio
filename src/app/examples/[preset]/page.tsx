@@ -21,9 +21,9 @@ export default async function ExamplePage({ params }: { params: Promise<{ preset
   return (
     <div>
       <div className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-b bg-background/95 px-4 py-2 text-sm backdrop-blur">
-        <Link href="/#templates" className="text-muted-foreground hover:text-foreground">← Templates</Link>
-        <span className="font-medium">Example: {p.name}</span>
-        <Link href={`/editor?preset=${p.id}`} className="ml-auto rounded-md bg-primary px-3 py-1.5 font-medium text-primary-foreground">Use this template</Link>
+        <Link href="/#templates" className="text-muted-foreground hover:text-foreground">← Prism Templates</Link>
+        <span className="font-medium">Example Prism Profile: {p.name}</span>
+        <Link href={`/editor?preset=${p.id}`} className="ml-auto rounded-md bg-primary px-3 py-1.5 font-medium text-primary-foreground">Build your Prism from this template</Link>
       </div>
       <PortfolioRenderer doc={doc} footer />
     </div>

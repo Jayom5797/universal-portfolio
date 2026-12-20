@@ -23,7 +23,7 @@ export function PortfolioRenderer({ doc, resolver, signedUrls, device = "desktop
   return (
     <AssetProvider value={resolve}>
       <div className="pf" data-theme={doc.theme.id} data-mode={doc.theme.mode} data-device={device} style={themeStyle(doc.theme)}>
-        {doc.isDemo ? <div className="pf-banner" role="note">Demo portfolio: the person and the content below are fictional sample data.</div> : null}
+        {doc.isDemo ? <div className="pf-banner" role="note">Demo Prism Profile: the person and the content below are fictional sample data.</div> : null}
         <main>
           {doc.blocks.filter((b) => b.visible).map((b) => (
             <BlockBoundary key={b.id} label={b.title || b.type} resetKey={JSON.stringify(b.data)}>
@@ -35,7 +35,7 @@ export function PortfolioRenderer({ doc, resolver, signedUrls, device = "desktop
           <footer className="pf-section">
             <div className="pf-container pf-muted flex flex-wrap justify-between gap-2 text-xs">
               <span>© {new Date().getFullYear()} {doc.profile.name}</span>
-              <Link href="/" className="pf-link">Made with Universal Portfolio</Link>
+              <Link href="/" className="pf-link">Made with Prism</Link>
             </div>
           </footer>
         ) : null}

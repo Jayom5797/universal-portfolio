@@ -21,10 +21,10 @@ const getPublished = cache(async (slug: string) => {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const doc = await getPublished((await params).slug);
-  if (!doc) return { title: "Portfolio not found" };
+  if (!doc) return { title: "Prism Profile not found" };
   const title = doc.profile.name || "Portfolio";
   const description = doc.profile.headline || doc.profile.bio.slice(0, 160);
-  return { title: { absolute: `${title}${doc.profile.headline ? ` · ${doc.profile.headline}` : ""}` }, description, openGraph: { title, description, type: "profile" } };
+  return { title: { absolute: `${title}${doc.profile.headline ? ` · ${doc.profile.headline}` : ""} · Prism Profile` }, description, openGraph: { title, description, type: "profile" } };
 }
 
 export default async function PublicPortfolio({ params }: { params: Promise<{ slug: string }> }) {

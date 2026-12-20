@@ -26,7 +26,7 @@ export interface Persistence {
   env: EditorEnv;
 }
 
-type Tab = "sections" | "profile" | "theme";
+type Tab = "facets" | "profile" | "theme";
 type SaveState = "saved" | "saving" | "dirty" | "error";
 
 const profileFields: Field[] = [
@@ -46,7 +46,7 @@ const categoryLabels: Record<BlockCategory, string> = { profile: "Profile", work
 
 export function Builder({ initial, persistence, heading }: { initial: PortfolioDoc; persistence: Persistence; heading: string }) {
   const [doc, setDoc] = useState<PortfolioDoc>(initial);
-  const [tab, setTab] = useState<Tab>("sections");
+  const [tab, setTab] = useState<Tab>("facets");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
@@ -124,20 +124,20 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
     if (!persistence.publish) return;
     const parsed = parseDoc(doc);
     if (!parsed.ok) { setPublishMsg(`Fix this before publishing: ${parsed.error}`); return; }
-    if (parsed.doc.isDemo && !confirm("This portfolio still contains the fictional sample content. Publish it anyway, labelled as a demo?")) return;
+    if (parsed.doc.isDemo && !confirm("This Prism still contains the fictional sample content. Publish it anyway, labelled as a demo?")) return;
     setPublishing(true); setPublishMsg(null);
     try {
       await persistence.publish(parsed.doc);
       setPublishedAt(new Date().toISOString());
-      setPublishMsg("Published. The public page now shows this version.");
+      setPublishMsg("Published. Your Prism Profile now shows this version.");
     } catch (e) { setPublishMsg(e instanceof Error ? e.message : "Publishing failed."); }
     finally { setPublishing(false); }
   }
 
   async function unpublish() {
-    if (!persistence.unpublish || !confirm("Take the public page offline? The draft stays.")) return;
+    if (!persistence.unpublish || !confirm("Take your Prism Profile offline? The draft stays.")) return;
     setPublishing(true);
-    try { await persistence.unpublish(); setPublishedAt(null); setPublishMsg("Unpublished. The public link now shows not found."); }
+    try { await persistence.unpublish(); setPublishedAt(null); setPublishMsg("Unpublished. The Prism Profile link now shows not found."); }
     catch (e) { setPublishMsg(e instanceof Error ? e.message : "Could not unpublish."); }
     finally { setPublishing(false); }
   }
@@ -162,10 +162,10 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
               <>
                 {publishedAt && persistence.slug ? <Button size="sm" variant="outline" render={<a href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer" />} nativeButton={false}><ExternalLink /> View live</Button> : null}
                 {publishedAt ? <Button size="sm" variant="ghost" onClick={unpublish} disabled={publishing}>Unpublish</Button> : null}
-                <Button size="sm" onClick={publish} disabled={publishing || !!error}>{publishing ? <Loader2 className="animate-spin" /> : <Globe />}{publishedAt ? "Publish changes" : "Publish"}</Button>
+                <Button size="sm" onClick={publish} disabled={publishing || !!error}>{publishing ? <Loader2 className="animate-spin" /> : <Globe />}{publishedAt ? "Publish changes" : "Publish your Prism"}</Button>
               </>
             ) : (
-              <Button size="sm" render={<Link href="/signup?from=guest" />} nativeButton={false}><Globe /> Sign up to publish</Button>
+              <Button size="sm" render={<Link href="/signup?from=guest" />} nativeButton={false}><Globe /> Sign up to publish your Prism</Button>
             )}
           </div>
         </header>
@@ -185,9 +185,9 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
 
         <div className="flex min-h-0 flex-1">
           {/* Side panel */}
-          <aside className={cn("w-full shrink-0 flex-col border-r bg-background md:flex md:w-[360px]", mobileView === "edit" ? "flex" : "hidden")} aria-label="Editor">
+          <aside className={cn("w-full shrink-0 flex-col border-r bg-background md:flex md:w-[360px]", mobileView === "edit" ? "flex" : "hidden")} aria-label="Prism Builder">
             <nav className="flex border-b" role="tablist" aria-label="Editor panels">
-              {([["sections", LayoutList, "Sections"], ["profile", User, "Profile"], ["theme", Palette, "Theme"]] as const).map(([id, Icon, label]) => (
+              {([["facets", LayoutList, "Facets"], ["profile", User, "Profile"], ["theme", Palette, "Theme"]] as const).map(([id, Icon, label]) => (
                 <button key={id} role="tab" aria-selected={tab === id} onClick={() => { setTab(id); setAdding(false); }}
                   className={cn("flex flex-1 items-center justify-center gap-1.5 py-2.5 text-sm", tab === id ? "border-b-2 border-primary font-semibold" : "text-muted-foreground")}>
                   <Icon size={15} /> {label}
@@ -195,14 +195,14 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
               ))}
             </nav>
             <div className="min-h-0 flex-1 overflow-y-auto p-3">
-              {tab === "sections" && !selected && !adding ? (
+              {tab === "facets" && !selected && !adding ? (
                 <div className="space-y-3">
-                  <p className="text-xs text-muted-foreground">Drag to reorder (or focus a handle and use Space and the arrow keys). Click a section to edit it.</p>
+                  <p className="text-xs text-muted-foreground">Facets are the parts of your Prism. Drag to reorder (or focus a handle and use Space and the arrow keys). Click a facet to edit it.</p>
                   <SectionList blocks={doc.blocks} selectedId={selectedId} onSelect={setSelectedId} onChange={setBlocks} onDuplicate={duplicate} />
-                  <Button variant="outline" className="w-full" onClick={() => setAdding(true)}><Plus /> Add section</Button>
+                  <Button variant="outline" className="w-full" onClick={() => setAdding(true)}><Plus /> Add facet</Button>
                 </div>
               ) : null}
-              {tab === "sections" && adding ? (
+              {tab === "facets" && adding ? (
                 <div className="space-y-4">
                   <Button variant="ghost" size="sm" onClick={() => setAdding(false)}><ArrowLeft /> Back</Button>
                   {grouped.map(({ c, defs }) => (
@@ -222,12 +222,12 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
                   ))}
                 </div>
               ) : null}
-              {tab === "sections" && selected && !adding ? (
+              {tab === "facets" && selected && !adding ? (
                 <div className="space-y-4" key={selected.id}>
-                  <Button variant="ghost" size="sm" onClick={() => setSelectedId(null)}><ArrowLeft /> All sections</Button>
+                  <Button variant="ghost" size="sm" onClick={() => setSelectedId(null)}><ArrowLeft /> All facets</Button>
                   <div>
                     <p className="text-xs text-muted-foreground">{getBlockDefinition(selected.type)?.label}</p>
-                    <label htmlFor="block-title" className="mt-2 block text-xs font-medium">Section heading</label>
+                    <label htmlFor="block-title" className="mt-2 block text-xs font-medium">Facet heading</label>
                     <input id="block-title" value={selected.title} onChange={(e) => updateBlock(selected.id, { title: e.target.value })}
                       className="mt-1 h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm" placeholder="(no heading)" />
                   </div>
@@ -239,13 +239,13 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
               ) : null}
               {tab === "profile" ? (
                 <div className="space-y-3">
-                  <p className="text-xs text-muted-foreground">Used by the hero and contact sections in every theme.</p>
+                  <p className="text-xs text-muted-foreground">Used by the hero and contact facets in every theme.</p>
                   <FieldForm fields={profileFields} data={doc.profile as unknown as Record<string, unknown>} onChange={(p) => setDoc((d) => ({ ...d, profile: p as unknown as Profile }))} path="profile" />
                 </div>
               ) : null}
               {tab === "theme" ? (
                 <div className="space-y-5">
-                  <p className="text-xs text-muted-foreground">Themes change only the look. Your content and section order stay exactly as they are.</p>
+                  <p className="text-xs text-muted-foreground">Themes change only the look. Your content and facet order stay exactly as they are.</p>
                   <div className="grid grid-cols-2 gap-2">
                     {themeIds.map((id) => (
                       <button key={id} onClick={() => setDoc((d) => ({ ...d, theme: { ...d.theme, id } }))} aria-pressed={doc.theme.id === id}
@@ -272,7 +272,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
                   </div>
                   {doc.isDemo ? (
                     <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-                      <p>This portfolio contains fictional sample content and shows a demo banner.</p>
+                      <p>This Prism contains fictional sample content and shows a demo banner.</p>
                       <Button size="xs" variant="outline" className="mt-2" onClick={() => { if (confirm("Remove the demo banner? Only do this after replacing the sample content with your own.")) setDoc((d) => ({ ...d, isDemo: false })); }}>I replaced the sample content</Button>
                     </div>
                   ) : null}

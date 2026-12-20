@@ -40,11 +40,11 @@ export function SectionList({ blocks, selectedId, onSelect, onChange, onDuplicat
         },
       }}>
       <SortableContext items={blocks.map((b) => b.id)} strategy={verticalListSortingStrategy}>
-        <ul className="space-y-1.5" aria-label="Sections">
+        <ul className="space-y-1.5" aria-label="Facets">
           {blocks.map((b) => (
             <Row key={b.id} block={b} label={label(b)} selected={b.id === selectedId} onSelect={() => onSelect(b.id)}
               onToggle={() => onChange(blocks.map((x) => (x.id === b.id ? { ...x, visible: !x.visible } : x)))}
-              onDelete={() => { if (confirm(`Delete the "${label(b)}" section? Its content will be removed.`)) onChange(blocks.filter((x) => x.id !== b.id)); }}
+              onDelete={() => { if (confirm(`Delete the "${label(b)}" facet? Its content will be removed.`)) onChange(blocks.filter((x) => x.id !== b.id)); }}
               onDuplicate={() => onDuplicate(b.id)} />
           ))}
         </ul>

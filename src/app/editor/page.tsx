@@ -30,10 +30,10 @@ function GuestEditor() {
       <div className="min-h-dvh">
         <SiteHeader />
         <main className="mx-auto max-w-3xl px-4 py-10">
-          <h1 className="text-3xl font-semibold tracking-tight">Start a portfolio</h1>
-          <p className="mt-2 text-sm text-muted-foreground">No account needed. Your draft is kept in this browser. Create an account when you want to upload your own files and publish.</p>
+          <h1 className="text-3xl font-semibold tracking-tight">Build your Prism</h1>
+          <p className="mt-2 text-sm text-muted-foreground">No account needed: Prism Builder keeps your draft in this browser. Create an account when you want to upload your own files and publish your Prism.</p>
           <div className="mt-8">
-            <Onboarding initialPreset={wanted ?? undefined} submitLabel="Open the editor" onDone={(c) => {
+            <Onboarding initialPreset={wanted ?? undefined} submitLabel="Open Prism Builder" onDone={(c) => {
               const d = docFromPreset(c.presetId, c.withDemo, { ...presetMap[c.presetId].theme, id: c.themeId });
               saveGuestDraft(d);
               setDoc(d);
@@ -41,7 +41,7 @@ function GuestEditor() {
           </div>
           {loadGuestDraft() ? (
             <p className="mt-6 text-xs text-muted-foreground">
-              You have a saved guest draft. <button className="underline" onClick={() => setDoc(loadGuestDraft())}>Resume it</button> or{" "}
+              You have a saved guest Prism. <button className="underline" onClick={() => setDoc(loadGuestDraft())}>Resume it</button> or{" "}
               <button className="underline" onClick={() => { if (confirm("Discard the saved guest draft?")) { clearGuestDraft(); setDoc(null); } }}>discard it</button>.
             </p>
           ) : null}
@@ -49,7 +49,7 @@ function GuestEditor() {
       </div>
     );
   }
-  return <Builder initial={doc} persistence={persistence} heading={`Guest draft · ${presetMap[doc.presetId]?.name ?? "Portfolio"} · ${themeMap[doc.theme.id].name}`} />;
+  return <Builder initial={doc} persistence={persistence} heading={`Prism Builder · guest draft · ${presetMap[doc.presetId]?.name ?? "Prism Portfolio"}`} />;
 }
 
 export default function EditorPage() {

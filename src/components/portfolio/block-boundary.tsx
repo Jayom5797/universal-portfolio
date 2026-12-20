@@ -16,14 +16,14 @@ export class BlockBoundary extends Component<{ label: string; resetKey: string; 
   }
 
   componentDidCatch(error: unknown) {
-    console.error(`Section "${this.props.label}" failed to render`, error);
+    console.error(`Facet "${this.props.label}" failed to render`, error);
   }
 
   render() {
     if (!this.state.failed) return this.props.children;
     return (
       <section className="pf-section" role="alert">
-        <div className="pf-container pf-muted text-sm">The “{this.props.label}” section could not be displayed. Other sections are unaffected.</div>
+        <div className="pf-container pf-muted text-sm">The “{this.props.label}” facet could not be displayed. The other facets are unaffected.</div>
       </section>
     );
   }
