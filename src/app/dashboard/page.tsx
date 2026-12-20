@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Loader2, Pencil, Plus, Trash2, Upload } from "lucide-react";
+import { ExternalLink, Loader2, Pencil, PencilLine, Plus, Sparkles, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/site-header";
@@ -23,7 +23,7 @@ function Dashboard() {
   const [user, setUser] = useState<{ id: string; email: string; name?: string } | null | undefined>(undefined);
   const [items, setItems] = useState<PortfolioSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [creating, setCreating] = useState(false);
+  const [creating, setCreating] = useState<null | "choose" | "ai" | "manual">(null);
   const [busy, setBusy] = useState(false);
   const [slug, setSlug] = useState("");
   const [guest, setGuest] = useState<PortfolioDoc | null>(null);
@@ -38,11 +38,12 @@ function Dashboard() {
       setUser(u);
       setSlug(slugFrom(u.name || u.email.split("@")[0]));
       setGuest(loadGuestDraft());
+      if (new URLSearchParams(window.location.search).get("start") === "ai") setCreating("ai");
       void refresh();
     }).catch(() => router.replace("/signin"));
   }, [router, refresh]);
 
-  async function create(doc: PortfolioDoc, fromGuest = false) {
+  async function create(doc: PortfolioDoc, fromGuest = false, withAi = false) {
     setError(null);
     const s = validateSlug(slug);
     if (!s.ok) return setError(`Address: ${s.error}`);
@@ -50,7 +51,7 @@ function Dashboard() {
     try {
       const id = await createPortfolio(s.slug, doc);
       if (fromGuest) clearGuestDraft();
-      router.push(`/edit/${id}`);
+      router.push(`/edit/${id}${withAi ? "?ai=1" : ""}`);
     } catch (e) { setError(e instanceof Error ? e.message : "Could not create the portfolio."); setBusy(false); }
   }
 
@@ -91,13 +92,43 @@ function Dashboard() {
         {error ? <p role="alert" className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p> : null}
         <div className="mb-4 flex items-center justify-between">
           <h1 className="text-2xl font-semibold tracking-tight">Your Prism Portfolios</h1>
-          {!creating ? <Button onClick={() => setCreating(true)}><Plus /> New Prism Portfolio</Button> : null}
+          {!creating ? <Button onClick={() => setCreating("choose")}><Plus /> New Prism Portfolio</Button> : null}
         </div>
-        {creating ? (
+        {creating === "choose" ? (
+          <div className="mb-8 grid gap-3 sm:grid-cols-2">
+            <button onClick={() => setCreating("ai")} className="spectrum-border rounded-xl p-5 text-left">
+              <Sparkles size={20} style={{ color: "var(--spectrum-1)" }} />
+              <p className="mt-2 font-semibold">Build with Prism AI</p>
+              <p className="mt-1 text-sm text-muted-foreground">Upload your résumé or just talk. Prism AI asks about your work, picks a template and builds the draft while you watch.</p>
+            </button>
+            <button onClick={() => setCreating("manual")} className="rounded-xl border bg-background p-5 text-left hover:border-primary">
+              <PencilLine size={20} />
+              <p className="mt-2 font-semibold">Build Manually</p>
+              <p className="mt-1 text-sm text-muted-foreground">Choose a Prism Template and theme, then fill each facet yourself in Prism Builder.</p>
+            </button>
+            <Button variant="ghost" className="justify-self-start" onClick={() => setCreating(null)}>Cancel</Button>
+          </div>
+        ) : null}
+        {creating === "ai" ? (
+          <form className="mb-8 space-y-3 rounded-xl border bg-background p-5" onSubmit={(e) => { e.preventDefault(); void create(docFromPreset("blank", false), false, true); }}>
+            <p className="flex items-center gap-2 font-semibold"><Sparkles size={18} style={{ color: "var(--spectrum-1)" }} /> Build with Prism AI</p>
+            <p className="text-sm text-muted-foreground">Pick your Prism Profile address. Prism AI opens next; you can switch to manual editing at any time.</p>
+            <div className="space-y-1">
+              <label htmlFor="slug-ai" className="text-sm font-medium">Prism Profile address</label>
+              <div className="flex items-center gap-1 text-sm"><span className="text-muted-foreground">/p/</span><Input id="slug-ai" value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} /></div>
+              <p className="text-xs text-muted-foreground">Nothing is public until you publish your Prism.</p>
+            </div>
+            <div className="flex gap-2">
+              <Button type="submit" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />} Start with Prism AI</Button>
+              <Button type="button" variant="ghost" onClick={() => setCreating("choose")}>Back</Button>
+            </div>
+          </form>
+        ) : null}
+        {creating === "manual" ? (
           <div className="mb-8 rounded-xl border bg-background p-5">
             <Onboarding submitLabel={busy ? "Creating…" : "Create and open Prism Builder"} busy={busy} extra={slugField}
               onDone={(c) => create(docFromPreset(c.presetId, c.withDemo, { ...presetMap[c.presetId].theme, id: c.themeId }))} />
-            <Button variant="ghost" className="mt-2" onClick={() => setCreating(false)}>Cancel</Button>
+            <Button variant="ghost" className="mt-2" onClick={() => setCreating("choose")}>Back</Button>
           </div>
         ) : null}
         {items === null ? <p className="text-sm text-muted-foreground">Loading…</p> : items.length === 0 && !creating ? (

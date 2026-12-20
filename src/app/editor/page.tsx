@@ -3,6 +3,8 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Builder, type Persistence } from "@/components/editor/builder";
+import Link from "next/link";
+import { Sparkles } from "lucide-react";
 import { Onboarding } from "@/components/editor/onboarding";
 import { SiteHeader } from "@/components/site-header";
 import { clearGuestDraft, loadGuestDraft, saveGuestDraft } from "@/lib/guest";
@@ -32,7 +34,12 @@ function GuestEditor() {
         <main className="mx-auto max-w-3xl px-4 py-10">
           <h1 className="text-3xl font-semibold tracking-tight">Build your Prism</h1>
           <p className="mt-2 text-sm text-muted-foreground">No account needed: Prism Builder keeps your draft in this browser. Create an account when you want to upload your own files and publish your Prism.</p>
-          <div className="mt-8">
+          <Link href="/signup?from=ai" className="spectrum-border mt-6 flex items-start gap-3 rounded-xl p-4">
+            <Sparkles size={20} className="mt-0.5 shrink-0" style={{ color: "var(--spectrum-1)" }} />
+            <span><span className="block font-semibold">Build with Prism AI</span><span className="block text-sm text-muted-foreground">Upload your résumé or just talk; Prism AI builds the draft. Needs a free account.</span></span>
+          </Link>
+          <p className="mt-6 text-sm font-semibold">Or build manually</p>
+          <div className="mt-3">
             <Onboarding initialPreset={wanted ?? undefined} submitLabel="Open Prism Builder" onDone={(c) => {
               const d = docFromPreset(c.presetId, c.withDemo, { ...presetMap[c.presetId].theme, id: c.themeId });
               saveGuestDraft(d);
