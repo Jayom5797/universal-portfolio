@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Loader2, Monitor, Palette, Plus, Smartphone, User, LayoutList } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Loader2, Monitor, Palette, PanelLeftClose, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blockDefinitions, getBlockDefinition, type BlockCategory, type Field } from "@/blocks/definitions";
 import { FieldForm } from "@/components/editor/field-form";
@@ -15,6 +15,8 @@ import { collectAssetKeys, createBlock, isUploadedKey, parseDoc } from "@/lib/do
 import { accentIds, newId, themeIds, type Block, type PortfolioDoc, type Profile } from "@/lib/schema";
 import { accents, themeMap } from "@/lib/themes";
 import { cn } from "@/lib/utils";
+import { PrismAiPanel, type AiBridge } from "@/components/ai/prism-ai-panel";
+import type { ChatMessage, OpOutcome } from "@/lib/ai/protocol";
 
 export interface Persistence {
   mode: "guest" | "owner";
@@ -24,9 +26,13 @@ export interface Persistence {
   slug?: string;
   publishedAt?: string | null;
   env: EditorEnv;
+  /** Prism AI conversation storage; present only for signed-in owners. */
+  ai?: { load: () => Promise<ChatMessage[]>; save: (m: ChatMessage[]) => Promise<void> };
+  initialTab?: Tab;
 }
 
-type Tab = "facets" | "profile" | "theme";
+export type Tab = "ai" | "facets" | "profile" | "theme";
+const MAX_UNDO = 30;
 type SaveState = "saved" | "saving" | "dirty" | "error";
 
 const profileFields: Field[] = [
@@ -46,7 +52,12 @@ const categoryLabels: Record<BlockCategory, string> = { profile: "Profile", work
 
 export function Builder({ initial, persistence, heading }: { initial: PortfolioDoc; persistence: Persistence; heading: string }) {
   const [doc, setDoc] = useState<PortfolioDoc>(initial);
-  const [tab, setTab] = useState<Tab>("facets");
+  const [tab, setTab] = useState<Tab>(persistence.initialTab ?? "facets");
+  const [panelWidth, setPanelWidth] = useState(persistence.initialTab === "ai" ? 440 : 360);
+  const [collapsed, setCollapsed] = useState(false);
+  // Undo history: one entry per Prism AI change set. docRef always holds the latest document synchronously.
+  const [history, setHistory] = useState<{ doc: PortfolioDoc; label: string }[]>([]);
+  const docRef = useRef<PortfolioDoc>(initial);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
@@ -60,6 +71,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
   const [publishing, setPublishing] = useState(false);
   const [publishedAt, setPublishedAt] = useState(persistence.publishedAt ?? null);
   const [publishMsg, setPublishMsg] = useState<string | null>(null);
+  useEffect(() => { docRef.current = doc; }, [doc]);
   // Debounced autosave of valid documents. Invalid documents are never saved; the error is shown instead.
   useEffect(() => {
     if (doc === lastSaved || !validation.ok) return;
@@ -120,26 +132,79 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
     });
   }
 
-  async function publish() {
-    if (!persistence.publish) return;
-    const parsed = parseDoc(doc);
-    if (!parsed.ok) { setPublishMsg(`Fix this before publishing: ${parsed.error}`); return; }
-    if (parsed.doc.isDemo && !confirm("This Prism still contains the fictional sample content. Publish it anyway, labelled as a demo?")) return;
+  /** confirmed=true when the user already approved it on a Prism AI confirmation card. */
+  async function publish(confirmed = false): Promise<OpOutcome> {
+    const fail = (message: string): OpOutcome => { setPublishMsg(message); return { op: "publish", ok: false, message }; };
+    if (!persistence.publish) return fail("Sign in to publish your Prism.");
+    const parsed = parseDoc(docRef.current);
+    if (!parsed.ok) return fail(`Fix this before publishing: ${parsed.error}`);
+    if (!confirmed && parsed.doc.isDemo && !confirm("This Prism still contains the fictional sample content. Publish it anyway, labelled as a demo?")) return fail("Publishing cancelled.");
     setPublishing(true); setPublishMsg(null);
     try {
       await persistence.publish(parsed.doc);
       setPublishedAt(new Date().toISOString());
-      setPublishMsg("Published. Your Prism Profile now shows this version.");
-    } catch (e) { setPublishMsg(e instanceof Error ? e.message : "Publishing failed."); }
+      const message = `Published. Your Prism Profile now shows this version at /p/${persistence.slug}.`;
+      setPublishMsg(message);
+      return { op: "publish", ok: true, message };
+    } catch (e) { return fail(e instanceof Error ? e.message : "Publishing failed."); }
     finally { setPublishing(false); }
   }
 
-  async function unpublish() {
-    if (!persistence.unpublish || !confirm("Take your Prism Profile offline? The draft stays.")) return;
+  async function unpublish(confirmed = false): Promise<OpOutcome> {
+    if (!persistence.unpublish) return { op: "unpublish", ok: false, message: "Nothing to unpublish." };
+    if (!confirmed && !confirm("Take your Prism Profile offline? The draft stays.")) return { op: "unpublish", ok: false, message: "Cancelled." };
     setPublishing(true);
-    try { await persistence.unpublish(); setPublishedAt(null); setPublishMsg("Unpublished. The Prism Profile link now shows not found."); }
-    catch (e) { setPublishMsg(e instanceof Error ? e.message : "Could not unpublish."); }
-    finally { setPublishing(false); }
+    try {
+      await persistence.unpublish();
+      setPublishedAt(null);
+      const message = "Unpublished. The Prism Profile link now shows not found.";
+      setPublishMsg(message);
+      return { op: "unpublish", ok: true, message };
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "Could not unpublish.";
+      setPublishMsg(message);
+      return { op: "unpublish", ok: false, message };
+    } finally { setPublishing(false); }
+  }
+
+  function commitFromAi(next: PortfolioDoc, label: string) {
+    const before = docRef.current;
+    setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), { doc: before, label }]);
+    docRef.current = next;
+    setDoc(next);
+  }
+
+  function undo(): OpOutcome {
+    const last = history[history.length - 1];
+    if (!last) return { op: "undo", ok: false, message: "There is no Prism AI change to undo." };
+    setHistory((h) => h.slice(0, -1));
+    docRef.current = last.doc;
+    setDoc(last.doc);
+    return { op: "undo", ok: true, message: `Undid: ${last.label}` };
+  }
+
+  const getDoc = useCallback(() => docRef.current, []);
+  const bridge: AiBridge | null = persistence.ai ? {
+    doc,
+    getDoc,
+    commit: commitFromAi,
+    undo,
+    canUndo: history.length > 0,
+    publish: () => publish(true),
+    unpublish: () => unpublish(true),
+    published: !!publishedAt,
+    selectedFacetId: selectedId,
+    conversation: persistence.ai,
+    onUploaded: persistence.env.onUploaded as AiBridge["onUploaded"],
+    openManual: () => setTab("facets"),
+  } : null;
+
+  function startResize(e: React.PointerEvent) {
+    const startX = e.clientX, startW = panelWidth;
+    const move = (ev: PointerEvent) => setPanelWidth(Math.min(680, Math.max(320, startW + ev.clientX - startX)));
+    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
   }
 
   const grouped = (Object.keys(categoryLabels) as BlockCategory[]).map((c) => ({ c, defs: blockDefinitions.filter((d) => d.category === c) }));
@@ -153,6 +218,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
           <span className="mx-1 h-5 w-px bg-border" />
           <h1 className="truncate text-sm font-semibold">{heading}</h1>
           <SaveBadge state={save} guest={persistence.mode === "guest"} />
+          {history.length ? <Button size="sm" variant="ghost" onClick={() => setPublishMsg(undo().message)} title={`Undo: ${history[history.length - 1].label}`}><Undo2 /> Undo</Button> : null}
           <div className="ml-auto flex items-center gap-1.5">
             <div className="hidden rounded-lg border p-0.5 md:flex" role="group" aria-label="Preview size">
               <Button size="sm" variant={device === "desktop" ? "secondary" : "ghost"} onClick={() => setDevice("desktop")} aria-pressed={device === "desktop"}><Monitor /> Desktop</Button>
@@ -161,8 +227,8 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
             {persistence.mode === "owner" ? (
               <>
                 {publishedAt && persistence.slug ? <Button size="sm" variant="outline" render={<a href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer" />} nativeButton={false}><ExternalLink /> View live</Button> : null}
-                {publishedAt ? <Button size="sm" variant="ghost" onClick={unpublish} disabled={publishing}>Unpublish</Button> : null}
-                <Button size="sm" onClick={publish} disabled={publishing || !!error}>{publishing ? <Loader2 className="animate-spin" /> : <Globe />}{publishedAt ? "Publish changes" : "Publish your Prism"}</Button>
+                {publishedAt ? <Button size="sm" variant="ghost" onClick={() => unpublish()} disabled={publishing}>Unpublish</Button> : null}
+                <Button size="sm" onClick={() => publish()} disabled={publishing || !!error}>{publishing ? <Loader2 className="animate-spin" /> : <Globe />}{publishedAt ? "Publish changes" : "Publish your Prism"}</Button>
               </>
             ) : (
               <Button size="sm" render={<Link href="/signup?from=guest" />} nativeButton={false}><Globe /> Sign up to publish your Prism</Button>
@@ -185,16 +251,38 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
 
         <div className="flex min-h-0 flex-1">
           {/* Side panel */}
-          <aside className={cn("w-full shrink-0 flex-col border-r bg-background md:flex md:w-[360px]", mobileView === "edit" ? "flex" : "hidden")} aria-label="Prism Builder">
+          {collapsed ? (
+            <div className="hidden w-10 shrink-0 flex-col items-center gap-2 border-r bg-background py-2 md:flex">
+              <Button size="icon-sm" variant="ghost" onClick={() => setCollapsed(false)} aria-label="Open the side panel" title="Open the side panel"><PanelLeftOpen /></Button>
+            </div>
+          ) : null}
+          <aside style={{ ["--panel-w" as string]: `${panelWidth}px` }} className={cn("relative w-full shrink-0 flex-col border-r bg-background md:w-[var(--panel-w)]", collapsed ? "md:hidden" : "md:flex", mobileView === "edit" ? "flex" : "hidden")} aria-label="Prism Builder">
             <nav className="flex border-b" role="tablist" aria-label="Editor panels">
-              {([["facets", LayoutList, "Facets"], ["profile", User, "Profile"], ["theme", Palette, "Theme"]] as const).map(([id, Icon, label]) => (
+              {([["ai", Sparkles, "Prism AI"], ["facets", LayoutList, "Facets"], ["profile", User, "Profile"], ["theme", Palette, "Theme"]] as const).map(([id, Icon, label]) => (
                 <button key={id} role="tab" aria-selected={tab === id} onClick={() => { setTab(id); setAdding(false); }}
                   className={cn("flex flex-1 items-center justify-center gap-1.5 py-2.5 text-sm", tab === id ? "border-b-2 border-primary font-semibold" : "text-muted-foreground")}>
-                  <Icon size={15} /> {label}
+                  <Icon size={15} style={id === "ai" ? { color: "var(--spectrum-1)" } : undefined} /> {label}
                 </button>
               ))}
+              <button className="hidden px-2 text-muted-foreground hover:text-foreground md:block" onClick={() => setCollapsed(true)} aria-label="Collapse the side panel" title="Collapse the side panel"><PanelLeftClose size={16} /></button>
             </nav>
-            <div className="min-h-0 flex-1 overflow-y-auto p-3">
+            <div role="separator" aria-orientation="vertical" aria-label="Resize the side panel" aria-valuenow={panelWidth} aria-valuemin={320} aria-valuemax={680} tabIndex={0} onPointerDown={startResize}
+              onKeyDown={(e) => { if (e.key === "ArrowLeft") setPanelWidth((w) => Math.max(320, w - 24)); if (e.key === "ArrowRight") setPanelWidth((w) => Math.min(680, w + 24)); }}
+              className="absolute -right-1 top-0 z-10 hidden h-full w-2 cursor-col-resize hover:bg-primary/20 md:block" />
+            {tab === "ai" ? (
+              <div className="min-h-0 flex-1">
+                {/* The bridge's functions read docRef only inside the panel's event handlers; rendering uses bridge.doc. */}
+                {/* eslint-disable-next-line react-hooks/refs */}
+                {bridge ? <PrismAiPanel bridge={bridge} /> : (
+                  <div className="space-y-3 p-4">
+                    <h2 className="text-base font-semibold">Build your Prism with Prism AI</h2>
+                    <p className="text-sm text-muted-foreground">Prism AI reads your résumé, asks about your work and fills your facets. It needs a free account so your files and conversation stay private to you. Your guest draft comes with you.</p>
+                    <Button render={<Link href="/signup?from=guest" />} nativeButton={false}><Sparkles /> Create an account to use Prism AI</Button>
+                  </div>
+                )}
+              </div>
+            ) : null}
+            <div className={cn("min-h-0 flex-1 overflow-y-auto p-3", tab === "ai" && "hidden")}>
               {tab === "facets" && !selected && !adding ? (
                 <div className="space-y-3">
                   <p className="text-xs text-muted-foreground">Facets are the parts of your Prism. Drag to reorder (or focus a handle and use Space and the arrow keys). Click a facet to edit it.</p>
