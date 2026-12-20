@@ -5,6 +5,7 @@ import { GitBranch, Loader2, Table } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type { Block } from "@/lib/schema";
+import { fetchGithubRepos } from "@/lib/github";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -14,20 +15,10 @@ export function GithubImport({ block, onChange }: { block: Block; onChange: (dat
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   async function run() {
-    const user = String(data.username ?? "").trim();
     setMsg(null);
-    if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,38})$/.test(user)) return setMsg("Enter a valid GitHub username first.");
     setBusy(true);
     try {
-      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=updated&per_page=30&type=owner`, { headers: { accept: "application/vnd.github+json" } });
-      if (res.status === 404) throw new Error(`GitHub has no user called "${user}".`);
-      if (res.status === 403 || res.status === 429) throw new Error("GitHub's rate limit for unauthenticated requests was reached. Try again later or add repositories by hand.");
-      if (!res.ok) throw new Error(`GitHub answered ${res.status}. Try again later.`);
-      const repos = (await res.json()) as any[];
-      const items = repos.filter((r) => !r.fork && !r.private).sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 6).map((r) => ({
-        name: String(r.name).slice(0, 100), description: String(r.description ?? "").slice(0, 400), language: String(r.language ?? "").slice(0, 40), stars: Number(r.stargazers_count) || 0, url: String(r.html_url),
-      }));
-      if (!items.length) throw new Error("No public, non-fork repositories found for this user.");
+      const items = await fetchGithubRepos(String(data.username ?? ""));
       onChange({ ...data, items, importedAt: new Date().toISOString() });
       setMsg(`Imported ${items.length} repositories. Review and edit them below.`);
     } catch (e) {
