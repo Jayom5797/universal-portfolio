@@ -12,4 +12,8 @@ copyFileSync(join(root, "build", "pdf.worker.min.mjs"), join("public", "pdf.work
 for (const dir of ["wasm", "iccs", "cmaps", "standard_fonts"]) {
   cpSync(join(root, dir), join("public", "pdfjs", dir), { recursive: true });
 }
-console.log("copied pdf.worker.min.mjs and pdfjs/{wasm,iccs,cmaps,standard_fonts}");
+// Draco decoder for compressed GLB files (CAD exports often use it).
+const draco = join("node_modules", "three", "examples", "jsm", "libs", "draco", "gltf");
+mkdirSync(join("public", "draco"), { recursive: true });
+for (const f of ["draco_decoder.js", "draco_decoder.wasm", "draco_wasm_wrapper.js"]) copyFileSync(join(draco, f), join("public", "draco", f));
+console.log("copied pdf.worker.min.mjs, pdfjs/{wasm,iccs,cmaps,standard_fonts} and draco/");
