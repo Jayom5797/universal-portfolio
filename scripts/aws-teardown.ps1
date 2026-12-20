@@ -31,6 +31,10 @@ if ($bucketExists) {
   Write-Host "$bucket  ($count objects)"
 } else { Write-Host "not found" }
 
+Write-Host "`n== Email ==" -ForegroundColor Cyan
+aws sesv2 get-email-identity --email-identity jayom5797@gmail.com --region $Region --query VerificationStatus --output text 2>$null
+aws iam get-user --user-name universal-portfolio-ses-smtp --query User.UserName --output text 2>$null
+
 if (-not $Destroy) { Write-Host "`nStatus only. Re-run with -Destroy to delete everything above."; exit 0 }
 
 Write-Host "`nThis permanently deletes: the Amplify app (site, environments, all user accounts and the Postgres data) and the S3 bucket with every uploaded file." -ForegroundColor Yellow
@@ -43,6 +47,10 @@ foreach ($envName in @("preview", "production")) {
 }
 aws amplifygen3 integration delete --name assets --app $app --region $Region --yes 2>$null | Out-Null
 aws amplifygen3 app delete --app $app --region $Region --yes
+foreach ($k in (aws iam list-access-keys --user-name universal-portfolio-ses-smtp --query "AccessKeyMetadata[].AccessKeyId" --output text 2>$null) -split "\s+" | Where-Object { $_ }) { aws iam delete-access-key --user-name universal-portfolio-ses-smtp --access-key-id $k }
+aws iam delete-user-policy --user-name universal-portfolio-ses-smtp --policy-name send-as-prism-sender 2>$null
+aws iam delete-user --user-name universal-portfolio-ses-smtp 2>$null
+aws sesv2 delete-email-identity --email-identity jayom5797@gmail.com --region $Region 2>$null
 if ($bucketExists) {
   aws s3 rm "s3://$bucket" --recursive | Out-Null
   aws s3api delete-bucket --bucket $bucket --region $Region
