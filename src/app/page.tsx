@@ -1,126 +1,162 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Box, FileText, GitBranch, Images, LineChart, Snowflake } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { PrismMark } from "@/components/brand/prism-mark";
-import { Refraction } from "@/components/brand/refraction";
+import { WordmarkHero } from "@/components/landing/wordmark-hero";
+import { Ticker } from "@/components/landing/ticker";
+import { StructureDiagram } from "@/components/landing/structure-diagram";
 import { presets } from "@/lib/presets";
 import { themeMap } from "@/lib/themes";
 
 const facets = [
-  { icon: Box, name: "3D models", text: "Upload a GLB or STL export. Visitors rotate, zoom, explode assemblies and go full screen." },
-  { icon: FileText, name: "Drawings and documents", text: "Multi-page PDF drawings, reports, lesson plans and papers, readable in the page." },
-  { icon: LineChart, name: "Charts and KPIs", text: "Type values or paste CSV. Bar, line or pie, themed to match." },
-  { icon: GitBranch, name: "GitHub projects", text: "Pull public repositories by username, then edit what shows." },
-  { icon: BookOpen, name: "Publications", text: "Authors, venue, year and DOI links for academic work." },
-  { icon: Images, name: "Galleries", text: "Render sets, site photos or drawings with captions." },
+  { name: "3D models", types: "GLB · STL", text: "Visitors rotate, zoom, explode an assembly part by part and go full screen." },
+  { name: "Drawings and documents", types: "PDF", text: "Multi-page drawings, reports, lesson plans and papers, readable inside the page." },
+  { name: "Charts and KPIs", types: "CSV", text: "Type values or paste a CSV. Bar, line or pie, in the colors of your theme." },
+  { name: "GitHub projects", types: "github.com", text: "Pull public repositories by username, then choose what shows." },
+  { name: "Publications", types: "DOI", text: "Authors, venue and year, with a link to the paper." },
+  { name: "Galleries", types: "PNG · JPEG · WebP", text: "Render sets, site photos or drawings with captions." },
 ];
 
 const steps = [
-  "Pick a Prism Template for your profession, or the Winter Wrap.",
-  "Add facets in Prism Builder: models, drawings, papers, projects. Reorder by drag or keyboard.",
-  "Switch themes freely. Your content never changes.",
-  "Publish your Prism to a Prism Profile at /p/your-name.",
+  { verb: "Pick", text: "A Prism Template for your profession, or the Winter Wrap." },
+  { verb: "Add", text: "Models, drawings, papers and projects in Prism Builder. Reorder by drag or keyboard." },
+  { verb: "Switch", text: "Themes as often as you like. Your content never changes." },
+  { verb: "Publish", text: "To a Prism Profile at /p/your-name." },
 ];
+
+const btn = "inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors";
+const btnWhiteLine = `${btn} border-2 border-white text-white hover:bg-white hover:text-[var(--ink)]`;
 
 export default function Home() {
   const wrap = presets.find((p) => p.id === "winter-wrap")!;
-  const core = presets.filter((p) => !p.seasonal && p.id !== "blank");
+  const blank = presets.find((p) => p.id === "blank");
+  const list = [...presets.filter((p) => p.id !== "winter-wrap" && p.id !== "blank"), ...(blank ? [blank] : [])];
   return (
     <div className="min-h-dvh">
-      <SiteHeader />
-      <main>
-        <section className="prism-stage">
-          <Refraction className="pointer-events-none absolute right-[-6%] top-1/2 hidden w-[40%] max-w-[620px] -translate-y-1/2 lg:block" />
-          <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:pb-28 sm:pt-24">
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/75">
-              <Snowflake size={13} /> Winter placement season: get your work online before January applications open
-            </p>
-            <h1 className="max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">
-              Your work has a <span className="text-spectrum">spectrum</span>.<br className="hidden sm:block" /> Let it show.
-            </h1>
-            <p className="mt-5 text-lg font-medium text-white/90">One identity. Your complete professional spectrum.</p>
-            <p className="mt-4 max-w-2xl text-base text-white/65">
-              Prism is a universal no-code portfolio platform. People from any profession bring their work, credentials and accomplishments together
-              into one interactive professional identity: a developer&apos;s repositories, an engineer&apos;s CAD assembly you can pull apart, a teacher&apos;s lessons, a researcher&apos;s papers.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/editor" className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:bg-white/90">
-                Build your Prism <ArrowRight size={16} />
-              </Link>
-              <Link href="/examples/mechanical" className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:bg-white/5">
-                See a CAD engineer&apos;s Prism Profile
-              </Link>
-            </div>
-            <p className="mt-4 text-xs text-white/45">No sign-up needed to try Prism Builder.</p>
-          </div>
-          <div className="spectrum-rule" />
-        </section>
-
-        <section className="border-b bg-card">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-[1.1fr_1fr] md:items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">New for the season</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight">{wrap.name}</h2>
-              <p className="mt-3 text-muted-foreground">
-                Close out the year with a Prism of what you made: highlights, your numbers month by month, milestones and plans for 2027.
-                Share it over the holidays, then add profession facets when placement season starts. Same content, different template.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/editor?preset=winter-wrap" className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Build my 2026 Prism</Link>
-                <Link href="/examples/winter-wrap" className="inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold">See an example</Link>
-              </div>
-            </div>
-            <ol className="space-y-3 text-sm">
-              {steps.map((s, i) => (
-                <li key={i} className="flex gap-3 rounded-lg border bg-background p-3">
-                  <span className="bg-spectrum grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold text-white">{i + 1}</span>{s}
-                </li>
-              ))}
-            </ol>
+      {/* Top of the page, after the Tigranz reference: near-black nav, one big wordmark, a ticker, then the reel area for the headline. */}
+      <div className="bg-[#090a0c] text-white">
+        <SiteHeader tone="dark" />
+        <section
+          id="home"
+          aria-label="Prism"
+          className="scroll-mt-[200px] px-5 pb-8 pt-[72px] min-[809px]:px-[60px] min-[809px]:pb-10 min-[1024px]:px-[120px] min-[1024px]:pb-[55px] min-[1024px]:pt-[72px] min-[1280px]:px-[140px] min-[1280px]:pb-20"
+        >
+          <div className="relative mx-auto aspect-[1.85529] w-full max-w-[1200px] overflow-hidden">
+            <WordmarkHero className="absolute left-1/2 top-1/2 w-[91%] -translate-x-1/2 -translate-y-1/2 min-[1024px]:max-[1279px]:w-[87%]" />
           </div>
         </section>
+        <Ticker />        <section className="bg-black px-4 py-20 text-center sm:py-28">
+          <h1 className="font-heading mx-auto max-w-4xl text-[2.6rem] font-medium leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+            Your work has a <em className="font-medium italic text-[var(--pig-4)]">spectrum.</em> Let it show.
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white sm:text-lg">
+            Prism is a no-code portfolio platform for people whose work does not fit a résumé: a developer&apos;s repositories, an engineer&apos;s CAD assembly
+            you can pull apart, a teacher&apos;s lessons, a researcher&apos;s papers. One page, one link.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/editor" className={`${btn} btn-accent`}>Build your Prism</Link>
+            <Link href="/examples/mechanical" className={btnWhiteLine}>Open a CAD engineer&apos;s Prism Profile</Link>
+          </div>
+          <p className="mt-4 text-sm text-white">Prism Builder works without an account. Sign up only to save and publish.</p>
+        </section>
+      </div>
 
-        <section id="templates" className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-3xl font-semibold tracking-tight">Prism Templates for real work</h2>
-          <p className="mt-2 max-w-2xl text-muted-foreground">Each template is a starting set of facets for a profession. Every facet works in every template, and every template works in every theme. The examples use fictional demo people.</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[...core, wrap, presets.find((p) => p.id === "blank")!].map((p) => (
-              <article key={p.id} className={`flex flex-col rounded-xl p-5 ${p.seasonal ? "spectrum-border" : "border bg-card"}`}>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold">{p.name}</h3>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">{themeMap[p.theme.id].name} theme</span>
-                </div>
-                <p className="mt-1 text-sm text-muted-foreground">{p.audience}</p>
-                <p className="mt-3 text-sm"><span className="font-medium">Signature facet:</span> {p.signature}</p>
-                <div className="mt-auto flex gap-2 pt-5">
-                  <Link href={`/editor?preset=${p.id}`} className="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground">Use template</Link>
-                  {p.id !== "blank" ? <Link href={`/examples/${p.id}`} className="rounded-md border px-3 py-1.5 text-sm font-medium">View example</Link> : null}
-                </div>
-              </article>
+      <main>        {/* Steps: four pigment panels, each rising in on scroll. */}
+        <section aria-labelledby="steps-h" className="mt-16 sm:mt-24">
+          <div className="mx-auto max-w-6xl px-4 pb-8">
+            <h2 id="steps-h" className="font-heading max-w-2xl text-4xl font-medium tracking-tight sm:text-5xl">From a blank page to a link <em className="italic">you can send</em></h2>
+          </div>
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li key={s.verb} data-p={i + 1} className="pig-panel grain reveal flex min-h-64 flex-col justify-between gap-10 p-6 sm:p-8 lg:min-h-96">
+                <h3 className="font-heading text-5xl font-medium sm:text-6xl">{s.verb}</h3>
+                <p className="text-base leading-relaxed">{s.text}</p>
+              </li>
             ))}
+          </ol>
+        </section>
+
+        {/* Facets: a serif index, each row floods with a pigment on hover. */}
+        <section aria-labelledby="facets-h" className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-end">
+            <h2 id="facets-h" className="font-heading text-4xl font-medium tracking-tight sm:text-6xl">Facets show <em className="italic">the work itself</em></h2>
+            <p className="max-w-md text-base leading-relaxed">
+              A facet is one part of your Prism. Add the ones your work needs, in any order. Credentials show as self-reported unless you add a source link,
+              and a link is shown as a source, never as verification.
+            </p>
+          </div>
+          <ul className="-mx-4 mt-12 border-t-2 border-foreground">
+            {facets.map((f, i) => (
+              <li key={f.name} data-p={(i % 4) + 1} className="facet-row pig-flood grid gap-3 border-b border-foreground px-4 py-6 sm:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_11rem] sm:items-center sm:gap-x-8">
+                <h3 className="font-heading text-3xl font-medium sm:text-5xl">{f.name}</h3>
+                <p className="text-sm leading-relaxed sm:text-base">{f.text}</p>
+                <span data-p={((i + 1) % 4) + 1} className="pig-chip w-fit whitespace-nowrap rounded-md px-2.5 py-1 font-mono text-xs font-medium sm:justify-self-end">{f.types}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Structure: why switching a theme never changes content. */}
+        <section aria-labelledby="doc-h" className="border-y bg-card">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+            <div className="max-w-2xl">
+              <h2 id="doc-h" className="font-heading text-4xl font-medium tracking-tight sm:text-5xl">One document, <em className="italic">many looks</em></h2>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                Your Prism is one document with three parts. The theme only decides how it looks, so you can try every theme and nothing you wrote moves.
+              </p>
+            </div>
+            <div className="reveal mt-12"><StructureDiagram /></div>
           </div>
         </section>
 
-        <section className="border-t bg-card">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <h2 className="text-3xl font-semibold tracking-tight">Facets that show the work itself</h2>
-            <p className="mt-2 max-w-2xl text-muted-foreground">A facet is one part of your Prism. Add the ones your work needs, in any order.</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {facets.map(({ icon: Icon, name, text }) => (
-                <div key={name} className="rounded-xl border bg-background p-5">
-                  <Icon size={20} style={{ color: "var(--spectrum-2)" }} />
-                  <h3 className="mt-3 font-semibold">{name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+        {/* Templates: one pigment strip per template. */}
+        <section id="templates" aria-labelledby="templates-h" className="scroll-mt-16 pt-16 sm:pt-24">
+          <div className="mx-auto max-w-6xl px-4 pb-8">
+            <h2 id="templates-h" className="font-heading text-4xl font-medium tracking-tight sm:text-6xl">Prism <em className="italic">Templates</em></h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed">Each template is a starting set of facets for one profession. Every facet works in every template, and every template works in every theme. The examples use fictional demo people.</p>
+          </div>
+          <ul>
+            {list.map((p, i) => (
+              <li key={p.id} data-p={(i % 4) + 1} className="strip pig">
+                <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-4 px-4 py-8 sm:py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_16rem] md:items-center">
+                  <div>
+                    <h3 className="strip-title font-heading text-3xl font-medium sm:text-5xl">{p.name}</h3>
+                    <p className="mt-2 text-sm sm:text-base">{p.audience}</p>
+                  </div>
+                  <p className="text-sm leading-relaxed sm:text-base">
+                    <span className="font-semibold">Signature facet.</span> {p.signature}
+                    <span className="mt-1 block text-sm">{themeMap[p.theme.id].name} theme</span>
+                  </p>
+                  <div className="flex flex-wrap gap-2 md:justify-end">
+                    <Link href={`/editor?preset=${p.id}`} className={`${btn} pig-solid`}>Use template</Link>
+                    {p.id !== "blank" ? <Link href={`/examples/${p.id}`} className={`${btn} pig-ghost`}>View example</Link> : null}
+                  </div>
                 </div>
-              ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Winter Wrap: the one ink band. */}
+        <section aria-labelledby="wrap-h" className="ink-band">
+          <div className="grid h-3 grid-cols-4" aria-hidden="true">
+            {[1, 2, 3, 4].map((n) => <div key={n} data-p={n} className="pig" />)}
+          </div>
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+            <h2 id="wrap-h" className="font-heading max-w-3xl text-4xl font-medium leading-tight tracking-tight sm:text-6xl">{wrap.name}</h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white">
+              Close out the year with a Prism of what you made: highlights, your numbers month by month, milestones and plans for 2027.
+              Share it over the holidays, then add profession facets when placement season starts. Same content, different template.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/editor?preset=winter-wrap" className={`${btn} btn-accent`}>Build my 2026 Prism</Link>
+              <Link href="/examples/winter-wrap" className={btnWhiteLine}>See the Winter Wrap example</Link>
             </div>
-            <p className="mt-8 text-xs text-muted-foreground">Credentials show as self-reported unless you add a source link, and a link is shown as a source, never as verification.</p>
           </div>
         </section>
       </main>
-      <footer className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-2"><PrismMark size={18} /> Prism · built by DeadCode Labs · runs on AWS Amplify, Amazon S3 and Postgres</span>
+      <footer>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm">
+          <span className="inline-flex items-center gap-2"><PrismMark size={22} /> Prism, built by DeadCode Labs. Runs on AWS Amplify, Amazon S3 and Postgres.</span>
           <span>MIT License</span>
         </div>
       </footer>

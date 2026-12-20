@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { PrismOrb } from "@/components/ui/prism-orb";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Loader2, Monitor, Palette, PanelLeftClose, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Monitor, Palette, PanelLeftClose, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blockDefinitions, getBlockDefinition, type BlockCategory, type Field } from "@/blocks/definitions";
 import { FieldForm } from "@/components/editor/field-form";
@@ -228,7 +229,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
               <>
                 {publishedAt && persistence.slug ? <Button size="sm" variant="outline" render={<a href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer" />} nativeButton={false}><ExternalLink /> View live</Button> : null}
                 {publishedAt ? <Button size="sm" variant="ghost" onClick={() => unpublish()} disabled={publishing}>Unpublish</Button> : null}
-                <Button size="sm" onClick={() => publish()} disabled={publishing || !!error}>{publishing ? <Loader2 className="animate-spin" /> : <Globe />}{publishedAt ? "Publish changes" : "Publish your Prism"}</Button>
+                <Button size="sm" variant="accent" onClick={() => publish()} disabled={publishing || !!error}>{publishing ? <PrismOrb /> : <Globe />}{publishedAt ? "Publish changes" : "Publish your Prism"}</Button>
               </>
             ) : (
               <Button size="sm" render={<Link href="/signup?from=guest" />} nativeButton={false}><Globe /> Sign up to publish your Prism</Button>
@@ -386,3 +387,4 @@ function SaveBadge({ state, guest }: { state: SaveState; guest: boolean }) {
   const text = state === "saved" ? `Saved ${where}` : state === "saving" ? "Saving…" : state === "dirty" ? "Unsaved changes" : "Save failed";
   return <span className={cn("rounded-full px-2 py-0.5 text-[11px]", state === "error" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground")} aria-live="polite">{text}</span>;
 }
+

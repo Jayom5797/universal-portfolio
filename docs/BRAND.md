@@ -42,6 +42,6 @@ Rules: the spectrum appears as one word of gradient text, 2 px rules (`.spectrum
 
 ## Mark
 
-`src/components/brand/prism-mark.tsx` and `src/app/icon.svg`: a white triangular prism on an ink tile, a white beam entering on the left and a spectral fan leaving on the right.
+The logo is the owner's file `prism logo.png`, processed into `public/brand/` (`prism-logo.png` full lockup, `prism-mark.png` the P, `prism-p.png` the P for the hero wordmark, `prism-wordmark.png` the PRISM letters) and `src/app/icon.png`, `apple-icon.png`, `opengraph-image.png`. `src/components/brand/prism-mark.tsx` renders it.
 
 Portfolio themes (Minimal, Editorial, Technical, Showcase) are the user's choice and do not use the brand gradient; a Prism Profile carries only "Made with Prism" in its footer.

@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
-import { Loader2, Upload, X } from "lucide-react";
+import { PrismOrb } from "@/components/ui/prism-orb";
+import { Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AssetKind } from "@/blocks/definitions";
 import type { AssetRef } from "@/lib/schema";
@@ -46,10 +47,11 @@ export function AssetField({ label, accept, value, onChange }: { label: string; 
       ) : null}
       <input ref={input} type="file" className="sr-only" accept={Object.keys(rule.types).map((e) => `.${e}`).join(",")} onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} aria-label={label} />
       <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
-        {busy ? <Loader2 className="animate-spin" /> : <Upload />}{busy ? "Uploading…" : value?.key ? "Replace file" : "Upload file"}
+        {busy ? <PrismOrb /> : <Upload />}{busy ? "Uploading…" : value?.key ? "Replace file" : "Upload file"}
       </Button>
       <p className="text-[11px] text-muted-foreground">{rule.label}</p>
       {error ? <p role="alert" className="text-xs text-destructive">{error}</p> : null}
     </div>
   );
 }
+

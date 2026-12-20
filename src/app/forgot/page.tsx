@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { PrismOrb } from "@/components/ui/prism-orb";
 import { useState } from "react";
-import { Loader2, MailCheck } from "lucide-react";
+import { MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiteHeader } from "@/components/site-header";
@@ -41,7 +42,7 @@ export default function ForgotPage() {
             <p className="text-sm text-muted-foreground">Enter the email you signed up with. We&apos;ll send a link to choose a new password.</p>
             <div className="space-y-1"><label htmlFor="email" className="text-sm font-medium">Email</label><Input id="email" name="email" type="email" autoComplete="email" required /></div>
             {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-            <Button type="submit" className="w-full" size="lg" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : null}Send reset link</Button>
+            <Button type="submit" variant="accent" className="w-full" size="lg" disabled={busy}>{busy ? <PrismOrb /> : null}Send reset link</Button>
             <p className="text-center text-sm text-muted-foreground"><Link className="underline" href="/signin">Back to sign in</Link></p>
           </form>
         )}
@@ -49,3 +50,4 @@ export default function ForgotPage() {
     </div>
   );
 }
+

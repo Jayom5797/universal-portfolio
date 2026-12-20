@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { PrismOrb } from "@/components/ui/prism-orb";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, MailCheck } from "lucide-react";
+import { MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { backend, friendlyError } from "@/lib/backend";
@@ -66,7 +67,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
         {notice ? <p role="status" className="text-sm">{notice}</p> : null}
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" disabled={busy} onClick={async () => { setBusy(true); setNotice(await resendVerification(pending)); setBusy(false); }}>
-            {busy ? <Loader2 className="animate-spin" /> : null} Send the link again
+            {busy ? <PrismOrb /> : null} Send the link again
           </Button>
           <Button variant="ghost" onClick={() => { setPending(null); setNotice(null); }}>Use another email</Button>
         </div>
@@ -92,10 +93,11 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
         {mode === "signup" ? <p className="text-xs text-muted-foreground">At least 8 characters. We&apos;ll email you a link to verify your address.</p> : null}
       </div>
       {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-      <Button type="submit" className="w-full" size="lg" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : null}{mode === "signup" ? "Create account" : "Sign in"}</Button>
+      <Button type="submit" variant="accent" className="w-full" size="lg" disabled={busy}>{busy ? <PrismOrb /> : null}{mode === "signup" ? "Create account" : "Sign in"}</Button>
       <p className="text-center text-sm text-muted-foreground">
         {mode === "signup" ? <>Have an account? <Link className="underline" href={`/signin${carry}`}>Sign in</Link></> : <>New here? <Link className="underline" href={`/signup${carry}`}>Create an account</Link></>}
       </p>
     </form>
   );
 }
+

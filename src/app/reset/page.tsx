@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { PrismOrb } from "@/components/ui/prism-orb";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SiteHeader } from "@/components/site-header";
@@ -40,7 +41,7 @@ function ResetForm() {
       <div className="space-y-1"><label htmlFor="password" className="text-sm font-medium">New password</label><Input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required /></div>
       <div className="space-y-1"><label htmlFor="confirm" className="text-sm font-medium">Repeat new password</label><Input id="confirm" name="confirm" type="password" autoComplete="new-password" minLength={8} required /></div>
       {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-      <Button type="submit" className="w-full" size="lg" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : null}Set new password</Button>
+      <Button type="submit" variant="accent" className="w-full" size="lg" disabled={busy}>{busy ? <PrismOrb /> : null}Set new password</Button>
     </form>
   );
 }
@@ -56,3 +57,4 @@ export default function ResetPage() {
     </div>
   );
 }
+

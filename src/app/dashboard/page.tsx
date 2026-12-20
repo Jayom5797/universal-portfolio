@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { LoadingState, PrismOrb } from "@/components/ui/prism-orb";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Loader2, Pencil, PencilLine, Plus, Sparkles, Trash2, Upload } from "lucide-react";
+import { ExternalLink, Pencil, PencilLine, Plus, Sparkles, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/site-header";
@@ -85,7 +86,7 @@ function Dashboard() {
             <Upload size={18} />
             <span className="flex-1">You have a guest Prism in this browser ({presetMap[guest.presetId]?.name ?? "portfolio"}, {guest.blocks.length} facets). Import it into your account with the address below.</span>
             <Input className="w-44" value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} aria-label="Address for imported draft" />
-            <Button size="sm" disabled={busy} onClick={() => create(guest, true)}>{busy ? <Loader2 className="animate-spin" /> : null}Import draft</Button>
+            <Button size="sm" disabled={busy} onClick={() => create(guest, true)}>{busy ? <PrismOrb /> : null}Import draft</Button>
             <Button size="sm" variant="ghost" onClick={() => { if (confirm("Discard the guest draft from this browser?")) { clearGuestDraft(); setGuest(null); } }}>Discard</Button>
           </div>
         ) : null}
@@ -119,7 +120,7 @@ function Dashboard() {
               <p className="text-xs text-muted-foreground">Nothing is public until you publish your Prism.</p>
             </div>
             <div className="flex gap-2">
-              <Button type="submit" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />} Start with Prism AI</Button>
+              <Button type="submit" disabled={busy}>{busy ? <PrismOrb /> : <Sparkles />} Start with Prism AI</Button>
               <Button type="button" variant="ghost" onClick={() => setCreating("choose")}>Back</Button>
             </div>
           </form>
@@ -131,7 +132,7 @@ function Dashboard() {
             <Button variant="ghost" className="mt-2" onClick={() => setCreating("choose")}>Back</Button>
           </div>
         ) : null}
-        {items === null ? <p className="text-sm text-muted-foreground">Loading…</p> : items.length === 0 && !creating ? (
+        {items === null ? <LoadingState /> : items.length === 0 && !creating ? (
           <div className="rounded-xl border border-dashed bg-background p-10 text-center">
             <p className="font-medium">No Prism Portfolios yet.</p>
             <p className="mt-1 text-sm text-muted-foreground">Build your Prism from a Prism Template, or import your guest draft above.</p>
@@ -162,5 +163,6 @@ function Dashboard() {
 }
 
 export default function DashboardPage() {
-  return <Suspense fallback={<p className="p-8 text-sm text-muted-foreground">Loading…</p>}><Dashboard /></Suspense>;
+  return <Suspense fallback={<LoadingState />}><Dashboard /></Suspense>;
 }
+

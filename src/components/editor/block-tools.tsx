@@ -1,7 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
-import { GitBranch, Loader2, Table } from "lucide-react";
+import { PrismOrb } from "@/components/ui/prism-orb";
+import { GitBranch, Table } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import type { Block } from "@/lib/schema";
@@ -29,7 +30,7 @@ export function GithubImport({ block, onChange }: { block: Block; onChange: (dat
   }
   return (
     <div className="space-y-1.5 rounded-lg border border-dashed p-3">
-      <Button type="button" size="sm" variant="secondary" onClick={run} disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : <GitBranch />} Import from GitHub</Button>
+      <Button type="button" size="sm" variant="secondary" onClick={run} disabled={busy}>{busy ? <PrismOrb /> : <GitBranch />} Import from GitHub</Button>
       <p className="text-[11px] text-muted-foreground">Replaces the list with up to 6 of the user&apos;s public repositories, most-starred first.</p>
       {msg ? <p role="status" className="text-xs">{msg}</p> : null}
     </div>
@@ -64,3 +65,4 @@ export function CsvImport({ block, onChange }: { block: Block; onChange: (data: 
     </div>
   );
 }
+

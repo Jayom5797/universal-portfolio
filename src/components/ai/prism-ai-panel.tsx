@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUp, Check, FileText, GitBranch, Loader2, MessageSquare, Paperclip, PencilLine, RefreshCw, Sparkles, Undo2, X } from "lucide-react";
+import { LoadingState, PrismOrb } from "@/components/ui/prism-orb";
+import { ArrowUp, Check, FileText, GitBranch, MessageSquare, Paperclip, PencilLine, RefreshCw, Sparkles, Undo2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PrismMark } from "@/components/brand/prism-mark";
 import { applyDocOp, contextFor } from "@/lib/ai/ops";
@@ -320,7 +321,7 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
 
       {/* Conversation */}
       <div ref={scroller} className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-4" aria-live="polite">
-        {!loaded ? <p className="text-sm text-muted-foreground">Loading conversation…</p> : null}
+        {!loaded ? <LoadingState label="Loading conversation" /> : null}
         {empty ? (
           <div className="space-y-4">
             <div>
@@ -419,7 +420,7 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
         {busy ? (
           <div className="space-y-1 text-sm">
             {draft ? <p className="whitespace-pre-wrap">{draft}</p> : null}
-            {status ? <p className="flex items-center gap-2 text-xs text-muted-foreground"><Loader2 size={13} className="animate-spin" /> {status}</p> : null}
+            {status ? <p className="flex items-center gap-2 text-xs text-muted-foreground"><PrismOrb /> {status}</p> : null}
           </div>
         ) : null}
 
@@ -441,7 +442,7 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
           <ul className="mb-2 flex flex-wrap gap-1.5">
             {pending.map((p) => (
               <li key={p.id} data-upload={p.status} className={cn("flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs", p.status === "error" && "border-destructive/40 text-destructive")}>
-                {p.status === "uploading" ? <Loader2 size={12} className="animate-spin" /> : <Paperclip size={12} />}
+                {p.status === "uploading" ? <PrismOrb /> : <Paperclip size={12} />}
                 <span className="max-w-36 truncate" title={p.file.name}>{p.file.name}</span>
                 <span className="text-muted-foreground">{p.status === "error" ? p.error : kindLabel[p.kind]}</span>
                 {p.status === "ready" && extOf(p.file.name) === "pdf" ? (
@@ -468,3 +469,4 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
     </div>
   );
 }
+

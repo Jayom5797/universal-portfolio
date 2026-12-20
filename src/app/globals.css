@@ -8,7 +8,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-mono-jb);
-  --font-heading: var(--font-inter);
+  --font-heading: var(--font-fraunces);
+  --font-logo: "Sogea", var(--font-grotesk), sans-serif;
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -31,57 +32,142 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Prism brand: neutral ink foundation, one controlled spectral gradient as the accent. See docs/BRAND.md. */
+/* Logo face. Drop Sogea.woff2 / Sogea.woff / Sogea.otf into public/fonts/ to activate it; until then the wordmark uses Space Grotesk. */
+@font-face {
+  font-family: "Sogea";
+  src: url("/fonts/Sogea.woff2") format("woff2"), url("/fonts/Sogea.woff") format("woff"), url("/fonts/Sogea.otf") format("opentype");
+  font-display: swap;
+}
+
+/* Prism brand, light only: warm paper, ink, and the four pigments of one split beam. See DESIGN.md. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.985 0.003 270);
-  --foreground: oklch(0.19 0.02 275);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.02 275);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.02 275);
-  --primary: oklch(0.22 0.03 275);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.955 0.008 275);
-  --secondary-foreground: oklch(0.25 0.03 275);
-  --muted: oklch(0.96 0.006 275);
-  --muted-foreground: oklch(0.48 0.02 275);
-  --accent: oklch(0.95 0.025 285);
-  --accent-foreground: oklch(0.32 0.1 285);
+  --radius: 0.5rem;
+  --background: #f6f3ee;
+  --foreground: #0d0d14;
+  --card: #fbfaf7;
+  --card-foreground: #0d0d14;
+  --popover: #fbfaf7;
+  --popover-foreground: #0d0d14;
+  --primary: #0d0d14;
+  --primary-foreground: #fbfaf7;
+  --secondary: #ebe7df;
+  --secondary-foreground: #22222c;
+  --muted: #ebe7df;
+  --muted-foreground: #55535e;
+  --accent: #ece8fb;
+  --accent-foreground: #2a1a7a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.008 275);
-  --input: oklch(0.88 0.01 275);
-  --ring: oklch(0.56 0.16 285);
-  /* The spectrum: violet → blue → cyan → amber, held at moderate saturation. */
-  --spectrum-1: #7c5cff;
-  --spectrum-2: #3b82f6;
-  --spectrum-3: #14b8c6;
-  --spectrum-4: #f2a93b;
-  --spectrum: linear-gradient(100deg, var(--spectrum-1) 0%, var(--spectrum-2) 38%, var(--spectrum-3) 70%, var(--spectrum-4) 100%);
+  --border: #dcd7cc;
+  --input: #cdc7ba;
+  --ring: #5a3df0;
+  --pig-1: #5a3df0;
+  --pig-2: #2a62f0;
+  --pig-3: #19d3c0;
+  --pig-4: #ffb52e;
+  --pig-1-lite: #a08cff;
+  --pig-2-lite: #7aa0ff;
+  --spectrum-1: var(--pig-1);
+  --spectrum-2: var(--pig-2);
+  --spectrum-3: var(--pig-3);
+  --spectrum-4: var(--pig-4);
+  --spectrum: linear-gradient(90deg, var(--spectrum-1) 0 25%, var(--spectrum-2) 25% 50%, var(--spectrum-3) 50% 75%, var(--spectrum-4) 75% 100%);
   --ink: #0d0d14;
+  --grad-cta: linear-gradient(100deg, var(--pig-1-lite) 0%, var(--pig-2-lite) 34%, var(--pig-3) 68%, var(--pig-4) 100%);
 }
 
 @layer components {
-  /* Gradient text for one or two words per view, never whole paragraphs. */
-  .text-spectrum { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-spectrum { color: var(--spectrum-1); }
   .bg-spectrum { background: var(--spectrum); }
-  /* A 2px spectral line, used under the site header and on primary surfaces. */
-  .spectrum-rule { height: 2px; background: var(--spectrum); opacity: 0.85; }
-  /* Spectral hairline border for highlighted cards. */
-  .spectrum-border { border: 1px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--spectrum) border-box; }
-  /* Dark hero foundation with a faint refracted beam: white light in from the left, a narrow fan out to the right. */
+  .spectrum-rule { height: 3px; background: var(--spectrum); }
+  /* Highlighted card (Prism AI entry points): ink border with the four-band rule on top. */
+  .spectrum-border { border: 1px solid var(--foreground); position: relative; background: var(--card); }
+  .spectrum-border::before { content: ""; position: absolute; inset: -1px -1px auto -1px; height: 3px; background: var(--spectrum); }
+  .font-logo { font-family: "Sogea", var(--font-grotesk), sans-serif; letter-spacing: 0.02em; }
   .prism-stage { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: #f4f4f8; }
-  .prism-stage::before {
-    content: ""; position: absolute; inset: -20% -10% auto auto; width: 75%; height: 140%; z-index: -1;
-    background: conic-gradient(from 200deg at 0% 50%, transparent 0deg, rgba(124,92,255,.22) 8deg, rgba(59,130,246,.2) 14deg, rgba(20,184,198,.18) 20deg, rgba(242,169,59,.16) 26deg, transparent 32deg);
-    filter: blur(28px); transform: rotate(-6deg);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .prism-stage::before { animation: prism-drift 18s ease-in-out infinite alternate; }
-  }
-  @keyframes prism-drift { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(-3deg) translateY(-3%); } }
-}
 
+  /* Grain: a noise tile laid over a gradient surface. Add .grain to the surface and keep its children above with relative z-10. */
+  .grain { position: relative; isolation: isolate; }
+  .grain::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("/art/grain.svg"); mix-blend-mode: soft-light; opacity: .55; border-radius: inherit; }
+  .grain > * { position: relative; z-index: 1; }
+
+
+  /* Pigment blocks. One data-p (1 to 4) sets the colors; text and button colors are fixed per pigment for contrast. */
+  [data-p="1"] { --pig-c: var(--pig-1); --pig-on: #fff; --pig-btn-bg: #fff; --pig-btn-fg: var(--ink); }
+  [data-p="2"] { --pig-c: var(--pig-2); --pig-on: #fff; --pig-btn-bg: #fff; --pig-btn-fg: var(--ink); }
+  [data-p="3"] { --pig-c: var(--pig-3); --pig-on: var(--ink); --pig-btn-bg: var(--ink); --pig-btn-fg: #fff; }
+  [data-p="4"] { --pig-c: var(--pig-4); --pig-on: var(--ink); --pig-btn-bg: var(--ink); --pig-btn-fg: #fff; }
+  .pig { background: var(--pig-c); color: var(--pig-on); }
+  .pig-panel { background: radial-gradient(120% 100% at 0% 0%, rgb(255 255 255 / .2), transparent 58%), var(--pig-c); color: var(--pig-on); }
+  .pig-solid { background: var(--pig-btn-bg); color: var(--pig-btn-fg); }
+  .pig-solid:hover { opacity: .88; }
+  .pig-ghost { border: 2px solid currentColor; }
+  .pig-ghost:hover { background: var(--pig-btn-bg); color: var(--pig-btn-fg); border-color: var(--pig-btn-bg); }
+  .pig-chip { background: var(--pig-c); color: var(--pig-on); }
+  .pig-flood:hover { background: var(--pig-c); color: var(--pig-on); }
+
+  /* Ink band: Winter Wrap and the auth panel base. */
+  .ink-band { background: url("/art/aurora.svg") center bottom / cover no-repeat, #151833; color: #f4f4f8; border-top: 1px solid rgb(255 255 255 / .12); }
+
+  /* Sign-in and sign-up stage: paper with a soft brand glow behind the form (one of the five gradient places, see DESIGN.md). */
+  .auth-stage { background: radial-gradient(42% 38% at 50% 40%, rgb(90 61 240 / .16), transparent 72%), radial-gradient(30% 30% at 64% 56%, rgb(25 211 192 / .14), transparent 72%), radial-gradient(28% 28% at 36% 58%, rgb(42 98 240 / .12), transparent 72%), var(--background); }
+
+  /* Primary action: the one gradient button per screen. Ink text holds 6:1 or better on every stop. */
+  .btn-accent { background-image: var(--grad-cta); background-size: 200% 100%; background-position: 0% 0%; color: var(--ink); font-weight: 600; transition: background-position .5s ease, transform .15s ease, box-shadow .25s ease; }
+  .btn-accent:hover { background-position: 100% 0%; }
+  .btn-accent:focus-visible { box-shadow: 0 0 0 3px var(--background), 0 0 0 5px var(--ink); }
+  .btn-accent[disabled] { filter: saturate(.4); }
+
+  /* Prism orb: loader. A four-pigment sphere with a fixed highlight. */
+  .orb { --orb: 1rem; position: relative; display: inline-block; flex-shrink: 0; width: var(--orb); height: var(--orb); border-radius: 9999px; vertical-align: -0.15em; }
+  .orb[data-size="md"] { --orb: 1.75rem; }
+  .orb[data-size="lg"] { --orb: 3.25rem; }
+  .orb::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(from 0deg, var(--pig-1), var(--pig-2), var(--pig-3), var(--pig-4), var(--pig-1)); }
+  .orb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .9) 0 7%, transparent 34%), radial-gradient(circle at 50% 120%, rgb(13 13 20 / .35), transparent 60%); }
+  .loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 3rem 1rem; color: var(--muted-foreground); font-size: .875rem; }
+
+
+  /* Motion: only when the visitor has not asked for less. */
+  @media (prefers-reduced-motion: no-preference) {
+    .orb::before { animation: orb-spin 1.3s linear infinite; }
+    .orb { animation: orb-breathe 2.4s ease-in-out infinite; }
+    .btn-accent:active { transform: scale(.97); }
+    .strip-title { transition: transform .25s ease; }
+    .strip:hover .strip-title, .strip:focus-within .strip-title { transform: translateX(10px); }
+    .facet-row { transition: background-color .2s ease, color .2s ease; }
+    @supports (animation-timeline: view()) {
+      .reveal { animation: reveal-rise both ease-out; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    }
+  }
+  @keyframes orb-spin { to { transform: rotate(360deg); } }
+  @keyframes orb-breathe { 0%, 100% { scale: 1; } 50% { scale: .86; } }
+  @keyframes reveal-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+  /* ---- Landing hero (Tigranz style): letters drift on their own beat, the ticker scrolls. ---- */
+  .wm-letter { transform-box: fill-box; transform-origin: center; }
+  .ticker { overflow: hidden; background: #090a0c; border-top: 1px solid #222; padding: 10px; }
+  .ticker-track { display: flex; width: max-content; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wm-letter { animation: wm-pop .8s cubic-bezier(.34, 1.56, .64, 1) both, wm-bob 5s ease-in-out infinite; animation-delay: calc(.2s + var(--i) * .22s), calc(var(--i) * -1s); }
+    .ticker-track { animation: ticker-scroll 40s linear infinite; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+  }
+  @keyframes wm-bob { 0%, 100% { translate: 0 0; rotate: -1.5deg; } 50% { translate: 0 -12px; rotate: 1.5deg; } }
+  @keyframes wm-pop { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+  @keyframes swap-a { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes swap-b { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+  /* Ticker entry that swaps between two words: both sit in one grid cell so the width is the wider word. */
+  .tick-swap { display: grid; }
+  .tick-swap > span { grid-area: 1 / 1; white-space: nowrap; }
+  .tick-swap > span:nth-child(2) { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tick-swap > span:nth-child(1) { animation: swap-a 6s infinite; }
+    .tick-swap > span:nth-child(2) { animation: swap-b 6s infinite; }
+  }
+
+  /* Visible keyboard focus everywhere in the app shell. */
+  :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -122,4 +208,7 @@
 .pf-rule { border-color: var(--pf-border); }
 .pf-banner { background: var(--pf-chip-bg); color: var(--pf-chip-fg); font-size: .82rem; text-align: center; padding: .45rem 1rem; }
 .pf img { max-width: 100%; display: block; }
+
+
+
 

@@ -3,6 +3,7 @@ import { Fraunces, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Fraunces is the app shell heading face and also used by the Editorial portfolio theme.
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });

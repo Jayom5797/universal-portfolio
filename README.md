@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src/app/icon.svg" width="72" alt="Prism mark" />
+<img src="public/brand/prism-mark.png" width="72" alt="Prism mark" />
 
 ### Prism · a universal no-code portfolio platform
 
@@ -454,7 +454,7 @@ Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `o
 
 <div align="center">
 
-<img src="src/app/icon.svg" width="40" alt="Prism mark" />
+<img src="public/brand/prism-mark.png" width="40" alt="Prism mark" />
 
 MIT License · Prism, built by DeadCode Labs
 

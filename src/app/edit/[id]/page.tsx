@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LoadingState } from "@/components/ui/prism-orb";
 import { use, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Builder, type Persistence } from "@/components/editor/builder";
@@ -38,6 +39,6 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
   }), [id, state]);
 
   if (error) return <div className="p-8 text-sm"><p role="alert">{error}</p><Link className="mt-3 inline-block underline" href="/dashboard">Back to dashboard</Link></div>;
-  if (!state || !persistence) return <p className="p-8 text-sm text-muted-foreground">Loading portfolio…</p>;
+  if (!state || !persistence) return <LoadingState label="Loading portfolio" />;
   return <Builder initial={state.doc} persistence={persistence} heading={`/p/${state.slug}`} />;
 }

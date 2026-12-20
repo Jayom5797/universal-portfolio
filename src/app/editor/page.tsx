@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
+import { LoadingState } from "@/components/ui/prism-orb";
 import { useSearchParams } from "next/navigation";
 import { Builder, type Persistence } from "@/components/editor/builder";
 import Link from "next/link";
@@ -26,7 +27,7 @@ function GuestEditor() {
 
   const persistence = useMemo<Persistence>(() => ({ mode: "guest", save: async (d) => saveGuestDraft(d), env: { canUpload: false } }), []);
 
-  if (doc === undefined) return <p className="p-8 text-sm text-muted-foreground">Loading…</p>;
+  if (doc === undefined) return <LoadingState />;
   if (!doc) {
     return (
       <div className="min-h-dvh">
@@ -60,5 +61,5 @@ function GuestEditor() {
 }
 
 export default function EditorPage() {
-  return <Suspense fallback={<p className="p-8 text-sm text-muted-foreground">Loading…</p>}><GuestEditor /></Suspense>;
+  return <Suspense fallback={<LoadingState />}><GuestEditor /></Suspense>;
 }
