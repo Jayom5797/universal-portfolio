@@ -5,7 +5,7 @@
       // Production trusts only its own Amplify URLs (added automatically), not the local dev server.
       "backend": {
         "auth": {
-          "appName": "Universal Portfolio",
+          "appName": "Prism",
           "emailAndPassword": { "enabled": true }
         }
       }
@@ -19,7 +19,7 @@
   },
   "backend": {
     "auth": {
-      "appName": "Universal Portfolio",
+      "appName": "Prism",
       "emailAndPassword": { "enabled": true },
       "trustedOrigins": ["http://localhost:3000"]
     }
