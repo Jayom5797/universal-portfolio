@@ -8,8 +8,9 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
 
 export const metadata: Metadata = {
-  title: { default: "Universal Portfolio · one professional identity, any discipline", template: "%s · Universal Portfolio" },
-  description: "Build and publish a portfolio for any profession without code: interactive 3D models, PDFs, charts, publications and GitHub projects, in themes you can switch anytime.",
+  title: { default: "Prism · Your work has a spectrum. Let it show.", template: "%s · Prism" },
+  description: "Prism is a universal no-code portfolio platform that brings your work, credentials and accomplishments together into one interactive professional identity: 3D models, drawings, papers, repositories and charts, for any profession.",
+  applicationName: "Prism",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
