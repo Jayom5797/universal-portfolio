@@ -2,21 +2,13 @@
 
 | Item | Value |
 |---|---|
-| Sender | `Prism <jayom5797@gmail.com>`, verified SES identity (us-east-1) |
-| SMTP | `email-smtp.us-east-1.amazonaws.com:587`, IAM user `universal-portfolio-ses-smtp` allowed only `ses:SendRawEmail` as that identity; credentials in Amplify BACKEND secrets `SES_SMTP_USERNAME` / `SES_SMTP_PASSWORD` (preview and production) |
-| Templates | `email-templates/verification.html`, `resetPassword.html` (validated with `aws amplifygen3 templates validate`) |
-| Preview | Sends through SES with the templates. Verification not required (keeps automated tests working) |
-| Production | Verification required for every account; older accounts are asked on their next sign-in. Sent by Amplify's built-in sender (100 emails/day, plain design) until SES production access is granted |
-| SES status | Sandbox; production access requested 20 Dec 2026, status PENDING |
+| Sender | `Prism <jayom5797@gmail.com>` through Gmail SMTP (`smtp.gmail.com:587`) with a Google app password |
+| Secrets | Amplify BACKEND secrets `GMAIL_SMTP_USERNAME` and `GMAIL_SMTP_PASSWORD` in preview and production |
+| Templates | `email-templates/verification.html`, `resetPassword.html`; logo served from `/email/prism-mark.png` |
+| Production | Email verification required; older accounts are asked on their next sign-in |
+| Preview | Same sender and templates; verification not required, so automated tests keep working |
+| Why not SES | SES production access was refused on 20 Dec 2026 for a gmail.com sender. With a domain of our own, SES can replace Gmail by changing the `smtp` block |
 
-## When SES production access is granted
+Gmail limits how many messages a personal account sends per day (Google's limit, not checked here); fine for a hackathon, not for launch.
 
-1. Copy the `platform.customEmail.smtp` block from the root `backend.auth` in `amplify.jsonc` into `env.production.backend.auth`.
-2. `aws amplifygen3 deploy -e production`.
-3. Request a password reset for a real account and check the email.
-
-Until then, SES in the sandbox can only deliver to verified addresses, so it must not send production sign-up email.
-
-## Pages
-
-`/signup` and `/signin` show "Check your inbox" with a resend button when the email is unverified · `/verified` (link target) · `/forgot` · `/reset?token=`.
+Pages: `/signup` and `/signin` show "Check your inbox" with a resend button while unverified · `/verified` · `/forgot` · `/reset?token=`.
