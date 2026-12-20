@@ -232,6 +232,25 @@ const renderers: Record<string, (p: RenderProps) => ReactNode> = {
       </Section>
     );
   },
+  equipment: ({ block, data }) => (
+    <Section block={block}>
+      {data.intro ? <p className="pf-muted mb-5 max-w-3xl">{data.intro}</p> : null}
+      {data.items?.length ? (
+        <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-3 @5xl:grid-cols-4">
+          {data.items.map((m: D, i: number) => (
+            <div key={i} className="pf-card flex flex-col">
+              <Img asset={m.image} alt={m.name || ""} className="aspect-[4/3] w-full object-cover" />
+              <div className="flex flex-1 flex-col gap-1 p-4">
+                <h3 className="pf-h3 text-base">{m.name}</h3>
+                {m.spec ? <p className="pf-mono pf-accent text-xs">{m.spec}</p> : null}
+                {m.notes ? <p className="pf-muted text-sm">{m.notes}</p> : null}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : <Empty what="machines" />}
+    </Section>
+  ),
   gallery: ({ block, data }) => (
     <Section block={block} wide>
       {data.items?.length ? (

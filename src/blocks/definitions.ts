@@ -201,6 +201,23 @@ export const blockDefinitions: BlockDefinition[] = [
     }),
   }),
   def({
+    type: "equipment",
+    label: "Machines & equipment",
+    description: "Machines, instruments, tools or production lines you have run, with capacity or model and an optional photo.",
+    category: "work",
+    defaultTitle: "Machines & equipment",
+    fields: [
+      { kind: "textarea", name: "intro", label: "Intro (optional)", placeholder: "Injection moulding machines from 50T to 450T" },
+      { kind: "list", name: "items", label: "Machines / equipment", itemLabel: "Machine", max: 30, fields: [
+        { kind: "text", name: "name", label: "Name or brand", placeholder: "Milacron" },
+        { kind: "text", name: "spec", label: "Capacity / model", placeholder: "250T" },
+        { kind: "text", name: "notes", label: "What you did with it", placeholder: "Mould setting and changeovers" },
+        { kind: "asset", name: "image", label: "Photo (optional)", accept: "image" },
+      ] },
+    ],
+    schema: z.object({ intro: s(600), items: list(z.object({ name: s(100), spec: s(80), notes: s(300), image: optAsset }), 30) }),
+  }),
+  def({
     type: "model3d",
     label: "3D model viewer",
     description: "An interactive GLB or STL model visitors can rotate, zoom and view full screen.",
