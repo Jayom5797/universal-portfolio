@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { getServerUser } from "@/lib/server/backend";
 import { deleteObject, headObject, readHead } from "@/lib/server/s3";
-import { checkFile, extOf, sniff } from "@/lib/uploads";
+import { uploadKinds, checkFile, extOf, sniff } from "@/lib/uploads";
 
-const body = z.object({ key: z.string().max(300), kind: z.enum(["model", "document", "image"]), name: z.string().min(1).max(200) });
+const body = z.object({ key: z.string().max(300), kind: z.enum(uploadKinds), name: z.string().min(1).max(200) });
 
 /** After the browser uploads to S3, the server checks size and file signature; invalid files are deleted. */
 export async function POST(request: Request) {

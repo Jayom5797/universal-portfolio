@@ -1,6 +1,7 @@
 import { backend, friendlyError } from "@/lib/backend";
 import { parseDoc } from "@/lib/doc";
 import { RESERVED_SLUGS, type PortfolioDoc, slugSchema } from "@/lib/schema";
+import { chatMessage, type ChatMessage } from "@/lib/ai/protocol";
 
 export interface PortfolioRow {
   id: string;
@@ -86,6 +87,20 @@ export async function unpublishPortfolio(id: string) {
 
 export async function deletePortfolio(id: string) {
   const { error } = await backend().from("portfolios").delete().eq("id", id);
+  if (error) fail(error);
+}
+
+/** Prism AI conversation for one portfolio (owner-only by RLS). Invalid stored messages are dropped. */
+export async function loadConversation(portfolioId: string): Promise<ChatMessage[]> {
+  const { data, error } = await backend().from("ai_conversations").select("messages").eq("portfolio_id", portfolioId).maybeSingle();
+  if (error) fail(error);
+  const raw = (data as { messages?: unknown } | null)?.messages;
+  if (!Array.isArray(raw)) return [];
+  return raw.map((m) => chatMessage.safeParse(m)).filter((r) => r.success).map((r) => r.data!).slice(-60);
+}
+
+export async function saveConversation(portfolioId: string, messages: ChatMessage[]) {
+  const { error } = await backend().from("ai_conversations").upsert({ portfolio_id: portfolioId, messages: messages.slice(-60), updated_at: new Date().toISOString() }, { onConflict: "portfolio_id" });
   if (error) fail(error);
 }
 

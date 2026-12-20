@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { getServerUser } from "@/lib/server/backend";
 import { presignUpload } from "@/lib/server/s3";
-import { checkFile, uploadRules } from "@/lib/uploads";
+import { uploadKinds, checkFile, uploadRules } from "@/lib/uploads";
 
-const body = z.object({ kind: z.enum(["model", "document", "image"]), name: z.string().min(1).max(200), size: z.number().int().positive() });
+const body = z.object({ kind: z.enum(uploadKinds), name: z.string().min(1).max(200), size: z.number().int().positive() });
 
 export async function POST(request: Request) {
   const user = await getServerUser();
