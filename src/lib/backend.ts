@@ -31,6 +31,11 @@ export function friendlyError(error: { code?: string; message?: string } | null 
     case "23505": return "That address is already taken. Choose another.";
     case "42501": return "You don't have permission to do that. Sign in again.";
     case "over_request_rate_limit": return "Too many attempts. Wait a minute and try again.";
+    case "EMAIL_NOT_VERIFIED": return "Verify your email first. We sent you a link.";
+    case "INVALID_TOKEN":
+    case "TOKEN_EXPIRED": return "This link has expired or was already used. Ask for a new one.";
+    case "PASSWORD_TOO_LONG": return "That password is too long.";
+    case "INVALID_CALLBACK_URL": return "Something is misconfigured on our side. Please try again later.";
     default: return "Something went wrong. Please try again.";
   }
 }
