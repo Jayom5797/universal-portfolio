@@ -20,14 +20,10 @@ const shots = process.argv[3] || ".";
 
   // Example CAD page: GLB viewer element and STL canvas appear.
   await p.goto(`${base}/examples/mechanical`, { waitUntil: "networkidle" });
-  await p.waitForSelector("model-viewer", { timeout: 20000 });
-  const mvLoaded = await p.evaluate(() => new Promise((res) => {
-    const mv = document.querySelector("model-viewer");
-    if (mv.loaded) return res(true);
-    mv.addEventListener("load", () => res(true));
-    setTimeout(() => res(!!mv.loaded), 15000);
-  }));
-  check("GLB model loads in model-viewer", mvLoaded);
+  const mvLoaded = await p.waitForSelector('[data-model-loaded="true"]', { timeout: 30000 }).then(() => true).catch(() => false);
+  check("GLB model loads in the 3D viewer", mvLoaded);
+  const parts = Number(await p.locator('[data-model-loaded="true"]').first().getAttribute("data-model-parts"));
+  check("GLB assembly is split into parts for the exploded view", parts > 1, `${parts} parts`);
   const canvasCount = await p.locator(".pf canvas").count();
   check("STL renders to a WebGL canvas + PDF canvas", canvasCount >= 2, `${canvasCount} canvases`);
   await p.waitForTimeout(1500);

@@ -64,13 +64,7 @@ const stamp = Date.now().toString(36);
   check("fake GLB rejected by server signature check", /not a valid GLB/.test(await alerts().first().innerText()), await alerts().first().innerText());
 
   // Model renders in preview from a signed URL.
-  const loaded = await a.evaluate(() => new Promise((res) => {
-    const mv = document.querySelector("model-viewer");
-    if (!mv) return res(false);
-    if (mv.loaded) return res(true);
-    mv.addEventListener("load", () => res(true));
-    setTimeout(() => res(!!mv.loaded), 20000);
-  }));
+  const loaded = await a.waitForSelector('[data-model-loaded="true"]', { timeout: 30000 }).then(() => true).catch(() => false);
   check("uploaded model loads in editor preview", loaded);
 
   // Edit name, wait for save, publish.
@@ -85,17 +79,10 @@ const stamp = Date.now().toString(36);
 
   res = await v.goto(`${base}/p/${slug}`, { waitUntil: "networkidle" });
   await v.bringToFront();
-  await v.waitForSelector("model-viewer", { timeout: 30000 });
   check("public page serves the snapshot", res.status() === 200 && (await v.locator(".pf-h1").first().innerText()) === "Check Engineer");
-  const pubLoaded = await v.evaluate(() => new Promise((res) => {
-    const mv = document.querySelector("model-viewer");
-    if (!mv) return res(false);
-    if (mv.loaded) return res(true);
-    mv.addEventListener("load", () => res(true));
-    setTimeout(() => res(!!mv.loaded), 20000);
-  }));
-  const signedCheck = await v.evaluate(async () => { const src = String(document.querySelector("model-viewer")?.src ?? ""); if (!src.includes("amazonaws.com/u/") && !/\/u\//.test(src)) return "src=" + src.slice(0, 80); const r = await fetch(src); const b = new Uint8Array(await r.arrayBuffer()); return r.status === 200 && String.fromCharCode(...b.slice(0, 4)) === "glTF" ? "ok" : "status " + r.status; });
-  check("anonymous visitor gets a working signed URL for the uploaded model", signedCheck === "ok", signedCheck + (pubLoaded ? " · rendered" : " · render event not observed"));
+  const pubLoaded = await v.waitForSelector('[data-model-loaded="true"]', { timeout: 30000 }).then(() => true).catch(() => false);
+  const signedCheck = await v.evaluate(async () => { const img = [...performance.getEntriesByType("resource")].map((e) => e.name).find((n) => /\/u\/[^?]+\.glb/.test(n)); if (!img) return "no signed model request"; const r = await fetch(img); const b = new Uint8Array(await r.arrayBuffer()); return r.status === 200 && String.fromCharCode(...b.slice(0, 4)) === "glTF" ? "ok" : "status " + r.status; });
+  check("anonymous visitor gets a working signed URL for the uploaded model", signedCheck === "ok" && pubLoaded, signedCheck);
   await v.screenshot({ path: `${shots}/public-cad.png` });
 
   // Draft edits stay private until republish.
