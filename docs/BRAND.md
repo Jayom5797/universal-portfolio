@@ -38,7 +38,7 @@ Defined in `src/app/globals.css`.
 | `--spectrum-4` | `#f2a93b` amber | Spectrum end |
 | `--spectrum` | `linear-gradient(100deg, 1 0%, 2 38%, 3 70%, 4 100%)` | The only gradient |
 
-Rules: the spectrum appears as one word of gradient text, 2 px rules (`.spectrum-rule`), hairline borders on highlighted cards (`.spectrum-border`), step numbers and the mark. Never as a full background or on body text. Refraction effects stay faint: the hero glow (`.prism-stage`, respects reduced motion) and the refraction illustration (`src/components/brand/refraction.tsx`, wide screens only).
+Rules: the spectrum appears as one word of gradient text, 2 px rules (`.spectrum-rule`), hairline borders on highlighted cards (`.spectrum-border`), step numbers and the mark. Never as a full background or on body text. The landing hero is the multi-material PRISM wordmark (`src/components/landing/wordmark-hero.tsx`) and ticker (`src/components/landing/ticker.tsx`); see `DESIGN.md` for its layout. Its motion runs only under `prefers-reduced-motion: no-preference`.
 
 ## Mark
 
