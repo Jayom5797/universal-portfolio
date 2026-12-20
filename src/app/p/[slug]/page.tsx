@@ -36,5 +36,5 @@ export default async function PublicPortfolio({ params }: { params: Promise<{ sl
   // Only files in the owner's own folder are signed. A snapshot that names someone else's file gets no link.
   const ownPrefix = `u/${ownerId}/`;
   await Promise.all(collectAssetKeys(doc).filter((k) => isUploadedKey(k) && k.startsWith(ownPrefix) && !k.includes("..")).map(async (k) => { signed[k] = await signedGetUrl(k, 6 * 3600).catch(() => ""); }));
-  return <PortfolioRenderer doc={doc} signedUrls={signed} footer />;
+  return <PortfolioRenderer doc={doc} signedUrls={signed} footer hideEmpty />;
 }

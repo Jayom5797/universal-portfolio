@@ -129,6 +129,14 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
     for (const op of ops) {
       if (needsConfirmation(op)) {
         // The résumé extractor and the model can propose the same confirmation; show it once.
+        // An unanswered contact card from an earlier turn already covers this.
+        if (op.op === "set_profile" && messages.some((m) => m.ui?.pending?.some((x) => x.op === "set_profile"))) continue;
+        const contact = deferred.find((d) => d.op === "set_profile");
+        if (op.op === "set_profile" && contact) {
+          contact.profile = { ...contact.profile, ...op.profile };
+          contact.summary = `Show ${Object.entries(contact.profile ?? {}).filter(([k]) => k === "email" || k === "location").map(([k, v]) => `${k} ${String(v)}`).join(" and ")} on your Prism Profile`;
+          continue;
+        }
         const sig = JSON.stringify({ op: op.op, facetId: op.facetId, profile: op.profile });
         if (!seen.has(sig)) { seen.add(sig); deferred.push(op); }
         continue;
@@ -169,7 +177,7 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
     if (pending.some((p) => p.status === "uploading")) { setNotice("Wait for the uploads to finish."); return; }
     setNotice(null);
     lastRequest.current = { text: clean, attachments };
-    const userMsg: ChatMessage = { role: "user", text: clean, attachments: attachments.length ? attachments.map((a) => ({ kind: a.kind, name: a.file.name })) : undefined };
+    const userMsg: ChatMessage = { role: "user", text: clean, attachments: attachments.length ? attachments.map((a) => ({ kind: a.kind, name: a.file.name, asset: a.kind === "resume" ? a.asset : undefined })) : undefined };
     const history = [...messages.filter((m) => !m.ui?.error), userMsg];
     setMessages((m) => [...m, userMsg]);
     setInput("");
@@ -226,7 +234,8 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
       // The reply is written before anything runs. If it claims a change that is still waiting for the
       // user's confirmation, replace it: the assistant must not report work that has not happened.
       const claims = /\b(i've|i have|has been|have been|is now|are now|now live|successfully)\b[^.]*\b(publish|unpublish|remov|delet|live|offline)/i;
-      const text = deferred.length && claims.test(r.reply) ? `This needs your confirmation before it happens. Review it below.` : r.reply;
+      let text = deferred.length && claims.test(r.reply) ? `This needs your confirmation before it happens. Review it below.` : r.reply;
+      if (deferred.some((d) => d.op === "set_profile") && /e-?mail|location|contact/i.test(text)) text += " Your contact details show on your Prism Profile only after you confirm below.";
       assistant = {
         role: "assistant", text, outcomes: outcomes.length ? outcomes : undefined,
         ui: { quickReplies: r.quickReplies, templateSuggestions: r.templateSuggestions.filter((s, _i, all) => s.presetId !== "blank" || all.every((x) => x.presetId === "blank")), missing: r.missing, pending: deferred.length ? deferred : undefined, profession: r.profession ?? undefined },
@@ -390,13 +399,8 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
                 })}
               </div>
             ) : null}
-            {i === messages.length - 1 && m.ui?.missing?.length ? (
-              <div className="rounded-lg bg-muted/60 p-2">
-                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">Would make your Prism stronger</p>
-                <ul className="mt-1 space-y-0.5">{m.ui.missing.map((x, j) => (
-                  <li key={j}><button className="text-left text-xs hover:underline" onClick={() => setInput(`${x.topic}: `)}>{x.question}</button></li>
-                ))}</ul>
-              </div>
+            {i === messages.length - 1 && m.ui?.missing && m.ui.missing.length > 1 ? (
+              <p className="text-[11px] text-muted-foreground">{m.ui.missing.length - 1} more topic{m.ui.missing.length - 1 === 1 ? "" : "s"} to cover after this, one at a time.</p>
             ) : null}
             {i === messages.length - 1 && m.ui?.quickReplies?.length && !busy ? (
               <div className="flex flex-wrap gap-1.5">{m.ui.quickReplies.map((q, j) => (
