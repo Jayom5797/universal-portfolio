@@ -88,6 +88,7 @@ Placement and internship applications cluster around the winter break. Students 
 - 🎨 **Themes are separate from content.** Minimal, Editorial, Technical and Showcase, each light or dark, with six accents. Switching changes only CSS variables.
 - 🧊 **Real work samples:** rotatable GLB and STL models with an exploded view for assemblies, in-page PDF previews, charts from typed values or CSV, GitHub repository import, publication entries with DOI links.
 - ❄️ **Winter Wrap · My 2026:** a year-in-review template (highlights, numbers by month, milestones, plans for 2027) to share over the holidays, then turn into a hiring portfolio by switching template sections, not rewriting.
+- 🤖 **Prism AI** builds the portfolio by conversation: upload a résumé or just talk, and it fills your facets, recommends a template and edits on request ("move my achievements above education", "minimal dark theme", "undo"), using Amazon Nova on Bedrock.
 - 🔗 **Publish your Prism** to a Prism Profile at `/p/your-name`: a server-rendered page from an explicit snapshot.
 
 > Nothing is public until you publish your Prism. Later edits stay private until you publish again, and another account can never read your draft or your uploaded files.
@@ -99,6 +100,7 @@ Placement and internship applications cluster around the winter break. Students 
 | Mode | Audience | What it unlocks |
 |---|---|---|
 | Guest | Anyone visiting | Full Prism Builder with all facets and themes; draft kept in this browser; sample files only |
+| Prism AI | Signed-in users who would rather talk than fill forms | Résumé reading (PDF, DOCX), questions about what is missing, template recommendations, editing by instruction, files in the chat, undo |
 | Signed-in | People who want a live page | Cloud drafts, uploads to S3 (models, PDFs, images), publish / unpublish, import of the guest draft |
 | Visitor | Recruiters, clients, friends | The Prism Profile at `/p/<slug>`, with interactive models and documents |
 
@@ -165,6 +167,23 @@ Every example person and number is fictional and the page carries a demo banner.
 
 ![Editor with live preview](docs/images/editor.png)
 
+### 5 · Prism AI
+
+<sub>`src/components/ai/prism-ai-panel.tsx` · `src/app/api/ai/turn/route.ts` · `src/lib/ai/` · `src/lib/server/ai/`</sub>
+
+| Step | File | What the code does |
+|---|---|---|
+| Entry points | `src/app/dashboard/page.tsx`, `src/app/editor/page.tsx` | "Build with Prism AI" or "Build Manually" when creating a Prism; Prism AI is also a tab in Prism Builder, so chat and manual editing share one draft |
+| Résumé reading | `src/lib/server/ai/extract.ts` | Text from PDF (unpdf) or DOCX (mammoth), read from the user's own S3 upload; scanned résumés are reported, not guessed |
+| Fact extraction | `src/lib/server/ai/resume.ts` | A focused Nova call copies facts into a strict schema with no phone, address or grade fields; plain code maps them to facets, filling empty facets before adding new ones |
+| Conversation | `src/lib/server/ai/prompt.ts` | The facet catalog is generated from the registry; the model asks one to three profession-specific questions and returns operations, quick replies, template suggestions and missing information as JSON |
+| Validated edits | `src/lib/ai/ops.ts` | Each operation is applied to the real document and validated; the user sees ✓ or ✗ with the reason for every change. Duplicates are refused; a 3D model aimed at a project card goes into a 3D model facet named after the project |
+| Anti-fabrication | `src/lib/ai/grounding.ts` | Roles, organisations, degrees, titles, issuers and every number the model writes must appear in what the user shared or the portfolio; otherwise the change is dropped and shown as not applied |
+| Confirmation and undo | `src/components/editor/builder.tsx` | Publishing, unpublishing, removing a facet and making email or location public wait for a Confirm click; each AI change set is one undo step |
+| History | `migrations/20261220053000_prism_ai_conversations.sql` | One conversation per portfolio, owner-only by row level security |
+
+![Prism AI building a teacher's portfolio from a résumé](docs/images/prism-ai.png)
+
 ---
 
 ## 🏗️ Architecture
@@ -200,6 +219,24 @@ flowchart LR
   classDef store fill:#eef6ff,color:#1e2a4a,stroke:#14b8c6
   class B,API,PUB core
   class PG,SNAP,S3 store
+```
+
+Prism AI: the model proposes, the browser applies and validates, the user confirms anything public or destructive.
+
+```mermaid
+flowchart LR
+  U[User message, résumé, files] --> R[/api/ai/turn: auth, rate limit, ownership/]
+  R -->|résumé text| X[Fact extraction, Nova] --> M[Facts to operations, plain code]
+  R --> C[Conversation turn, Nova]
+  M --> G{Grounding check}
+  C --> G
+  G -->|operations| B[Browser: apply one by one, parseDoc]
+  B -->|needs consent| K[Confirm card]
+  B --> D[(Draft, undo step, live preview)]
+  classDef core fill:#2a2350,color:#fff,stroke:#7c5cff
+  classDef store fill:#eef6ff,color:#1e2a4a,stroke:#14b8c6
+  class R,X,C,G,B core
+  class D,K,M,U store
 ```
 
 The whole system on AWS.
@@ -243,7 +280,14 @@ flowchart TB
 | Files | Amazon S3 with presigned POST and signed GET |
 | Tests | Vitest (unit), Playwright + Chromium (end to end) |
 
-AI used: none. The MVP has no generative AI features.
+AI used:
+
+| Model or service | What it does |
+|---|---|
+| Amazon Nova 2 Lite (`us.amazon.nova-2-lite-v1:0`) on Amazon Bedrock | Résumé fact extraction and conversation turns, with structured JSON output |
+| Amazon Nova Lite (`us.amazon.nova-lite-v1:0`) on Amazon Bedrock | Fallback when Nova 2 Lite fails |
+
+Only Amazon first-party models are allowed; the server ignores any other id in `AI_MODEL_IDS`. Credentials and inference stay server-side.
 
 ---
 
@@ -277,6 +321,7 @@ Other planned work: video and audio embeds, custom domains, ORCID and Crossref i
 | 🧯 Destructive actions | Deleting a section or portfolio and unpublishing all ask first; `aws-teardown.ps1 -Destroy` requires typing the app name |
 | 🔑 Secrets | `.env*` and `.secrets/` are git-ignored; the browser gets only the publishable key |
 | 🧪 Headers | CSP, HSTS, X-Frame-Options DENY, nosniff, referrer and permissions policies |
+| 🤖 Prism AI | Résumé text is treated as untrusted data and is never stored in the portfolio; answers are checked against what the user shared; per-user limits of 20 turns per 10 minutes and 150 per day (kept in server memory, so approximate across instances) |
 | ⚠️ Known limitations | Email verification is off; removed uploads are not deleted from S3; an occasional 401 from asset routes while signed in was seen in testing and is handled by one session refresh and retry (root cause not confirmed) |
 
 ---
@@ -329,7 +374,9 @@ Other planned work: video and audio embeds, custom domains, ORCID and Crossref i
 | `src/components/editor/` | Builder, generated forms, section list, upload field, GitHub and CSV tools |
 | `src/components/media/` | 3D, PDF and chart components |
 | `src/lib/` | Schema, document validation, presets, themes, persistence, upload rules |
-| `src/lib/server/` | Server-only session and S3 helpers |
+| `src/lib/server/` | Server-only session and S3 helpers; `ai/` holds the model chain, prompt, résumé extraction and rate limit |
+| `src/lib/ai/` | Prism AI protocol, operation engine, grounding check, completeness score |
+| `src/components/ai/` | The Prism AI panel |
 | `src/app/` | Landing, examples, guest editor, auth, dashboard, owner editor, public page, asset API |
 | `migrations/` | Postgres schema with RLS policies |
 | `scripts/` | Sample generator, PDF.js asset copy, AWS teardown |
@@ -360,6 +407,8 @@ BUCKET_REGION=us-east-1
 | `AMPLIFY_BACKEND_URL` | Browser and server | Set automatically on Amplify deployments |
 | `AMPLIFY_BACKEND_PUBLISHABLE_KEY` | Browser and server | Publishable, safe for clients |
 | `BUCKET_NAME`, `BUCKET_REGION` | Server only | Set by the Amplify S3 integration `assets` |
+| `BEDROCK_REGION` | Server only | Set by the Amplify Bedrock integration `ai` |
+| `AI_MODEL_IDS` | Server only, optional | Comma-separated Amazon Nova model ids, first is tried first |
 
 </details>
 
@@ -380,6 +429,7 @@ npm test
 node tests/e2e/guest-flow.cjs <base-url> <screenshot-dir>
 node tests/e2e/tools-flow.cjs <base-url>
 node tests/e2e/owner-flow.cjs <base-url> <screenshot-dir>
+node tests/e2e/ai-flow.cjs <base-url> <screenshot-dir> [résumé files]
 node tests/e2e/pdf-upload.cjs <base-url> [your.pdf ...]
 node tests/e2e/explode-flow.cjs <base-url> <screenshot-dir>
 ```

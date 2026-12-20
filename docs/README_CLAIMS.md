@@ -32,4 +32,19 @@ One row per README claim. Status: `built` (exists and was checked), `partial`, `
 | Deployed on AWS Amplify Gen 3 (preview) | built | `https://preview-yl63--universal-portfolio.amplify.app`, both e2e suites passed there |
 | Deployed to production | built | `https://universal-portfolio.amplify.app`; guest-flow (23 checks) and tools-flow (5) passed there. Signed-in flow tested on preview only, to keep test accounts out of production |
 | One-command teardown | partial | `scripts/aws-teardown.ps1` status mode run; `-Destroy` not run (it would delete the live app) |
+| Prism AI entry points (Build with Prism AI / Build Manually) | built | dashboard and guest editor; `ai-flow.cjs` |
+| Résumé upload and extraction (PDF, DOCX) | built | `ai-flow.cjs` on 4 fictional résumés (2 PDF, 2 DOCX): name, employers and education filled; local and preview |
+| Profession detection and profession-specific questions | built | `ai-flow.cjs` prints them; checked on developer, mechanical, teacher, researcher |
+| Template recommendations with previews | built | Shown and applied in `ai-flow.cjs` |
+| Editing by instruction (theme, move), undo | built | `ai-flow.cjs`: 4/4 personas |
+| Files in the chat (3D model placed for a named project) | built | `ai-flow.cjs` mechanical persona |
+| GitHub import from the chat | built | `ai-flow.cjs` developer persona |
+| Confirmation before publish and before showing email/location | built | `ai-flow.cjs`, `ai-ops.test.ts` |
+| No invented employers, roles or numbers | built | `grounding.ts` + `grounding.test.ts`; `ai-flow.cjs` employer check; dropped inventions seen in real runs ("30%", a PhD turned into a job) |
+| Persistent conversation | built | `ai-flow.cjs` reload check |
+| Completeness score and suggestions | built | `completeness.ts`, unit test |
+| Streaming replies | built | Reply text streams as JSON lines; seen in the UI |
+| Rate limiting | partial | Per server instance, in memory |
+| LinkedIn or other profile imports | planned | Only GitHub is supported; no permitted LinkedIn API |
+| Prism AI tested on production | partial | Production deploy verified (route 401 without sign-in); full AI flow tested on preview only to keep test accounts out of production |
 | Future scope items | planned | Listed as planned in README only |
