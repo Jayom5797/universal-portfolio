@@ -1,7 +1,7 @@
 import { Output, jsonSchema, streamText } from "ai";
 import { z } from "zod";
 import { parseDoc } from "@/lib/doc";
-import { normalizeTurn, turnRequest, turnResult, type AiOp, type InvalidOp, type TurnEvent, type TurnResult } from "@/lib/ai/protocol";
+import { avoidRepeat, normalizeTurn, questionOf, turnRequest, turnResult, type AiOp, type InvalidOp, type TurnEvent, type TurnResult } from "@/lib/ai/protocol";
 import { extractFacts, factsBrief, factsToOps } from "@/lib/server/ai/resume";
 import { groundOps } from "@/lib/ai/grounding";
 import { facetHandles } from "@/lib/ai/catalog";
@@ -69,7 +69,16 @@ export async function POST(request: Request) {
             } else attachments.push({ ...a, extracted: r.text });
           } else attachments.push(a);
         }
-        const messages = turnMessages({ doc: parsedDoc.doc, messages: body.data.messages, attachments, published: body.data.published, selectedFacetId: body.data.selectedFacetId });
+        // Résumés from earlier turns stay available: re-read from the user's own S3 upload (no model call).
+        let earlierResume = "";
+        if (!resumeTexts.length) {
+          const earlier = body.data.messages.flatMap((m) => m.attachments ?? []).filter((a) => a.kind === "resume" && a.asset?.key.startsWith(own) && RESUME_MIMES.has(a.asset.mime)).slice(-1);
+          for (const a of earlier) {
+            const r = await extractResume(a.asset!.key, a.asset!.mime);
+            if (r.ok) { resumeTexts.push(r.text); earlierResume = r.text.slice(0, 12_000); }
+          }
+        }
+        const messages = turnMessages({ doc: parsedDoc.doc, messages: body.data.messages, attachments, published: body.data.published, selectedFacetId: body.data.selectedFacetId, earlierResume });
 
         const chain = modelChain();
         let lastError = "";
@@ -97,6 +106,10 @@ export async function POST(request: Request) {
             }
             const out = (await result.output) as { result: TurnResult; invalid: InvalidOp[] };
             if (!out?.result) throw new Error("The model returned no answer.");
+            const earlierQuestions = body.data.messages.filter((m) => m.role === "assistant").slice(-4).map((m) => questionOf(m.text)).filter(Boolean);
+            out.result = avoidRepeat(out.result, earlierQuestions);
+            // An empty answer (no reply text, no operations) is a failure: try the next model.
+            if (!sentReply.trim() && !out.result.operations.length && out.result.reply === "Here is what happened with your request.") throw new Error("The model returned an empty answer.");
             // Drop model-written facts that appear nowhere in what the user shared or the portfolio.
             const grounding = [
               ...body.data.messages.filter((m) => m.role === "user").map((m) => m.text),

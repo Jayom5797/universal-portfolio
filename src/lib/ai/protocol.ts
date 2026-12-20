@@ -63,7 +63,7 @@ export type TurnResult = z.infer<typeof turnResult>;
 export type InvalidOp = { op: string; message: string };
 
 /** Shortens every string in a value so length limits never reject an otherwise usable answer. */
-function clampStrings(v: unknown, max = 4000): unknown {
+export function clampStrings(v: unknown, max = 4000): unknown {
   if (typeof v === "string") return v.length > max ? v.slice(0, max) : v;
   if (Array.isArray(v)) return v.map((x) => clampStrings(x, max));
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clampStrings(x, max)]));
@@ -74,6 +74,47 @@ function clampStrings(v: unknown, max = 4000): unknown {
  * Turns whatever the model returned into a valid TurnResult. Each operation is checked on its own: one bad
  * field drops that operation (reported back as invalid), not the whole answer.
  */
+/**
+ * One question per turn: keeps the reply up to and including its first question mark and drops later
+ * questions (and anything after them). Statements before the question are kept.
+ */
+export function oneQuestion(reply: string): string {
+  const i = reply.indexOf("?");
+  if (i < 0) return reply;
+  const rest = reply.slice(i + 1);
+  return rest.includes("?") ? reply.slice(0, i + 1).trim() : reply;
+}
+
+const words = (s: string) => new Set(s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(" ").filter((w) => w.length > 3));
+/** The question sentence of a reply (text after the last sentence end before the "?"), or "". */
+export function questionOf(reply: string): string {
+  const i = reply.lastIndexOf("?");
+  if (i < 0) return "";
+  const before = reply.slice(0, i);
+  const start = Math.max(before.lastIndexOf(". "), before.lastIndexOf("! "), before.lastIndexOf("\n"));
+  return reply.slice(start + 1, i + 1).trim();
+}
+export function similarQuestions(a: string, b: string): boolean {
+  const A = words(a), B = words(b);
+  if (!A.size || !B.size) return false;
+  let both = 0;
+  for (const w of A) if (B.has(w)) both++;
+  return both / Math.min(A.size, B.size) >= 0.6;
+}
+
+/**
+ * Stops the conversation from looping: if the reply's question repeats one asked in the last few assistant
+ * turns, it is replaced by the first missing topic not asked before, or by a closing line.
+ */
+export function avoidRepeat(result: TurnResult, earlierQuestions: string[]): TurnResult {
+  const q = questionOf(result.reply);
+  if (!q || !earlierQuestions.some((e) => similarQuestions(q, e))) return result;
+  const head = result.reply.slice(0, result.reply.lastIndexOf(q)).trim();
+  const next = result.missing.find((m) => !earlierQuestions.some((e) => similarQuestions(m.question, e)) && !similarQuestions(m.question, q));
+  const reply = next ? `${head} ${next.question}`.trim() : `${head} Your draft is ready. You can publish your Prism, keep editing here, or tell me what to change.`.trim();
+  return { ...result, reply: oneQuestion(reply), quickReplies: next ? result.quickReplies.filter((x) => /skip/i.test(x)).concat(["Skip"]).slice(0, 1) : [] };
+}
+
 export function normalizeTurn(raw: unknown): { result: TurnResult; invalid: InvalidOp[] } {
   const o = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const invalid: InvalidOp[] = [];
@@ -89,7 +130,7 @@ export function normalizeTurn(raw: unknown): { result: TurnResult; invalid: Inva
   const list = <T>(v: unknown, schema: z.ZodType<T>, n: number): T[] =>
     (Array.isArray(v) ? v : []).map((x) => schema.safeParse(clampStrings(x, 240))).filter((r) => r.success).map((r) => r.data as T).slice(0, n);
   const result: TurnResult = {
-    reply: typeof o.reply === "string" && o.reply.trim() ? o.reply.slice(0, 2000) : "Here is what happened with your request.",
+    reply: typeof o.reply === "string" && o.reply.trim() ? oneQuestion(o.reply.slice(0, 2000)) : "Here is what happened with your request.",
     profession: turnResult.shape.profession.safeParse(clampStrings(o.profession, 80)).data ?? null,
     operations: ops,
     quickReplies: (Array.isArray(o.quickReplies) ? o.quickReplies : []).filter((q): q is string => typeof q === "string" && !!q.trim()).map((q) => q.slice(0, 80)).slice(0, 5),
@@ -97,6 +138,10 @@ export function normalizeTurn(raw: unknown): { result: TurnResult; invalid: Inva
     missing: list(o.missing, turnResult.shape.missing.unwrap().element, 6),
     phase: turnResult.shape.phase.safeParse(o.phase).data,
   };
+  if (!result.reply.includes("?") && result.missing.length && result.quickReplies.length) {
+    result.reply = `${result.reply.trim()} ${result.missing[0].question.trim()}`.trim();
+    result.reply = oneQuestion(result.reply);
+  }
   return { result, invalid };
 }
 
@@ -119,7 +164,7 @@ export const chatMessage = z.object({
   text: z.string().max(6000),
   /** For assistant messages: what each operation actually did when applied. */
   outcomes: z.array(opOutcome).max(40).optional(),
-  attachments: z.array(z.object({ kind: z.enum(attachmentKinds), name: z.string().max(200) })).max(10).optional(),
+  attachments: z.array(z.object({ kind: z.enum(attachmentKinds), name: z.string().max(200), asset: assetRef.optional() })).max(10).optional(),
   /** UI extras of an assistant turn, kept so they survive a reload. Not sent to the model. */
   ui: z.object({
     quickReplies: z.array(z.string().max(80)).max(5).optional(),

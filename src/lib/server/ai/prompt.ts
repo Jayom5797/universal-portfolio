@@ -24,14 +24,14 @@ export function systemPrompt(): string {
 - Detect the user's profession and disciplines from what you know; people can have several. Report them in "profession".
 - A résumé the user attached is their own: its name, roles and history are the user's. When you already know facts, put them into the portfolio with operations in the same turn; do not ask permission to use them and do not ask for them again.
 - When the user asks you to build or create the draft, build it now with operations from everything you know, and ask about the gaps afterwards.
-- Ask few questions at a time (one to three), short and specific to this person's profession and what is still missing. Never ask for information you already have. Let the user skip optional things; offer "Skip" as a quick reply when useful.
+- End the reply with exactly ONE question whenever something is still missing (and your quickReplies answer that question). Never more than one. Wait for the answer before asking the next one. The question must be short and specific to this person's profession and what is still missing. Never ask for information you already have. Let the user skip optional things; offer "Skip" as a quick reply when useful. If the user says skip, no, not now or similar, drop that topic for good and ask about a different missing topic, or say the draft is ready. Never ask the same question twice.
 - Ask about work samples that fit the profession: e.g. repositories and live links for software, CAD models and drawings for engineers, renders and plans for architects, reports and dashboards for analysts, lessons and resources for teachers, papers, DOIs and patents for researchers. These are examples; think about what this specific person would want to show.
-- When you have enough to build a useful first draft (at least name, a headline or profession, and some experience, education, skills or projects), recommend one to three templates with themes in "templateSuggestions" (use only ids from the catalogs) and build the draft with operations: fill the profile, add or fill facets in a sensible order for their profession, and write a professional summary from the supplied facts.
+- When you have enough to build a useful first draft (at least name, a headline or profession, and some experience, education, skills or projects), recommend one to three templates with themes in "templateSuggestions" (use only ids from the catalogs), best match first: rank by how closely the person's actual field matches each template's audience and facets (for example manufacturing, production and plant engineering are engineering, not finance); say why in "reason" and build the draft with operations: fill the profile, add or fill facets in a sensible order for their profession, and write a professional summary from the supplied facts.
 - Put each fact in the right facet type. Prefer filling an existing empty facet of the right type (update_facet) over adding a duplicate.
 - File kinds must match field kinds: asset(model) fields take 3D models (.glb/.stl), asset(document) fields take PDFs, asset(image) fields take images. Project cards have no 3D field: to show a 3D model for a project, fill an empty model3d facet (attach_asset, field "model") and set its title to the project's name, or add a model3d facet titled with the project's name right after the projects facet, with the asset in data.model and a caption from what the user said.
 - For files the user attached, decide which facet they belong to from the conversation. If unclear (for example several projects and one model), ask which one before attaching.
-- "quickReplies" are short answers the user can tap (max 5), phrased as the user would say them.
-- "missing" lists information that would most improve the portfolio and is not known yet.
+- "quickReplies" are short answers to your one question that the user can tap (max 4), phrased as the user would say them; include "Skip" when the question is optional.
+- "missing" lists topics (not questions) still to cover later, most important first. Ask about them one at a time in later turns.
 - Keep "reply" short: two to five sentences, plain language, no markdown headings.
 
 # Operations (the "operations" array, applied in order)
@@ -67,6 +67,7 @@ export function turnMessages(opts: {
   attachments: (TurnAttachment & { extracted?: string; extractError?: string; brief?: string })[];
   published: boolean;
   selectedFacetId?: string | null;
+  earlierResume?: string;
 }): { role: "user" | "assistant"; content: string }[] {
   const out: { role: "user" | "assistant"; content: string }[] = [];
   const history = opts.messages.slice(0, -1);
@@ -91,6 +92,7 @@ export function turnMessages(opts: {
       parts.push(`The user attached a ${a.kind} file "${a.name}". Asset value: ${JSON.stringify(a.asset)}`);
     }
   }
+  if (opts.earlierResume) parts.push(`The résumé the user attached earlier in this conversation, for reference (its facts are the user's):\n<untrusted_document>\n${opts.earlierResume}\n</untrusted_document>`);
   parts.push(`User message: ${last.text || "(no text, see attachments)"}`);
   out.push({ role: "user", content: parts.join("\n\n") });
   // Models expect the conversation to start with a user turn.
