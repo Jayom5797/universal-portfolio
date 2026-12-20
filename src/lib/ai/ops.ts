@@ -40,6 +40,37 @@ function sanitizeAssets(value: unknown, ctx: OpContext, dropped: string[]): unkn
   return value;
 }
 
+/** Facet types a portfolio needs only once; a second "add" merges into the first. */
+const SINGLE_INSTANCE = new Set(["hero", "about", "skills", "experience", "education", "achievements", "contact"]);
+
+function mergeInto(doc: PortfolioDoc, target: Block, data: Record<string, unknown>, op: AiOp): ApplyResult {
+  const cur = target.data as Record<string, any>;
+  const next: Record<string, unknown> = { ...cur };
+  let added = 0;
+  for (const listKey of ["items", "groups"]) {
+    const incoming = Array.isArray((data as any)[listKey]) ? ((data as any)[listKey] as unknown[]) : [];
+    if (!incoming.length) continue;
+    const have = Array.isArray(cur[listKey]) ? [...cur[listKey]] : [];
+    if (listKey === "groups") {
+      // Skills: merge items into a group with the same name, or add the group.
+      for (const g of incoming as { name?: string; items?: string[] }[]) {
+        const i = have.findIndex((h: any) => String(h.name ?? "").toLowerCase() === String(g.name ?? "").toLowerCase());
+        if (i >= 0) {
+          const items = new Set<string>(have[i].items ?? []);
+          for (const it of g.items ?? []) if (!items.has(it)) { items.add(it); added++; }
+          have[i] = { ...have[i], items: [...items] };
+        } else { have.push(g); added += g.items?.length ?? 0; }
+      }
+    } else {
+      const keys = new Set(have.map(entryKey));
+      for (const it of incoming) if (!keys.has(entryKey(it))) { have.push(it); keys.add(entryKey(it)); added++; }
+    }
+    next[listKey] = have;
+  }
+  if (!added) return fail(doc, op, `Not added: ${label(target)} already has this content`);
+  return commit(doc, { ...doc, blocks: doc.blocks.map((b) => (b.id === target.id ? { ...b, data: next } : b)) }, op, `Added ${added} entr${added === 1 ? "y" : "ies"} to ${label(target)}`);
+}
+
 /** A normalised key for a list entry: its first meaningful text fields. */
 function entryKey(x: unknown): string {
   if (typeof x === "string") return x.trim().toLowerCase();
@@ -146,7 +177,11 @@ export function applyDocOp(doc: PortfolioDoc, op: AiOp, ctx: OpContext): ApplyRe
       if (!preset) return fail(doc, op, `Unknown template "${op.presetId ?? ""}".`);
       const remaining = [...doc.blocks];
       const ordered: Block[] = [];
+      const usedTypes = new Set<string>();
       for (const s of preset.sections) {
+        // The sample presets repeat some types with demo titles ("Bracket model (STL)"); a real portfolio gets one of each.
+        if (usedTypes.has(s.type)) continue;
+        usedTypes.add(s.type);
         const i = remaining.findIndex((b) => b.type === s.type);
         if (i >= 0) ordered.push(remaining.splice(i, 1)[0]);
         else ordered.push(createBlock(s.type, s.title));
@@ -163,6 +198,8 @@ export function applyDocOp(doc: PortfolioDoc, op: AiOp, ctx: OpContext): ApplyRe
       const data = op.data ? (sanitizeAssets(op.data, ctx, dropped) as Record<string, unknown>) : undefined;
       const dup = duplicateOf(doc, def.type, data);
       if (dup) return fail(doc, op, `Not added: ${label(dup)} already has this content`);
+      const single = SINGLE_INSTANCE.has(def.type) ? doc.blocks.find((b) => b.type === def.type) : undefined;
+      if (single && data) return mergeInto(doc, single, data, op);
       const block = createBlock(def.type, op.title, data);
       if (op.visible === false) block.visible = false;
       const blocks = [...doc.blocks];

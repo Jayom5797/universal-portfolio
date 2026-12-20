@@ -4,7 +4,7 @@ export interface Gap { id: string; text: string; prompt: string }
 export interface Completeness { score: number; gaps: Gap[] }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const hasItems = (b: Block) => {
+export const hasItems = (b: Block) => {
   const d = b.data as any;
   if (Array.isArray(d.items)) return d.items.length > 0;
   if (Array.isArray(d.groups)) return d.groups.some((g: any) => g.items?.length);

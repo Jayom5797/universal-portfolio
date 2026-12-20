@@ -8,14 +8,16 @@ import type { AiOp, InvalidOp } from "@/lib/ai/protocol";
  * must appear in the grounding text: what the user wrote, their résumé, and the portfolio as it is. Numbers
  * anywhere in the model's text must appear there too. Operations that fail are dropped with a reason.
  */
+/** Identity fields must appear verbatim; they name who, where and what credential. */
 const FACT_FIELDS: Record<string, string[]> = {
   experience: ["role", "org"],
   education: ["degree", "institution"],
-  achievements: ["title", "issuer"],
-  publications: ["title", "venue", "doi", "authors"],
-  projects: ["title"],
+  achievements: ["issuer"],
+  publications: ["venue", "doi", "authors"],
   testimonials: ["quote", "author"],
 };
+/** Descriptive titles may be reworded, but most of their content words must come from what the user shared. */
+const TITLE_FIELDS: Record<string, string[]> = { achievements: ["title"], projects: ["title"], publications: ["title"] };
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9%+.#/-]+/g, " ").replace(/\s+/g, " ").trim();
 
@@ -38,6 +40,13 @@ export function groundOps(ops: AiOp[], groundingText: string, facetTypeById: Map
     const v = norm(value);
     return !v || ground.includes(v);
   };
+  // Reworded text passes when at least 70 % of its content words (4+ letters) occur in the grounding text.
+  const groundWords = new Set(ground.split(" "));
+  const mostlyGrounded = (value: string) => {
+    const ws = norm(value).split(" ").filter((w) => w.length >= 4);
+    if (!ws.length) return true;
+    return ws.filter((w) => groundWords.has(w) || [...groundWords].some((g) => g.length >= 5 && (g.startsWith(w.slice(0, 5)) || w.startsWith(g.slice(0, 5))))).length / ws.length >= 0.7;
+  };
   const kept: AiOp[] = [];
   const dropped: InvalidOp[] = [];
   for (const op of ops) {
@@ -53,6 +62,15 @@ export function groundOps(ops: AiOp[], groundingText: string, facetTypeById: Map
         for (const f of fields) {
           const v = typeof item?.[f] === "string" ? item[f] : "";
           if (v && !grounded(v)) problems.push(`"${v.slice(0, 60)}"`);
+        }
+      }
+    }
+    const titles = type ? TITLE_FIELDS[type] : undefined;
+    if (titles) {
+      for (const item of items) {
+        for (const f of titles) {
+          const v = typeof item?.[f] === "string" ? item[f] : "";
+          if (v && !grounded(v) && !mostlyGrounded(v)) problems.push(`"${v.slice(0, 60)}"`);
         }
       }
     }
