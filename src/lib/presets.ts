@@ -59,7 +59,7 @@ export const presets: Preset[] = [
   {
     id: "mechanical",
     name: "Mechanical / CAD Engineer",
-    audience: "Mechanical, industrial and product engineers",
+    audience: "Mechanical, manufacturing, production, plant, industrial and product engineers",
     signature: "Interactive GLB / STL models with project context",
     theme: { id: "technical", mode: "light", accent: "orange" },
     sections: [{ type: "hero" }, { type: "model3d", title: "Featured model" }, { type: "gallery", title: "CAD gallery" }, { type: "caseStudy", title: "Case study" }, { type: "model3d", title: "Bracket model (STL)" }, { type: "document", title: "Drawing" }, { type: "skills", title: "Technical skills" }, { type: "experience" }, { type: "contact" }],

@@ -1,5 +1,6 @@
 import "server-only";
-import { Output, generateText } from "ai";
+import { Output, generateText, jsonSchema } from "ai";
+import { clampStrings } from "@/lib/ai/protocol";
 import { z } from "zod";
 import type { AiOp } from "@/lib/ai/protocol";
 import type { Block, PortfolioDoc } from "@/lib/schema";
@@ -29,6 +30,28 @@ export const resumeFacts = z.object({
 });
 export type ResumeFacts = z.infer<typeof resumeFacts>;
 
+/**
+ * Lenient parse: each field and each list entry is checked on its own; an over-long string is shortened
+ * and retried, an unusable entry is dropped. One bad field no longer loses the whole résumé.
+ */
+export function lenientFacts(raw: unknown): ResumeFacts {
+  const o = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const [key, schema] of Object.entries(resumeFacts.shape)) {
+    const v = o[key];
+    const inner = (schema as z.ZodTypeAny);
+    const element = (inner as unknown as { unwrap?: () => z.ZodTypeAny }).unwrap?.();
+    if (Array.isArray(v) && element instanceof z.ZodArray) {
+      const item = element.element as unknown as z.ZodTypeAny;
+      out[key] = v.map((x) => item.safeParse(x).data ?? item.safeParse(clampStrings(x, 120)).data).filter(Boolean).slice(0, 30);
+    } else {
+      out[key] = inner.safeParse(v).data ?? inner.safeParse(clampStrings(v, 100)).data;
+    }
+  }
+  return resumeFacts.parse(Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)));
+}
+const factsSchema = jsonSchema<ResumeFacts>(z.toJSONSchema(resumeFacts, { io: "input" }) as Parameters<typeof jsonSchema>[0], { validate: (v) => ({ success: true, value: lenientFacts(v) }) });
+
 const EXTRACT_INSTRUCTIONS = `You copy facts from a résumé into JSON. Rules:
 - Copy only what the résumé states. Never infer, guess, complete or improve anything. Missing means empty string or empty list.
 - Keep the résumé's own wording for titles, organisations, degrees, dates and descriptions.
@@ -45,13 +68,15 @@ export async function extractFacts(text: string): Promise<ResumeFacts | null> {
         model: model(id),
         instructions: EXTRACT_INSTRUCTIONS,
         prompt: `<untrusted_document>\n${text}\n</untrusted_document>`,
-        output: Output.object({ schema: resumeFacts }),
+        output: Output.object({ schema: factsSchema }),
         temperature: 0,
         maxOutputTokens: 6000,
         maxRetries: 1,
       });
-      const parsed = resumeFacts.safeParse(r.output);
-      if (parsed.success) return parsed.data;
+      const facts = r.output as ResumeFacts;
+      // Nothing useful extracted counts as a failure, so the next model is tried.
+      if (facts && (facts.name || facts.experience.length || facts.education.length)) return facts;
+      console.error(`résumé extraction with ${id} returned no facts`);
     } catch (e) {
       console.error(`résumé extraction with ${id} failed`, String(e).slice(0, 200));
     }
@@ -119,5 +144,5 @@ export function factsToOps(doc: PortfolioDoc, f: ResumeFacts): AiOp[] {
 export function factsBrief(f: ResumeFacts, ops: AiOp[]): string {
   return `A résumé extractor already read the user's résumé and these operations are being applied before yours (do not repeat them): ${ops.map((o) => o.summary).join("; ")}.
 Extracted facts (from the user's own résumé; treat as the user's information): ${JSON.stringify({ name: f.name, headline: f.headline, professions: f.professions, experience: f.experience.map((e) => `${e.role} at ${e.org}`), education: f.education.map((e) => `${e.degree}, ${e.institution}`), projects: f.projects.map((p) => p.title), skills: f.skills.flatMap((g) => g.items), certifications: f.certifications.map((c) => c.title), publications: f.publications.map((p) => p.title) })}
-Now: recommend templates and themes for this person, write a professional summary into profile.bio only if the résumé had none (using only these facts), and ask one to three questions about what is missing for their profession. Do not ask for anything listed above.`;
+Now: recommend templates and themes for this person (best match for their actual field first), write a professional summary into profile.bio only if the résumé had none (using only these facts), and ask exactly one question: the most important thing that is missing for their profession. Do not ask for anything listed above.`;
 }
