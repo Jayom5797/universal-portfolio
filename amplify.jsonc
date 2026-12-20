@@ -2,11 +2,13 @@
   "name": "universal-portfolio",
   "env": {
     "production": {
-      // Production trusts only its own Amplify URLs (added automatically), not the local dev server.
+      // Production: new accounts must verify their email; older accounts are asked on their next sign-in.
+      // Sent by the built-in sender until SES production access is granted; then add the
+      // platform.customEmail.smtp block from below here too (see docs/EMAIL.md).
       "backend": {
         "auth": {
           "appName": "Prism",
-          "emailAndPassword": { "enabled": true }
+          "emailAndPassword": { "enabled": true, "requireEmailVerification": true }
         }
       }
     },
@@ -21,7 +23,21 @@
     "auth": {
       "appName": "Prism",
       "emailAndPassword": { "enabled": true },
-      "trustedOrigins": ["http://localhost:3000"]
+      "trustedOrigins": ["http://localhost:3000"],
+      // Auth email through Amazon SES with the branded templates in email-templates/.
+      // The credentials belong to an IAM user that may only send as this address.
+      "platform": {
+        "customEmail": {
+          "smtp": {
+            "host": "email-smtp.us-east-1.amazonaws.com",
+            "port": 587,
+            "username": "${env:SES_SMTP_USERNAME}",
+            "password": "${env:SES_SMTP_PASSWORD}",
+            "from": "Prism <jayom5797@gmail.com>",
+            "replyTo": "jayom5797@gmail.com"
+          }
+        }
+      }
     }
   }
 }
