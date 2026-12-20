@@ -39,18 +39,18 @@ const stamp = Date.now().toString(36);
   await p.getByLabel("Password").fill(`T3st-${stamp}-pw`);
   await p.locator("main").getByRole("button", { name: "Create account" }).click();
   await p.waitForURL(/\/dashboard/);
-  await p.getByRole("button", { name: "New portfolio" }).click();
+  await p.getByRole("button", { name: "New Prism Portfolio" }).click();
   await p.getByRole("button", { name: /Mechanical \/ CAD Engineer/ }).click();
-  await p.getByLabel("3 · Public address").fill(`pdf-${stamp}`);
-  await p.getByRole("button", { name: /Create and open editor/ }).click();
+  await p.getByLabel("3 · Prism Profile address").fill(`pdf-${stamp}`);
+  await p.getByRole("button", { name: /Create and open Prism Builder/ }).click();
   await p.waitForURL(/\/edit\//);
-  await p.waitForSelector('[aria-label="Sections"]');
+  await p.waitForSelector('[aria-label="Facets"]');
 
   const extra = process.argv.slice(3);
   let failures = 0;
   for (const file of extra.length ? extra : [vectorPdf, rasterPdf]) {
     errors.length = 0;
-    await p.locator('[aria-label="Sections"] li').filter({ hasText: "Drawing" }).locator("button").nth(1).click();
+    await p.locator('[aria-label="Facets"] li').filter({ hasText: "Drawing" }).locator("button").nth(1).click();
     await p.locator("input[type=file]").first().setInputFiles(file);
     await p.waitForTimeout(12000);
     const crashed = await p.getByText("This page couldn't load").isVisible().catch(() => false);
@@ -62,8 +62,8 @@ const stamp = Date.now().toString(36);
     const ok = !crashed && !alert && canvas > 0 && pageErrors.length === 0;
     if (!ok) failures++;
     console.log(ok ? "PASS" : "FAIL", path.basename(file));
-    if (crashed) { await p.goBack(); await p.reload(); await p.waitForSelector('[aria-label="Sections"]'); }
-    else await p.getByRole("button", { name: "All sections" }).click();
+    if (crashed) { await p.goBack(); await p.reload(); await p.waitForSelector('[aria-label="Facets"]'); }
+    else await p.getByRole("button", { name: "All facets" }).click();
   }
   await b.close();
   process.exit(failures ? 1 : 0);

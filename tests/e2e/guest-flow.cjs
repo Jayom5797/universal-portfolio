@@ -15,7 +15,7 @@ const shots = process.argv[3] || ".";
   const check = (name, ok, detail = "") => { results.push({ name, ok, detail }); console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " · " + detail : ""}`); };
 
   await p.goto(base, { waitUntil: "networkidle" });
-  check("landing renders", (await p.locator("h1").first().innerText()).includes("any discipline"));
+  check("landing renders the Prism tagline", /Your work has a\s+spectrum\.\s+Let it show\./.test(await p.locator("h1").first().innerText()));
   await p.screenshot({ path: `${shots}/landing.png`, fullPage: false });
 
   // Example CAD page: GLB viewer element and STL canvas appear.
@@ -37,8 +37,8 @@ const shots = process.argv[3] || ".";
 
   // Guest editor: onboarding -> editor.
   await p.goto(`${base}/editor?preset=developer`, { waitUntil: "networkidle" });
-  await p.getByRole("button", { name: "Open the editor" }).click();
-  await p.waitForSelector('[aria-label="Sections"]');
+  await p.getByRole("button", { name: "Open Prism Builder" }).click();
+  await p.waitForSelector('[aria-label="Facets"]');
   check("guest editor opens", true);
 
   // Edit profile name.
@@ -56,14 +56,14 @@ const shots = process.argv[3] || ".";
   check("theme switch changes look, not content", before === after && (await p.locator(".pf").getAttribute("data-theme")) === "editorial");
 
   // Keyboard reorder: move the 2nd section up.
-  await p.getByRole("tab", { name: /Sections/ }).click();
-  const labelsBefore = await p.locator('[aria-label="Sections"] li').allInnerTexts();
+  await p.getByRole("tab", { name: /Facets/ }).click();
+  const labelsBefore = await p.locator('[aria-label="Facets"] li').allInnerTexts();
   const handle = p.getByRole("button", { name: /^Reorder / }).nth(1);
   await handle.focus();
   await p.keyboard.press("Space"); await p.waitForTimeout(200);
   await p.keyboard.press("ArrowUp"); await p.waitForTimeout(200);
   await p.keyboard.press("Space"); await p.waitForTimeout(500);
-  const labelsAfter = await p.locator('[aria-label="Sections"] li').allInnerTexts();
+  const labelsAfter = await p.locator('[aria-label="Facets"] li').allInnerTexts();
   check("keyboard reorder moves a section", labelsAfter[0] === labelsBefore[1], `${labelsBefore[1]?.trim()} now first`);
 
   // Hide a section.
@@ -73,7 +73,7 @@ const shots = process.argv[3] || ".";
   check("hide removes section from preview", (await p.locator(".pf main > section").count()) === visibleBefore - 1);
 
   // Add a block.
-  await p.getByRole("button", { name: "Add section" }).click();
+  await p.getByRole("button", { name: "Add facet" }).click();
   await p.getByRole("button", { name: /3D model viewer/ }).click();
   check("add block opens its form", await p.getByText("Model file (.glb or .stl").isVisible());
 
@@ -89,8 +89,8 @@ const shots = process.argv[3] || ".";
   check("guest draft survives reload", (await p.locator(".pf-h1").first().innerText()) === "Test Person" && (await p.locator(".pf").getAttribute("data-theme")) === "editorial");
 
   // Invalid URL blocks save with a message.
-  await p.getByRole("tab", { name: /Sections/ }).click();
-  await p.locator('[aria-label="Sections"] li').filter({ hasText: "Hero / profile" }).locator("button").nth(1).click();
+  await p.getByRole("tab", { name: /Facets/ }).click();
+  await p.locator('[aria-label="Facets"] li').filter({ hasText: "Hero / profile" }).locator("button").nth(1).click();
   await p.getByLabel("Button link").fill("javascript:alert(1)");
   await p.waitForTimeout(400);
   check("unsafe link is rejected", await p.getByText(/Not saved:/).isVisible());

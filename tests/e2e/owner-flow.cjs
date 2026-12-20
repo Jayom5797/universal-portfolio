@@ -28,16 +28,16 @@ const stamp = Date.now().toString(36);
   await a.getByLabel("Password").fill(password);
   await a.locator("main").getByRole("button", { name: "Create account" }).click();
   await a.waitForURL(/\/dashboard/, { timeout: 30000 });
-  await a.getByRole("heading", { name: "Your portfolios" }).waitFor({ timeout: 30000 });
+  await a.getByRole("heading", { name: "Your Prism Portfolios" }).waitFor({ timeout: 30000 });
   check("sign up lands on dashboard", true);
 
-  await a.getByRole("button", { name: "New portfolio" }).click();
+  await a.getByRole("button", { name: "New Prism Portfolio" }).click();
   await a.getByRole("button", { name: /Mechanical \/ CAD Engineer/ }).click();
   const slug = `check-${stamp}`;
-  await a.getByLabel("3 · Public address").fill(slug);
-  await a.getByRole("button", { name: /Create and open editor/ }).click();
+  await a.getByLabel("3 · Prism Profile address").fill(slug);
+  await a.getByRole("button", { name: /Create and open Prism Builder/ }).click();
   await a.waitForURL(/\/edit\//, { timeout: 30000 });
-  await a.waitForSelector('[aria-label="Sections"]', { timeout: 30000 });
+  await a.waitForSelector('[aria-label="Facets"]', { timeout: 30000 });
   check("portfolio created from CAD preset", true, slug);
 
   // Anonymous visitor: not published yet -> 404.
@@ -47,7 +47,7 @@ const stamp = Date.now().toString(36);
   check("unpublished draft is not public", res.status() === 404, `status ${res.status()}`);
 
   // Upload a real GLB into the featured model block.
-  await a.locator('[aria-label="Sections"] li').filter({ hasText: "Featured model" }).locator("button").nth(1).click();
+  await a.locator('[aria-label="Facets"] li').filter({ hasText: "Featured model" }).locator("button").nth(1).click();
   const modelInput = a.locator('input[type=file]').first();
   await modelInput.setInputFiles(path.join(repo, "public", "samples", "gear-assembly.glb"));
   await a.locator('span[title="gear-assembly.glb"]').filter({ hasNotText: "(sample)" }).first().waitFor({ timeout: 60000 }).catch(() => {});
@@ -73,8 +73,8 @@ const stamp = Date.now().toString(36);
   await a.waitForTimeout(2500);
   check("draft saved", await a.getByText("Saved").first().isVisible());
   a.once("dialog", (d) => d.accept());
-  await a.getByRole("button", { name: /^Publish$/ }).click();
-  await a.getByText("Published. The public page").waitFor({ timeout: 30000 });
+  await a.getByRole("button", { name: /^Publish your Prism$/ }).click();
+  await a.getByText("Published. Your Prism Profile").waitFor({ timeout: 30000 });
   check("publish succeeds", true);
 
   res = await v.goto(`${base}/p/${slug}`, { waitUntil: "networkidle" });

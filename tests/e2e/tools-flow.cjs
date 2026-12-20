@@ -12,8 +12,8 @@ const base = process.argv[2] || "http://localhost:3000";
   const status = () => p.locator("p[role=status]").first().innerText();
 
   await p.goto(`${base}/editor?preset=developer`, { waitUntil: "networkidle" });
-  await p.getByRole("button", { name: "Open the editor" }).click();
-  await p.locator('[aria-label="Sections"] li').filter({ hasText: "Repositories" }).locator("button").nth(1).click();
+  await p.getByRole("button", { name: "Open Prism Builder" }).click();
+  await p.locator('[aria-label="Facets"] li').filter({ hasText: "Repositories" }).locator("button").nth(1).click();
 
   await p.getByLabel("GitHub username").fill("this-user-should-not-exist-zz9-0001");
   await p.getByRole("button", { name: /Import from GitHub/ }).click();
@@ -28,8 +28,8 @@ const base = process.argv[2] || "http://localhost:3000";
   const cards = await p.locator(".pf .pf-grid a h3").allInnerTexts();
   check("GitHub import fills repository cards", /Imported/.test(good) && cards.length > 0, `${good} · ${cards.slice(0, 3).join(", ")}`);
 
-  await p.getByRole("button", { name: "All sections" }).click();
-  await p.getByRole("button", { name: "Add section" }).click();
+  await p.getByRole("button", { name: "All facets" }).click();
+  await p.getByRole("button", { name: "Add facet" }).click();
   await p.getByRole("button", { name: /Chart & KPIs/ }).click();
   await p.getByLabel("Paste CSV (label,value per line)").fill("month,value\nJan,10\nFeb,oops");
   await p.getByRole("button", { name: "Use this data" }).click();
