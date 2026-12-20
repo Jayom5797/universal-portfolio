@@ -31,26 +31,55 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* Prism brand: neutral ink foundation, one controlled spectral gradient as the accent. See docs/BRAND.md. */
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.985 0.002 250);
-  --foreground: oklch(0.2 0.02 260);
+  --background: oklch(0.985 0.003 270);
+  --foreground: oklch(0.19 0.02 275);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 260);
+  --card-foreground: oklch(0.19 0.02 275);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 260);
-  --primary: oklch(0.45 0.17 265);
+  --popover-foreground: oklch(0.19 0.02 275);
+  --primary: oklch(0.22 0.03 275);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.95 0.01 260);
-  --secondary-foreground: oklch(0.25 0.03 260);
-  --muted: oklch(0.955 0.006 260);
-  --muted-foreground: oklch(0.5 0.02 260);
-  --accent: oklch(0.94 0.03 265);
-  --accent-foreground: oklch(0.3 0.12 265);
+  --secondary: oklch(0.955 0.008 275);
+  --secondary-foreground: oklch(0.25 0.03 275);
+  --muted: oklch(0.96 0.006 275);
+  --muted-foreground: oklch(0.48 0.02 275);
+  --accent: oklch(0.95 0.025 285);
+  --accent-foreground: oklch(0.32 0.1 285);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.01 260);
-  --input: oklch(0.88 0.01 260);
-  --ring: oklch(0.55 0.15 265);
+  --border: oklch(0.91 0.008 275);
+  --input: oklch(0.88 0.01 275);
+  --ring: oklch(0.56 0.16 285);
+  /* The spectrum: violet → blue → cyan → amber, held at moderate saturation. */
+  --spectrum-1: #7c5cff;
+  --spectrum-2: #3b82f6;
+  --spectrum-3: #14b8c6;
+  --spectrum-4: #f2a93b;
+  --spectrum: linear-gradient(100deg, var(--spectrum-1) 0%, var(--spectrum-2) 38%, var(--spectrum-3) 70%, var(--spectrum-4) 100%);
+  --ink: #0d0d14;
+}
+
+@layer components {
+  /* Gradient text for one or two words per view, never whole paragraphs. */
+  .text-spectrum { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bg-spectrum { background: var(--spectrum); }
+  /* A 2px spectral line, used under the site header and on primary surfaces. */
+  .spectrum-rule { height: 2px; background: var(--spectrum); opacity: 0.85; }
+  /* Spectral hairline border for highlighted cards. */
+  .spectrum-border { border: 1px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--spectrum) border-box; }
+  /* Dark hero foundation with a faint refracted beam: white light in from the left, a narrow fan out to the right. */
+  .prism-stage { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: #f4f4f8; }
+  .prism-stage::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: 75%; height: 140%; z-index: -1;
+    background: conic-gradient(from 200deg at 0% 50%, transparent 0deg, rgba(124,92,255,.22) 8deg, rgba(59,130,246,.2) 14deg, rgba(20,184,198,.18) 20deg, rgba(242,169,59,.16) 26deg, transparent 32deg);
+    filter: blur(28px); transform: rotate(-6deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .prism-stage::before { animation: prism-drift 18s ease-in-out infinite alternate; }
+  }
+  @keyframes prism-drift { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(-3deg) translateY(-3%); } }
 }
 
 @layer base {
