@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { PrismWordmark } from "@/components/brand/prism-mark";
+import { PrismMark, PrismWordmark } from "@/components/brand/prism-mark";
 import { backend, backendConfigured } from "@/lib/backend";
 
 export function Logo() {
@@ -27,8 +27,12 @@ export function SiteHeader({ tone = "light" }: { tone?: "light" | "dark" }) {
     return (
       <header className="fixed inset-x-0 top-0 z-50 h-[72px] bg-[#090a0c]">
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 py-4 min-[809px]:px-10">
-          <Link href="/" aria-label="Prism home" className="rounded-md"><PrismWordmark size={40} tone="dark" /></Link>
-          <nav aria-label="Main" className="flex items-center gap-4 min-[1280px]:gap-6">
+          {/* Below 480px the PRISM letters and three links do not fit in one row, so the bar shows the mark only. */}
+          <Link href="/" aria-label="Prism home" className="shrink-0 rounded-md">
+            <PrismMark size={36} className="min-[480px]:hidden" />
+            <span className="hidden min-[480px]:block"><PrismWordmark size={40} tone="dark" /></span>
+          </Link>
+          <nav aria-label="Main" className="flex items-center gap-2 min-[480px]:gap-4 min-[1280px]:gap-6">
             <Link href="/#templates" className={link}>templates</Link>
             <Link href="/editor" className={link}>builder</Link>
             {user ? <Link href="/dashboard" className={link}>your prisms</Link> : user === null ? <Link href="/signin" className={link}>sign in</Link> : <span className="h-5 w-14" />}
