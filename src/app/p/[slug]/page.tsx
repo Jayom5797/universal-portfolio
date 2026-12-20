@@ -13,14 +13,15 @@ export const dynamic = "force-dynamic";
 const getPublished = cache(async (slug: string) => {
   const s = slugSchema.safeParse(slug);
   if (!s.success) return null;
-  const { data, error } = await anonClient().from("published_portfolios").select("snapshot, published_at").eq("slug", s.data).maybeSingle();
+  const { data, error } = await anonClient().from("published_portfolios").select("snapshot, published_at, owner_id").eq("slug", s.data).maybeSingle();
   if (error || !data) return null;
-  const parsed = parseDoc((data as { snapshot: unknown }).snapshot);
-  return parsed.ok ? parsed.doc : null;
+  const row = data as { snapshot: unknown; owner_id: string };
+  const parsed = parseDoc(row.snapshot);
+  return parsed.ok ? { doc: parsed.doc, ownerId: row.owner_id } : null;
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const doc = await getPublished((await params).slug);
+  const doc = (await getPublished((await params).slug))?.doc;
   if (!doc) return { title: "Prism Profile not found" };
   const title = doc.profile.name || "Portfolio";
   const description = doc.profile.headline || doc.profile.bio.slice(0, 160);
@@ -28,9 +29,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function PublicPortfolio({ params }: { params: Promise<{ slug: string }> }) {
-  const doc = await getPublished((await params).slug);
-  if (!doc) notFound();
+  const published = await getPublished((await params).slug);
+  if (!published) notFound();
+  const { doc, ownerId } = published;
   const signed: Record<string, string> = {};
-  await Promise.all(collectAssetKeys(doc).filter(isUploadedKey).map(async (k) => { signed[k] = await signedGetUrl(k, 6 * 3600).catch(() => ""); }));
+  // Only files in the owner's own folder are signed. A snapshot that names someone else's file gets no link.
+  const ownPrefix = `u/${ownerId}/`;
+  await Promise.all(collectAssetKeys(doc).filter((k) => isUploadedKey(k) && k.startsWith(ownPrefix) && !k.includes("..")).map(async (k) => { signed[k] = await signedGetUrl(k, 6 * 3600).catch(() => ""); }));
   return <PortfolioRenderer doc={doc} signedUrls={signed} footer />;
 }
