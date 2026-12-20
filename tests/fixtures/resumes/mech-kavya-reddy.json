@@ -1,0 +1,56 @@
+{
+  "file": "mech-kavya-reddy.pdf",
+  "name": "Kavya Reddy",
+  "title": "Mechanical Design Engineer",
+  "email": "kavya.reddy.test@example.com",
+  "summary": "Mechanical design engineer focused on fixtures, sheet-metal enclosures and design for manufacturing.",
+  "experience": [
+    [
+      "Design Engineer",
+      "Torque Forge Pvt Ltd",
+      "Aug 2023",
+      "Present",
+      "Designed welding fixtures and sheet-metal enclosures in SolidWorks; released 2D drawings with GD&T."
+    ],
+    [
+      "Graduate Trainee",
+      "Arcline Motors",
+      "Jun 2022",
+      "Jul 2023",
+      "Supported tolerance stack-up studies for a gearbox housing."
+    ]
+  ],
+  "education": [
+    [
+      "B.E., Mechanical Engineering",
+      "Deccan College of Engineering",
+      "2018",
+      "2022"
+    ]
+  ],
+  "skills": [
+    "SolidWorks",
+    "ANSYS Mechanical",
+    "GD&T",
+    "Sheet metal design",
+    "DFM"
+  ],
+  "projects": [
+    [
+      "Modular welding fixture",
+      "Fixture for three bracket variants with quick-change locating pins."
+    ],
+    [
+      "Battery enclosure",
+      "IP54 sheet-metal enclosure for a 48 V battery pack."
+    ]
+  ],
+  "extra": [
+    [
+      "Achievements",
+      [
+        "Best Final-Year Project, Mechanical Department (2022)"
+      ]
+    ]
+  ]
+}

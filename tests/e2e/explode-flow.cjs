@@ -18,7 +18,8 @@ const shots = process.argv[3] || ".";
 
   await p.goto(`${base}/examples/mechanical`, { waitUntil: "networkidle" });
   const glb = p.locator('[data-model-parts]').first();
-  await p.waitForSelector('[data-model-loaded="true"]');
+  // Wait for this viewer (the GLB), not just any viewer: the STL can finish first.
+  await p.waitForFunction(() => document.querySelector("[data-model-parts]")?.getAttribute("data-model-loaded") === "true", null, { timeout: 60000 });
   const parts = Number(await glb.getAttribute("data-model-parts"));
   check("GLB assembly split into parts", parts > 1, `${parts} parts`);
   const group = glb.getByRole("group", { name: "Exploded view" });

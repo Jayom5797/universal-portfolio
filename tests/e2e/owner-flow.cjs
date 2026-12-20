@@ -32,6 +32,7 @@ const stamp = Date.now().toString(36);
   check("sign up lands on dashboard", true);
 
   await a.getByRole("button", { name: "New Prism Portfolio" }).click();
+  await a.getByRole("button", { name: /Build Manually/ }).click();
   await a.getByRole("button", { name: /Mechanical \/ CAD Engineer/ }).click();
   const slug = `check-${stamp}`;
   await a.getByLabel("3 · Prism Profile address").fill(slug);

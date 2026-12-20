@@ -1,0 +1,58 @@
+{
+  "file": "teach-meera-joshi.docx",
+  "name": "Meera Joshi",
+  "title": "Mathematics Teacher",
+  "email": "meera.joshi.test@example.com",
+  "summary": "Secondary-school mathematics teacher who uses puzzles and real data in lessons.",
+  "experience": [
+    [
+      "Mathematics Teacher (Grades 8–10)",
+      "Greenfield Public School",
+      "Jun 2019",
+      "Present",
+      "Teaches algebra and geometry; started the school's maths puzzle club."
+    ],
+    [
+      "Tutor",
+      "Self-employed",
+      "2017",
+      "2019",
+      "Tutored board-exam students in mathematics."
+    ]
+  ],
+  "education": [
+    [
+      "B.Ed.",
+      "Pune Teachers College",
+      "2018",
+      "2019"
+    ],
+    [
+      "M.Sc., Mathematics",
+      "Savitri University",
+      "2015",
+      "2017"
+    ]
+  ],
+  "skills": [
+    "Algebra",
+    "Geometry",
+    "Lesson planning",
+    "GeoGebra",
+    "Classroom assessment"
+  ],
+  "projects": [
+    [
+      "Maths in the Market",
+      "A lesson series where students analyse vegetable prices from a local market."
+    ]
+  ],
+  "extra": [
+    [
+      "Certifications",
+      [
+        "CTET Paper II (2019)"
+      ]
+    ]
+  ]
+}

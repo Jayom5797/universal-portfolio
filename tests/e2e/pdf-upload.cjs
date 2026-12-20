@@ -40,6 +40,7 @@ const stamp = Date.now().toString(36);
   await p.locator("main").getByRole("button", { name: "Create account" }).click();
   await p.waitForURL(/\/dashboard/);
   await p.getByRole("button", { name: "New Prism Portfolio" }).click();
+  await p.getByRole("button", { name: /Build Manually/ }).click();
   await p.getByRole("button", { name: /Mechanical \/ CAD Engineer/ }).click();
   await p.getByLabel("3 · Prism Profile address").fill(`pdf-${stamp}`);
   await p.getByRole("button", { name: /Create and open Prism Builder/ }).click();

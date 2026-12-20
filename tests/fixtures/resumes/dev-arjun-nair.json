@@ -1,0 +1,57 @@
+{
+  "file": "dev-arjun-nair.pdf",
+  "name": "Arjun Nair",
+  "title": "Software Engineer",
+  "email": "arjun.nair.test@example.com",
+  "summary": "Backend-leaning full-stack engineer who builds APIs and internal tools.",
+  "experience": [
+    [
+      "Software Engineer",
+      "Kestrel Labs",
+      "Jul 2024",
+      "Present",
+      "Built a payments reconciliation service in Go and PostgreSQL; moved nightly batch jobs to AWS Lambda."
+    ],
+    [
+      "Engineering Intern",
+      "Bluefin Systems",
+      "May 2023",
+      "Jul 2023",
+      "Wrote React dashboards for warehouse operations."
+    ]
+  ],
+  "education": [
+    [
+      "B.Tech, Computer Science",
+      "Coastal Institute of Technology",
+      "2020",
+      "2024"
+    ]
+  ],
+  "skills": [
+    "Go",
+    "TypeScript",
+    "React",
+    "PostgreSQL",
+    "AWS Lambda",
+    "Docker"
+  ],
+  "projects": [
+    [
+      "ledger-diff",
+      "Command-line tool that compares two CSV ledgers and reports mismatches. Written in Go."
+    ],
+    [
+      "StudyRoom",
+      "Web app for booking library study rooms, built with Next.js."
+    ]
+  ],
+  "extra": [
+    [
+      "Certifications",
+      [
+        "AWS Certified Developer – Associate (2025)"
+      ]
+    ]
+  ]
+}

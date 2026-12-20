@@ -1,0 +1,45 @@
+{
+  "file": "research-sameer-khan.docx",
+  "name": "Dr. Sameer Khan",
+  "title": "Postdoctoral Researcher, Climate Science",
+  "email": "sameer.khan.test@example.com",
+  "summary": "Researcher studying monsoon rainfall variability with statistical downscaling.",
+  "experience": [
+    [
+      "Postdoctoral Researcher",
+      "Institute for Earth Systems",
+      "2024",
+      "Present",
+      "Downscaling of regional monsoon rainfall projections."
+    ]
+  ],
+  "education": [
+    [
+      "PhD, Atmospheric Science",
+      "Himalayan University",
+      "2019",
+      "2024"
+    ],
+    [
+      "M.Sc., Physics",
+      "Lakeview University",
+      "2017",
+      "2019"
+    ]
+  ],
+  "skills": [
+    "Python",
+    "xarray",
+    "Statistical downscaling",
+    "Climate model evaluation"
+  ],
+  "projects": [],
+  "extra": [
+    [
+      "Publications",
+      [
+        "S. Khan, R. Iyer. Statistical downscaling of monsoon onset dates. Journal of Regional Climate (test entry), 2025. DOI 10.5555/test.2025.001"
+      ]
+    ]
+  ]
+}
