@@ -235,7 +235,13 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
       // user's confirmation, replace it: the assistant must not report work that has not happened.
       const claims = /\b(i've|i have|has been|have been|is now|are now|now live|successfully)\b[^.]*\b(publish|unpublish|remov|delet|live|offline)/i;
       let text = deferred.length && claims.test(r.reply) ? `This needs your confirmation before it happens. Review it below.` : r.reply;
-      if (deferred.some((d) => d.op === "set_profile") && /e-?mail|location|contact/i.test(text)) text += " Your contact details show on your Prism Profile only after you confirm below.";
+      // Contact details are not public until confirmed: drop sentences that say otherwise, then say so once.
+      const contactPending = deferred.some((d) => d.op === "set_profile") || messages.some((m) => m.ui?.pending?.some((x) => x.op === "set_profile"));
+      if (contactPending) {
+        const kept = (text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) ?? [text]).filter((sn) => !/\b(e-?mail|contact details|location)\b/i.test(sn) || /\?/.test(sn));
+        text = kept.join("").trim() || text;
+        if (deferred.some((d) => d.op === "set_profile")) text += " Your email shows on your Prism Profile only after you confirm below.";
+      }
       assistant = {
         role: "assistant", text, outcomes: outcomes.length ? outcomes : undefined,
         ui: { quickReplies: r.quickReplies, templateSuggestions: r.templateSuggestions.filter((s, _i, all) => s.presetId !== "blank" || all.every((x) => x.presetId === "blank")), missing: r.missing, pending: deferred.length ? deferred : undefined, profession: r.profession ?? undefined },

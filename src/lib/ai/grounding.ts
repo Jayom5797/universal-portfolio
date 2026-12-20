@@ -42,10 +42,10 @@ export function groundOps(ops: AiOp[], groundingText: string, facetTypeById: Map
   };
   // Reworded text passes when at least 70 % of its content words (4+ letters) occur in the grounding text.
   const groundWords = new Set(ground.split(" "));
-  const mostlyGrounded = (value: string) => {
+  const mostlyGrounded = (value: string, threshold = 0.7) => {
     const ws = norm(value).split(" ").filter((w) => w.length >= 4);
     if (!ws.length) return true;
-    return ws.filter((w) => groundWords.has(w) || [...groundWords].some((g) => g.length >= 5 && (g.startsWith(w.slice(0, 5)) || w.startsWith(g.slice(0, 5))))).length / ws.length >= 0.7;
+    return ws.filter((w) => groundWords.has(w) || [...groundWords].some((g) => g.length >= 5 && (g.startsWith(w.slice(0, 5)) || w.startsWith(g.slice(0, 5))))).length / ws.length >= threshold;
   };
   const kept: AiOp[] = [];
   const dropped: InvalidOp[] = [];
@@ -74,6 +74,13 @@ export function groundOps(ops: AiOp[], groundingText: string, facetTypeById: Map
         }
       }
     }
+    // Long prose the model wrote: at least 75 % of its content words must come from what the user shared.
+    const prose = [
+      ...(op.profile && typeof (op.profile as any).bio === "string" ? [(op.profile as any).bio as string] : []),
+      ...(type === "about" || type === "text" ? [String((op.data as any)?.body ?? "")] : []),
+      ...items.flatMap((it: any) => ["summary", "description", "outcome"].map((k) => (typeof it?.[k] === "string" ? it[k] : ""))),
+    ].filter((s) => s.trim().split(/\s+/).length >= 8);
+    for (const text of prose) if (!grounded(text) && !mostlyGrounded(text, 0.75)) problems.push(`new wording "${text.slice(0, 50)}…"`);
     if (problems.length) {
       const unique = [...new Set(problems)].slice(0, 3).join(", ");
       dropped.push({ op: op.op, message: `Not applied: ${unique} ${problems.length === 1 ? "does" : "do"} not appear in anything you shared, so Prism AI did not add ${problems.length === 1 ? "it" : "them"}. Tell Prism AI if it is correct.` });
