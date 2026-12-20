@@ -36,6 +36,14 @@ describe("grounding guard", () => {
     expect(bad.kept).toHaveLength(0);
   });
 
+  it("drops summaries padded with claims the user never made", () => {
+    const resume = "Injection moulding professional with approximately 26 years of industrial experience, progressing from machine operator to shift in-charge, production manager and plant in-charge. Experienced in mould setting and machine changeovers.";
+    const fluff = groundOps([{ op: "set_profile", profile: { bio: "Dedicated professional consistently driving operational excellence, ensuring compliance with safety and quality standards and implementing process improvements to reduce waste." } }], resume, new Map());
+    expect(fluff.kept).toHaveLength(0);
+    const faithful = groundOps([{ op: "set_profile", profile: { bio: "Injection moulding professional with about 26 years of industrial experience, from machine operator to plant in-charge, experienced in mould setting and changeovers." } }], resume, new Map());
+    expect(faithful.kept).toHaveLength(1);
+  });
+
   it("does not block style or layout changes", () => {
     const r = groundOps([{ op: "set_theme", theme: { id: "minimal", mode: "dark" } }, { op: "move_facet", facetId: "x", position: 2 }], said, new Map());
     expect(r.kept).toHaveLength(2);

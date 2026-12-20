@@ -69,3 +69,36 @@ describe("résumé facts → portfolio", () => {
     expect(pubs.items[0].doi).toBe("");
   });
 });
+
+describe("designed layout", () => {
+  const trade = resumeFacts.parse({
+    name: "Test Person", headline: "Plant In-charge",
+    summary: "Injection moulding professional with 20 years of experience. Ran machines from 50T to 450T. Supervised teams of 40 people across automotive and packaging work. Experienced in mould setting, changeovers and defect troubleshooting on many machine brands. Brings a practical approach to production planning, shift coordination and manpower allocation.",
+    experience: [{ role: "Plant In-charge", org: "Acme Plast", start: "2015", end: "Present" }],
+    education: [{ degree: "Class XII", institution: "State Board" }],
+    skills: [{ group: "Materials", items: ["ABS, PP, HDPE", "PC and other plastics"] }, { group: "Machine brands", items: ["Milacron", "Toshiba"] }],
+    equipment: [{ name: "Milacron" }, { name: "Toshiba" }], equipmentSummary: "Machine capacity 50T to 450T",
+    keyFacts: [{ label: "Years of experience", value: "20" }],
+  });
+  const design = { theme: { id: "technical" as const, mode: "light" as const, accent: "orange" as const }, sections: [{ type: "chart", title: "At a glance" }, { type: "equipment", title: "Machines I've run" }, { type: "experience", title: "Career path" }, { type: "hologram", title: "x" }], asks: [] };
+
+  it("orders and titles sections by the design, ignores unknown types, keeps contact last", () => {
+    const doc = docFromPreset("blank", false);
+    let d = doc; const ctx = contextFor(doc, []);
+    for (const op of factsToOps(doc, trade, design)) { if (!needsConfirmation(op)) { const r = applyDocOp(d, op, ctx); expect(r.outcome.ok, r.outcome.message).toBe(true); d = r.doc; } }
+    const visible = d.blocks.filter((b) => b.visible);
+    expect(visible.map((b) => b.title || b.type)).toEqual(["hero", "At a glance", "Machines I've run", "Career path", "About", "Skills", "Education", "Contact"]);
+    expect(d.theme.id).toBe("technical");
+  });
+
+  it("splits comma lists into separate skills and keeps the short bio separate from About", () => {
+    const doc = docFromPreset("blank", false);
+    let d = doc; const ctx = contextFor(doc, []);
+    for (const op of factsToOps(doc, trade, null)) if (!needsConfirmation(op)) d = applyDocOp(d, op, ctx).doc;
+    const skills = d.blocks.find((b) => b.type === "skills")!.data as { groups: { items: string[] }[] };
+    expect(skills.groups[0].items).toEqual(["ABS", "PP", "HDPE", "PC and other plastics"]);
+    const about = d.blocks.find((b) => b.type === "about" && b.visible)!.data as { body: string };
+    expect(d.profile.bio.length).toBeLessThan(about.body.length);
+    expect(skills.groups.flatMap((g) => g.items)).not.toContain("Milacron");
+  });
+});
