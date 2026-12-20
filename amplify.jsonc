@@ -2,13 +2,12 @@
   "name": "universal-portfolio",
   "env": {
     "production": {
-      // Production: new accounts must verify their email; older accounts are asked on their next sign-in.
-      // Sent by the built-in sender until SES production access is granted; then add the
-      // platform.customEmail.smtp block from below here too (see docs/EMAIL.md).
+      // Every account must verify its email; older accounts are asked on their next sign-in.
       "backend": {
         "auth": {
           "appName": "Prism",
-          "emailAndPassword": { "enabled": true, "requireEmailVerification": true }
+          "emailAndPassword": { "enabled": true, "requireEmailVerification": true },
+          "platform": { "customEmail": { "smtp": {"host":"smtp.gmail.com","port":587,"username":"${env:GMAIL_SMTP_USERNAME}","password":"${env:GMAIL_SMTP_PASSWORD}","from":"Prism <jayom5797@gmail.com>","replyTo":"jayom5797@gmail.com"} } }
         }
       }
     },
@@ -24,20 +23,8 @@
       "appName": "Prism",
       "emailAndPassword": { "enabled": true },
       "trustedOrigins": ["http://localhost:3000"],
-      // Auth email through Amazon SES with the branded templates in email-templates/.
-      // The credentials belong to an IAM user that may only send as this address.
-      "platform": {
-        "customEmail": {
-          "smtp": {
-            "host": "email-smtp.us-east-1.amazonaws.com",
-            "port": 587,
-            "username": "${env:SES_SMTP_USERNAME}",
-            "password": "${env:SES_SMTP_PASSWORD}",
-            "from": "Prism <jayom5797@gmail.com>",
-            "replyTo": "jayom5797@gmail.com"
-          }
-        }
-      }
+      // Auth email through Gmail SMTP (app password, BACKEND secrets) with the branded templates in email-templates/.
+      "platform": { "customEmail": { "smtp": {"host":"smtp.gmail.com","port":587,"username":"${env:GMAIL_SMTP_USERNAME}","password":"${env:GMAIL_SMTP_PASSWORD}","from":"Prism <jayom5797@gmail.com>","replyTo":"jayom5797@gmail.com"} } }
     }
   }
 }
