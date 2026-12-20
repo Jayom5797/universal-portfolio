@@ -1,4 +1,6 @@
-# Universal Portfolio · Requirements
+# Prism · Requirements
+
+Prism was named Universal Portfolio in the original brief; the requirements are unchanged by the rename.
 
 Source: `Universal_Portfolio_Brief.md` plus decisions made with the owner on 19 Dec 2026. Each requirement names the check that proves it. Status lives in [README_CLAIMS.md](README_CLAIMS.md).
 

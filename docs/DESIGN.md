@@ -1,4 +1,6 @@
-# Universal Portfolio · Technical design
+# Prism · Technical design
+
+Naming: user-facing names follow [BRAND.md](BRAND.md) (Prism Builder, facets, Prism Profile). Code keeps the internal terms block, preset and portfolio.
 
 ## Content model
 

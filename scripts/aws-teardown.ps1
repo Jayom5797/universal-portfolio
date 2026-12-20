@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Shows or fully destroys every AWS resource Universal Portfolio created.
+  Shows or fully destroys every AWS resource Prism created (the AWS names still say universal-portfolio).
 
 .DESCRIPTION
   Resources owned by this project:

@@ -1,20 +1,24 @@
 <div align="center">
 
-### Universal Portfolio · a no-code portfolio builder for every profession
+<img src="src/app/icon.svg" width="72" alt="Prism mark" />
 
-**Pick your blocks. Pick your look. Publish your work.**
+### Prism · a universal no-code portfolio platform
 
-A developer shows repositories, a mechanical engineer shows a CAD model visitors can rotate, a teacher shows lessons and a researcher shows papers, all from one editor with no code. Profession templates decide what to show; themes decide how it looks, and switching either never loses content.
+**Your work has a spectrum. Let it show.**
+
+One identity. Your complete professional spectrum.
+
+Prism brings the work, credentials and accomplishments of people in any profession together into one interactive professional identity, with no code. A developer shows repositories, a mechanical engineer shows a CAD assembly visitors can rotate and pull apart, a teacher shows lessons and a researcher shows papers; Prism Templates decide what to show, themes decide how it looks, and switching either never loses content.
 
 Built by **DeadCode Labs** for WeMakeDevs Winter Hacks 2026
 
-![Templates](https://img.shields.io/badge/templates-8-1d4ed8?style=for-the-badge) ![Themes](https://img.shields.io/badge/themes-4_%C3%97_light%2Fdark-1d4ed8?style=for-the-badge) ![Blocks](https://img.shields.io/badge/blocks-19-1d4ed8?style=for-the-badge) ![Season](https://img.shields.io/badge/new-Winter_Wrap_2026-1d4ed8?style=for-the-badge)
+![Prism Templates](https://img.shields.io/badge/Prism_Templates-8-7c5cff?style=for-the-badge) ![Themes](https://img.shields.io/badge/themes-4_%C3%97_light%2Fdark-3b82f6?style=for-the-badge) ![Facets](https://img.shields.io/badge/facet_types-19-14b8c6?style=for-the-badge) ![Season](https://img.shields.io/badge/new-Winter_Wrap_2026-f2a93b?style=for-the-badge)
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-000?style=flat-square&logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white) ![AWS Amplify](https://img.shields.io/badge/AWS_Amplify_Gen_3-ff9900?style=flat-square&logo=awsamplify&logoColor=white) ![Amazon S3](https://img.shields.io/badge/Amazon_S3-569a31?style=flat-square&logo=amazons3&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?style=flat-square&logo=postgresql&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind_4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white) ![three.js](https://img.shields.io/badge/three.js-000?style=flat-square&logo=threedotjs)
 
-[Run it](#-run-it) · [Modes](#-who-it-is-for) · [Features](#-what-universal-portfolio-does) · [Architecture](#%EF%B8%8F-architecture) · [Tech stack](#-tech-stack) · [Future scope](#-future-scope) · [Team](#-meet-the-developers) · [For developers](#%EF%B8%8F-for-developers)
+[Run it](#-run-it) · [Modes](#-who-it-is-for) · [Features](#-what-prism-does) · [Architecture](#%EF%B8%8F-architecture) · [Tech stack](#-tech-stack) · [Future scope](#-future-scope) · [Team](#-meet-the-developers) · [For developers](#%EF%B8%8F-for-developers)
 
-![Universal Portfolio landing page](docs/images/landing.png)
+![Prism landing page](docs/images/landing.png)
 
 </div>
 
@@ -78,15 +82,15 @@ Placement and internship applications cluster around the winter break. Students 
 
 ## 💡 The solution
 
-**Universal Portfolio** is one editor and one renderer with a shared block library, so any profession can show its work in the format that work actually comes in.
+**Prism** is one builder and one renderer with a shared library of facets, so any profession can show its work in the format that work actually comes in.
 
-- 🧭 **Profession templates** seed a sensible set of sections for developers, CAD engineers, architects, researchers, teachers and analysts, plus a blank start.
+- 🧭 **Prism Templates** seed a sensible set of facets for developers, CAD engineers, architects, researchers, teachers and analysts, plus a blank start.
 - 🎨 **Themes are separate from content.** Minimal, Editorial, Technical and Showcase, each light or dark, with six accents. Switching changes only CSS variables.
 - 🧊 **Real work samples:** rotatable GLB and STL models with an exploded view for assemblies, in-page PDF previews, charts from typed values or CSV, GitHub repository import, publication entries with DOI links.
 - ❄️ **Winter Wrap · My 2026:** a year-in-review template (highlights, numbers by month, milestones, plans for 2027) to share over the holidays, then turn into a hiring portfolio by switching template sections, not rewriting.
-- 🔗 **Publish to `/p/your-name`**: a server-rendered page from an explicit snapshot.
+- 🔗 **Publish your Prism** to a Prism Profile at `/p/your-name`: a server-rendered page from an explicit snapshot.
 
-> Nothing is public until you press Publish. Later edits stay private until you publish again, and another account can never read your draft or your uploaded files.
+> Nothing is public until you publish your Prism. Later edits stay private until you publish again, and another account can never read your draft or your uploaded files.
 
 ---
 
@@ -94,32 +98,32 @@ Placement and internship applications cluster around the winter break. Students 
 
 | Mode | Audience | What it unlocks |
 |---|---|---|
-| Guest | Anyone visiting | Full editor with all blocks and themes; draft kept in this browser; sample files only |
+| Guest | Anyone visiting | Full Prism Builder with all facets and themes; draft kept in this browser; sample files only |
 | Signed-in | People who want a live page | Cloud drafts, uploads to S3 (models, PDFs, images), publish / unpublish, import of the guest draft |
-| Visitor | Recruiters, clients, friends | The public page at `/p/<slug>`, with interactive models and documents |
+| Visitor | Recruiters, clients, friends | The Prism Profile at `/p/<slug>`, with interactive models and documents |
 
 ---
 
-## 🔥 What Universal Portfolio does
+## 🔥 What Prism does
 
-### 1 · Block registry and no-code editor
+### 1 · Facet registry and Prism Builder
 
 <sub>`src/blocks/definitions.ts` · `src/components/editor/builder.tsx` · `src/components/editor/field-form.tsx` · `src/components/editor/section-list.tsx`</sub>
 
 | Feature | File | What the code does |
 |---|---|---|
-| 19 block types | `definitions.ts` | Each block is data: Zod schema, defaults and a declarative field list |
+| 19 facet types | `definitions.ts` | Each facet is data: Zod schema, defaults and a declarative field list |
 | Generated forms | `field-form.tsx` | Builds text, list, tag, select, toggle and upload fields from the field list |
 | Reorder | `section-list.tsx` | dnd-kit drag handles; keyboard reorder with Space and arrow keys, with screen-reader announcements |
 | Show / hide, duplicate, delete | `section-list.tsx` | Per-section controls; delete asks for confirmation |
 | Live preview | `builder.tsx` | Desktop and phone-width preview of the same renderer the public page uses |
 | Autosave | `builder.tsx` | Debounced save of valid documents only; invalid input shows the exact field and reason |
 
-### 2 · Profession templates and themes
+### 2 · Prism Templates and themes
 
 <sub>`src/lib/presets.ts` · `src/lib/themes.ts` · `src/app/examples/[preset]/page.tsx`</sub>
 
-| Template | Signature block | Example |
+| Template | Signature facet | Example |
 |---|---|---|
 | Developer / Engineer | GitHub import and project cards | `/examples/developer` |
 | Mechanical / CAD Engineer | GLB gear assembly and STL bracket viewers, drawing PDF | `/examples/mechanical` |
@@ -175,8 +179,8 @@ flowchart LR
   V --> E[Editor + live preview]
   V --> R[Shared block renderers]
   E --> R
-  classDef core fill:#1d4ed8,color:#fff,stroke:#1e3a8a
-  classDef side fill:#e0e7ff,color:#1e3a8a,stroke:#1d4ed8
+  classDef core fill:#2a2350,color:#fff,stroke:#7c5cff
+  classDef side fill:#eef6ff,color:#1e2a4a,stroke:#14b8c6
   class D,V,R core
   class P,T,E side
 ```
@@ -192,8 +196,8 @@ flowchart LR
   API -->|HeadObject + signature check| S3
   PUB[/p/slug server render/] -->|anon read| SNAP
   PUB -->|signed GET URLs| S3
-  classDef core fill:#1d4ed8,color:#fff,stroke:#1e3a8a
-  classDef store fill:#e0e7ff,color:#1e3a8a,stroke:#1d4ed8
+  classDef core fill:#2a2350,color:#fff,stroke:#7c5cff
+  classDef store fill:#eef6ff,color:#1e2a4a,stroke:#14b8c6
   class B,API,PUB core
   class PG,SNAP,S3 store
 ```
@@ -208,8 +212,8 @@ flowchart TB
   AMP --> S3[(Amazon S3 assets bucket)]
   U -->|direct upload / download| S3
   U -->|repo import| GH[GitHub public API]
-  classDef aws fill:#1d4ed8,color:#fff,stroke:#1e3a8a
-  classDef ext fill:#e0e7ff,color:#1e3a8a,stroke:#1d4ed8
+  classDef aws fill:#2a2350,color:#fff,stroke:#7c5cff
+  classDef ext fill:#eef6ff,color:#1e2a4a,stroke:#14b8c6
   class AMP,AUTH,DB,S3 aws
   class U,GH ext
 ```
@@ -255,7 +259,7 @@ AI used: none. The MVP has no generative AI features.
 ```mermaid
 flowchart LR
   A[Today: GLB/STL + links] --> B[File cleanup job] --> C[STEP conversion] --> D[Verified credentials]
-  classDef s fill:#1d4ed8,color:#fff,stroke:#1e3a8a
+  classDef s fill:#2a2350,color:#fff,stroke:#7c5cff
   class A,B,C,D s
 ```
 
@@ -400,6 +404,8 @@ Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `o
 
 <div align="center">
 
-MIT License · Built by DeadCode Labs
+<img src="src/app/icon.svg" width="40" alt="Prism mark" />
+
+MIT License · Prism, built by DeadCode Labs
 
 </div>

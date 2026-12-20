@@ -1,0 +1,47 @@
+# Prism · Brand
+
+## Name and lines
+
+| Item | Text |
+|---|---|
+| Product and platform | **Prism** |
+| Primary tagline | **Your work has a spectrum. Let it show.** |
+| Supporting statement | **One identity. Your complete professional spectrum.** |
+| Description | Prism is a universal no-code portfolio platform that enables people from any profession to bring their work, credentials and accomplishments together into one interactive professional identity. |
+| Concept | A prism reveals the full spectrum inside one beam of light; Prism reveals the full professional spectrum inside one person: skills, projects, experience, credentials and achievements. |
+
+## Terminology
+
+| Thing | Name used in the product |
+|---|---|
+| A user's portfolio | Prism Portfolio |
+| The editor | Prism Builder |
+| Templates | Prism Templates |
+| The public page | Prism Profile |
+| Content sections | Facets |
+| Start CTA | Build your Prism |
+| Publish CTA | Publish your Prism |
+
+"Universal portfolio platform" stays as a description, not a name. Infrastructure identifiers keep the old name (`universal-portfolio` Amplify app, URL, S3 bucket, GitHub repo, localStorage key) because renaming them would create new resources or lose data.
+
+## Visual tokens
+
+Defined in `src/app/globals.css`.
+
+| Token | Value | Use |
+|---|---|---|
+| `--ink` | `#0d0d14` | Dark hero foundation |
+| `--primary` | `oklch(0.22 0.03 275)` | Buttons and text accents on light surfaces |
+| `--spectrum-1` | `#7c5cff` violet | Spectrum start |
+| `--spectrum-2` | `#3b82f6` blue | |
+| `--spectrum-3` | `#14b8c6` cyan | |
+| `--spectrum-4` | `#f2a93b` amber | Spectrum end |
+| `--spectrum` | `linear-gradient(100deg, 1 0%, 2 38%, 3 70%, 4 100%)` | The only gradient |
+
+Rules: the spectrum appears as one word of gradient text, 2 px rules (`.spectrum-rule`), hairline borders on highlighted cards (`.spectrum-border`), step numbers and the mark. Never as a full background or on body text. Refraction effects stay faint: the hero glow (`.prism-stage`, respects reduced motion) and the refraction illustration (`src/components/brand/refraction.tsx`, wide screens only).
+
+## Mark
+
+`src/components/brand/prism-mark.tsx` and `src/app/icon.svg`: a white triangular prism on an ink tile, a white beam entering on the left and a spectral fan leaving on the right.
+
+Portfolio themes (Minimal, Editorial, Technical, Showcase) are the user's choice and do not use the brand gradient; a Prism Profile carries only "Made with Prism" in its footer.
