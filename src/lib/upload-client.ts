@@ -1,17 +1,9 @@
-import { backend } from "@/lib/backend";
 import type { AssetRef } from "@/lib/schema";
 import { checkFile, type UploadKind } from "@/lib/uploads";
 
-/**
- * POSTs JSON to one of our API routes. If the server could not read the session cookie (401), refresh the
- * session (which rewrites the cookie) and retry once. Observed in testing: an occasional 401 while signed in.
- */
+/** POSTs JSON to one of our API routes. The session cookie goes with the request. */
 export async function postJson(url: string, body: unknown, init?: RequestInit): Promise<Response> {
-  const send = () => fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), ...init });
-  const first = await send();
-  if (first.status !== 401) return first;
-  const { data } = await backend().auth.getSession();
-  return data?.session ? send() : first;
+  return fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), ...init });
 }
 
 /**

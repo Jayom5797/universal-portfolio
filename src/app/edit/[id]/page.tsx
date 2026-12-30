@@ -5,7 +5,7 @@ import { LoadingState } from "@/components/ui/prism-orb";
 import { use, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Builder, type Persistence } from "@/components/editor/builder";
-import { currentUser, getPortfolio, loadConversation, publishPortfolio, recordAsset, saveConversation, saveDraft, unpublishPortfolio } from "@/lib/portfolios";
+import { currentUser, getPortfolio, loadConversation, publishPortfolio, saveConversation, saveDraft, unpublishPortfolio } from "@/lib/portfolios";
 import type { PortfolioDoc } from "@/lib/schema";
 
 export default function EditPage({ params }: { params: Promise<{ id: string }> }) {
@@ -33,7 +33,7 @@ export default function EditPage({ params }: { params: Promise<{ id: string }> }
     save: (doc) => saveDraft(id, doc),
     publish: (doc) => publishPortfolio(id, state.slug, doc),
     unpublish: () => unpublishPortfolio(id),
-    env: { canUpload: true, onUploaded: (ref, kind) => recordAsset(ref, kind) },
+    env: { canUpload: true },
     ai: { load: () => loadConversation(id), save: (m) => saveConversation(id, m) },
     initialTab: state.startWithAi ? "ai" : undefined,
   }), [id, state]);

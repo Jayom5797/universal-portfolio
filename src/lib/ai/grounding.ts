@@ -19,7 +19,7 @@ const FACT_FIELDS: Record<string, string[]> = {
 /** Descriptive titles may be reworded, but most of their content words must come from what the user shared. */
 const TITLE_FIELDS: Record<string, string[]> = { achievements: ["title"], projects: ["title"], publications: ["title"] };
 
-const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9%+.#/-]+/g, " ").replace(/\s+/g, " ").trim();
+export const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9%+.#/-]+/g, " ").replace(/\s+/g, " ").trim();
 
 /** Numbers that carry a claim: 2+ digits, decimals, percentages, multipliers. Years and dates must be grounded too. */
 function numbersIn(s: string): string[] {

@@ -15,9 +15,19 @@ export type Extracted = { ok: true; text: string; truncated: boolean } | { ok: f
 
 /** Plain text of a résumé the user uploaded (PDF or DOCX). The caller has already checked ownership of the key. */
 export async function extractResume(key: string, mime: string): Promise<Extracted> {
+  let bytes: Uint8Array;
+  try {
+    bytes = await readObject(key);
+  } catch {
+    return { ok: false, reason: "The file could not be read. It may be damaged or password-protected." };
+  }
+  return extractFromBytes(bytes, mime);
+}
+
+/** The same extraction on bytes already in memory. Split out so it can be tested without S3. */
+export async function extractFromBytes(bytes: Uint8Array, mime: string): Promise<Extracted> {
   let text = "";
   try {
-    const bytes = await readObject(key);
     if (mime === "application/pdf") {
       const { extractText, getDocumentProxy } = await import("unpdf");
       const pdf = await getDocumentProxy(bytes);

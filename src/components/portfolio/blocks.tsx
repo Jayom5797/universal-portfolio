@@ -1,23 +1,39 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
 import { ExternalLink, FileText, Mail, MapPin, Star } from "lucide-react";
 import { ModelViewer } from "@/components/media/model-viewer";
 import { PdfViewer } from "@/components/media/pdf-viewer";
 import { DataChart } from "@/components/media/chart";
 import { useAsset } from "@/components/portfolio/assets";
-import type { AssetRef, Block, Profile } from "@/lib/schema";
+import { ctaHref, designAttrs, designOf } from "@/lib/design";
+import type { AssetRef, Block, Profile, ThemeSettings } from "@/lib/schema";
+import { bandPalette } from "@/lib/themes";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type D = Record<string, any>;
 type RenderProps = { block: Block; data: D; profile: Profile };
 
+/** What a section needs from the page to draw its design: the theme (for its band colours) and the profile (for its button). */
+const PageCtx = createContext<{ theme: ThemeSettings; profile: Profile } | null>(null);
+
+/** The attributes and inline colours that carry a section's design. A section with no design gets none. */
+function useSectionDesign(block: Block, hero = false): { attrs: Record<string, string>; style: CSSProperties | undefined; cta: { label: string; href: string } | null } {
+  const page = useContext(PageCtx);
+  const d = designOf(block);
+  const band = page ? bandPalette(page.theme, d.background) : null;
+  const href = page ? ctaHref(d.cta, page.profile) : null;
+  return { attrs: designAttrs(block, hero), style: band ? (band as CSSProperties) : undefined, cta: d.cta && href ? { label: d.cta.label, href } : null };
+}
+
 function Section({ block, children, wide }: { block: Block; children: ReactNode; wide?: boolean }) {
+  const design = useSectionDesign(block);
   return (
-    <section id={`s-${block.id}`} className="pf-section" aria-labelledby={block.title ? `h-${block.id}` : undefined}>
+    <section id={`s-${block.id}`} className="pf-section" style={design.style} {...design.attrs} aria-labelledby={block.title ? `h-${block.id}` : undefined}>
       <div className="pf-container" style={wide ? { maxWidth: "calc(var(--pf-width) + 8rem)" } : undefined}>
         {block.title ? <h2 id={`h-${block.id}`} className="pf-h2">{block.title}</h2> : null}
         {children}
+        {design.cta ? <div className="pf-cta"><ExtLink href={design.cta.href} className="pf-btn">{design.cta.label}</ExtLink></div> : null}
       </div>
     </section>
   );
@@ -48,8 +64,9 @@ function Hero({ block, data, profile }: RenderProps) {
   const resolve = useAsset();
   const avatar = resolve(profile.avatar);
   const center = data.layout === "center";
+  const design = useSectionDesign(block, true);
   return (
-    <section id={`s-${block.id}`} className="pf-section" style={{ paddingTop: "calc(var(--pf-space) * 1.2)" }}>
+    <section id={`s-${block.id}`} className="pf-section" data-hero="" style={design.style} {...design.attrs}>
       <div className={`pf-container ${center ? "text-center" : "pf-split grid items-center gap-10 @3xl:grid-cols-[1fr_auto]"}`}>
         <div className={center ? "mx-auto max-w-3xl" : ""}>
           {avatar && center ? <img src={avatar} alt="" className="mx-auto mb-6 h-28 w-28 rounded-full object-cover" /> : null}
@@ -79,7 +96,7 @@ const renderers: Record<string, (p: RenderProps) => ReactNode> = {
           {data.groups.map((g: D, i: number) => (
             <div key={i}>
               {g.name ? <h3 className="pf-muted pf-mono mb-2 text-xs uppercase tracking-wider">{g.name}</h3> : null}
-              <div className="flex flex-wrap gap-1.5">{(g.items ?? []).map((s: string, j: number) => <span key={j} className="pf-chip">{s}</span>)}</div>
+              <div className="pf-chips flex flex-wrap gap-1.5">{(g.items ?? []).map((s: string, j: number) => <span key={j} className="pf-chip">{s}</span>)}</div>
             </div>
           ))}
         </div>
@@ -98,7 +115,7 @@ const renderers: Record<string, (p: RenderProps) => ReactNode> = {
                 {p.role ? <p className="pf-accent text-sm font-medium">{p.role}</p> : null}
                 {p.summary ? <p className="pf-muted text-sm">{p.summary}</p> : null}
                 {p.outcome ? <p className="text-sm"><strong>Outcome:</strong> {p.outcome}</p> : null}
-                {p.methods?.length ? <div className="mt-1 flex flex-wrap gap-1.5">{p.methods.map((m: string, j: number) => <span key={j} className="pf-chip">{m}</span>)}</div> : null}
+                {p.methods?.length ? <div className="pf-chips mt-1 flex flex-wrap gap-1.5">{p.methods.map((m: string, j: number) => <span key={j} className="pf-chip">{m}</span>)}</div> : null}
                 <div className="mt-auto flex gap-4 pt-2 text-sm">
                   <ExtLink href={p.url} className="pf-link">Live</ExtLink>
                   <ExtLink href={p.repoUrl} className="pf-link">Source</ExtLink>
@@ -119,7 +136,7 @@ const renderers: Record<string, (p: RenderProps) => ReactNode> = {
           {[["Context", data.context], ["Approach", data.approach], ["Outcome", data.outcome]].map(([label, text]) => text ? (
             <div key={label}><h4 className="pf-muted pf-mono mb-1 text-xs uppercase tracking-wider">{label}</h4><Paragraphs text={text} /></div>
           ) : null)}
-          {data.tools?.length ? <div className="flex flex-wrap gap-1.5">{data.tools.map((t: string, i: number) => <span key={i} className="pf-chip">{t}</span>)}</div> : null}
+          {data.tools?.length ? <div className="pf-chips flex flex-wrap gap-1.5">{data.tools.map((t: string, i: number) => <span key={i} className="pf-chip">{t}</span>)}</div> : null}
         </div>
         <div className="space-y-4">
           <Img asset={data.image} alt={data.heading} className="pf-card w-full object-cover" />
@@ -375,8 +392,12 @@ const renderers: Record<string, (p: RenderProps) => ReactNode> = {
   ),
 };
 
-export function BlockView({ block, profile }: { block: Block; profile: Profile }) {
+export function BlockView({ block, profile, theme }: { block: Block; profile: Profile; theme: ThemeSettings }) {
   const R = renderers[block.type];
   if (!R) return null;
-  return <R block={block} data={block.data as D} profile={profile} />;
+  return (
+    <PageCtx.Provider value={{ theme, profile }}>
+      <R block={block} data={block.data as D} profile={profile} />
+    </PageCtx.Provider>
+  );
 }

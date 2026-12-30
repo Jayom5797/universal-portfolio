@@ -11,14 +11,15 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "samples": "node scripts/generate-samples.mjs"
+    "samples": "node scripts/generate-samples.mjs",
+    "dynamodb:setup": "node --env-file-if-exists=.env.local scripts/dynamodb-setup.mjs"
   },
   "dependencies": {
     "@ai-sdk/amazon-bedrock": "^5.0.168",
-    "@aws-amplifygen3/auth-js": "^1.0.0",
-    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-sdk/client-dynamodb": "^3.1194.0",
     "@aws-sdk/client-s3": "^3.1194.0",
     "@aws-sdk/credential-providers": "^3.1194.0",
+    "@aws-sdk/lib-dynamodb": "^3.1194.0",
     "@aws-sdk/s3-presigned-post": "^3.1194.0",
     "@aws-sdk/s3-request-presigner": "^3.1194.0",
     "@base-ui/react": "^1.10.0",

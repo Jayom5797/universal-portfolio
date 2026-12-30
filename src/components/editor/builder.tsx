@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { PrismOrb } from "@/components/ui/prism-orb";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Monitor, Palette, PanelLeftClose, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Info, Monitor, Palette, PanelLeftClose, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blockDefinitions, getBlockDefinition, type BlockCategory, type Field } from "@/blocks/definitions";
 import { FieldForm } from "@/components/editor/field-form";
 import { SectionList } from "@/components/editor/section-list";
 import { CsvImport, GithubImport } from "@/components/editor/block-tools";
 import { EditorEnvProvider, type EditorEnv } from "@/components/editor/editor-env";
+import { DesignControls } from "@/components/editor/design-controls";
+import { SectionFrame, type RegenRequest } from "@/components/editor/section-frame";
 import { PortfolioRenderer } from "@/components/portfolio/portfolio-renderer";
+import { applyPatches, blockName, capability, type Patch } from "@/lib/ai/regenerate";
 import { staticResolver } from "@/components/portfolio/assets";
 import { collectAssetKeys, createBlock, isUploadedKey, parseDoc } from "@/lib/doc";
 import { accentIds, newId, themeIds, type Block, type PortfolioDoc, type Profile } from "@/lib/schema";
@@ -72,6 +75,12 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
   const [publishing, setPublishing] = useState(false);
   const [publishedAt, setPublishedAt] = useState(persistence.publishedAt ?? null);
   const [publishMsg, setPublishMsg] = useState<string | null>(null);
+  // Regenerate: the section being rewritten now, and the result or reason shown above the preview.
+  const [regenId, setRegenId] = useState<string | null>(null);
+  const [regenNote, setRegenNote] = useState<{ tone: "ok" | "info" | "error"; text: string } | null>(null);
+  const [regenSteps, setRegenSteps] = useState<string[]>([]);
+  const regenAbort = useRef<AbortController | null>(null);
+  useEffect(() => () => regenAbort.current?.abort(), []);
   useEffect(() => { docRef.current = doc; }, [doc]);
   // Debounced autosave of valid documents. Invalid documents are never saved; the error is shown instead.
   useEffect(() => {
@@ -184,6 +193,94 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
     return { op: "undo", ok: true, message: `Undid: ${last.label}` };
   }
 
+  /**
+   * Asks Prism AI (Amazon Nova Pro) to reword one section. The server returns patches and changes nothing itself. They are
+   * applied only to text that is still what the request saw, so typing during the wait is never overwritten, and the
+   * result is one undo step that autosaves like any other edit.
+   */
+  async function regenerate(blockId: string, req: RegenRequest): Promise<boolean> {
+    if (regenId) return false;
+    const block = docRef.current.blocks.find((b) => b.id === blockId);
+    if (!block) return false;
+    const name = blockName(block);
+    const valid = parseDoc(docRef.current);
+    if (!valid.ok) { setRegenNote({ tone: "error", text: `Fix this before regenerating: ${valid.error}` }); return false; }
+    const ctrl = new AbortController();
+    regenAbort.current = ctrl;
+    setRegenId(blockId);
+    setRegenSteps([]);
+    setRegenNote(null);
+    try {
+      const res = await fetch("/api/ai/regenerate", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ doc: valid.doc, blockId, details: req.details || undefined, tone: req.tone, length: req.length, text: req.text, design: req.design, wishes: req.wishes || undefined, stream: true }),
+        signal: ctrl.signal,
+      });
+      type Answer = { error?: string; patches?: Patch[]; summary?: string; message?: string | null };
+      let j: Answer | null = null;
+      if (res.ok && res.body && (res.headers.get("content-type") ?? "").includes("ndjson")) {
+        // Progress arrives one JSON object per line. The last line is the answer or an error.
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = "";
+        const take = (line: string) => {
+          if (!line.trim()) return;
+          const m = JSON.parse(line) as { status?: string; done?: Answer; error?: string };
+          if (m.status) setRegenSteps((s) => (s[s.length - 1] === m.status ? s : [...s, m.status as string]));
+          else if (m.done) j = m.done;
+          else if (m.error) j = { error: m.error };
+        };
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (value) buf += dec.decode(value, { stream: !done });
+          const lines = buf.split("\n");
+          buf = lines.pop() ?? "";
+          lines.forEach(take);
+          if (done) break;
+        }
+        take(buf);
+      } else {
+        j = (await res.json().catch(() => null)) as Answer | null;
+      }
+      const got = j as Answer | null;
+      if (!res.ok || !got?.patches) throw new Error(got?.error ?? "Prism AI could not answer right now. Your section is unchanged.");
+      j = got;      if (!got.patches.length) { setRegenNote({ tone: "info", text: `${name}: ${got.message ?? "Nothing was changed."}` }); return false; }
+      const { doc: next, applied, skipped } = applyPatches(docRef.current, got.patches);
+      if (!applied) { setRegenNote({ tone: "info", text: `${name} was edited while Prism AI was working, so its new wording was not used and nothing was replaced.` }); return false; }
+      commitFromAi(next, `Regenerate ${name}`);
+      const left = skipped ? ` ${skipped} text${skipped > 1 ? "s" : ""} you edited meanwhile ${skipped > 1 ? "were" : "was"} left as you wrote ${skipped > 1 ? "them" : "it"}.` : "";
+      setRegenNote({ tone: "ok", text: `${got.summary ?? `Updated ${name}.`}${left} Undo brings the old wording back.` });
+      return true;
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return false;
+      setRegenNote({ tone: "error", text: e instanceof Error ? e.message : "Something went wrong. Your section is unchanged." });
+      return false;
+    } finally {
+      if (regenAbort.current === ctrl) regenAbort.current = null;
+      setRegenId(null);
+    }
+  }
+
+  /** Wraps a section of the preview in its rounded box and Regenerate button. */
+  function renderSection(b: Block, content: ReactNode) {
+    return (
+      <SectionFrame
+        name={blockName(b)}
+        cap={capability(doc, b)}
+        busy={regenId === b.id}
+        locked={!!regenId && regenId !== b.id}
+        steps={regenSteps}
+        hasDesign={!!b.design}
+        onCancel={() => regenAbort.current?.abort()}
+        onRegenerate={(req) => regenerate(b.id, req)}
+        onExplain={(text) => setRegenNote({ tone: "info", text })}
+      >
+        {content}
+      </SectionFrame>
+    );
+  }
+
   const getDoc = useCallback(() => docRef.current, []);
   const bridge: AiBridge | null = persistence.ai ? {
     doc,
@@ -241,6 +338,13 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
             {error ? <AlertTriangle size={14} /> : <Check size={14} />}
             <span>{error ? `Not saved: ${error}` : publishMsg}</span>
             {!error && publishedAt && persistence.slug ? <a className="underline" href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer">/p/{persistence.slug}</a> : null}
+          </div>
+        ) : null}
+        {regenNote ? (
+          <div role={regenNote.tone === "error" ? "alert" : "status"} className={cn("flex items-start gap-2 border-b px-3 py-1.5 text-xs", regenNote.tone === "error" ? "bg-destructive/10 text-destructive" : "bg-accent text-accent-foreground")}>
+            <span className="mt-0.5 shrink-0">{regenNote.tone === "error" ? <AlertTriangle size={14} /> : regenNote.tone === "ok" ? <Check size={14} /> : <Info size={14} />}</span>
+            <span className="min-w-0 flex-1">{regenNote.text}</span>
+            <button type="button" onClick={() => setRegenNote(null)} aria-label="Dismiss this message" className="shrink-0 rounded p-0.5 hover:bg-foreground/10"><X size={14} /></button>
           </div>
         ) : null}
         {/* Mobile switch */}
@@ -323,6 +427,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
                   {selected.type === "repos" ? <GithubImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} /> : null}
                   {selected.type === "chart" ? <CsvImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} /> : null}
                   {selected.type === "hero" ? <p className="rounded-md bg-muted p-2 text-xs">Name, headline, photo and links come from the Profile tab.</p> : null}
+                  <DesignControls block={selected} profile={doc.profile} hero={selected.type === "hero"} onChange={(design) => updateBlock(selected.id, { design })} />
                   <FieldForm fields={getBlockDefinition(selected.type)?.fields ?? []} data={selected.data as Record<string, unknown>} onChange={(data) => updateBlock(selected.id, { data })} path={selected.id} />
                 </div>
               ) : null}
@@ -373,7 +478,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
           {/* Live preview */}
           <section className={cn("min-w-0 flex-1 overflow-auto md:block", mobileView === "preview" ? "block" : "hidden")} aria-label="Live preview">
             <div className={cn("mx-auto my-0 bg-background shadow-sm md:my-4", device === "mobile" ? "max-w-[390px] overflow-hidden rounded-[1.5rem] border-[6px] border-neutral-800" : "max-w-none md:mx-4")}>
-              <PortfolioRenderer doc={doc} resolver={resolver} device={device} footer />
+              <PortfolioRenderer doc={doc} resolver={resolver} device={device} footer renderSection={persistence.mode === "owner" ? renderSection : undefined} />
             </div>
           </section>
         </div>

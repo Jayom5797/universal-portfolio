@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { ThemeId, ThemeSettings } from "@/lib/schema";
+import { mix } from "@/lib/color";
+import type { designBackgrounds, ThemeId, ThemeSettings } from "@/lib/schema";
 
 /** A visual theme: tokens only. It never touches content, so switching themes cannot lose data. */
 export interface ThemeDefinition {
@@ -92,6 +93,52 @@ export const accents: Record<ThemeSettings["accent"], { label: string; light: st
 
 export const themeMap = Object.fromEntries(themes.map((t) => [t.id, t])) as Record<ThemeId, ThemeDefinition>;
 
+/**
+ * The colours of a section's background, as the CSS variables the portfolio already uses, so everything inside the
+ * section (text, cards, chips, buttons, links) follows. Built from the theme's own palette, never from free colours.
+ * `plain` returns null: the section keeps the page colours. tests/design.test.ts checks the contrast of every
+ * theme, mode, accent and background, so each option is readable.
+ */
+export function bandPalette(settings: ThemeSettings, background: (typeof designBackgrounds)[number]): Record<string, string> | null {
+  if (background === "plain") return null;
+  const t = themeMap[settings.id] ?? themes[0];
+  const dark = settings.mode === "dark";
+  const page = dark ? t.dark : t.light;
+  const accent = accents[settings.accent] ?? accents.blue;
+  const a = dark ? accent.dark : accent.light;
+  const onA = dark ? "#0b0b0b" : "#ffffff";
+  // A gentle wash. In light mode it is mixed into white, so it never darkens the page under the accent-coloured
+  // links; in dark mode it is mixed into the page, because the dark accents are light colours and show up.
+  if (background === "tint") {
+    const bg = dark ? mix(a, page["--pf-bg"], 0.1) : mix(a, "#ffffff", 0.05);
+    return { "--pf-bg": bg, "--pf-soft-bg": mix(a, bg, 0.14) };
+  }
+  if (background === "accent") {
+    const border = mix(onA, a, 0.3);
+    // Cards, chips and soft buttons move away from the text colour (darker under white text, lighter under dark
+    // text), which keeps their contrast higher than the band's own.
+    const away = dark ? "#ffffff" : "#000000";
+    return {
+      "--pf-bg": a,
+      "--pf-fg": onA,
+      "--pf-muted": mix(onA, a, 0.92),
+      "--pf-card": mix(away, a, dark ? 0.3 : 0.2),
+      "--pf-border": border,
+      "--pf-card-border": page["--pf-card-border"] === "0" ? "0" : `1px solid ${border}`,
+      "--pf-card-shadow": "none",
+      "--pf-chip-bg": mix(away, a, dark ? 0.4 : 0.28),
+      "--pf-chip-fg": onA,
+      "--pf-soft-bg": mix(away, a, dark ? 0.3 : 0.2),
+      "--pf-accent": onA,
+      "--pf-accent-fg": a,
+    };
+  }
+  // contrast: the theme's own palette for the opposite mode.
+  const other = dark ? t.light : t.dark;
+  const a2 = dark ? accent.light : accent.dark;
+  return { ...other, "--pf-soft-bg": mix(a2, other["--pf-bg"], 0.14), "--pf-accent": a2, "--pf-accent-fg": dark ? "#ffffff" : "#0b0b0b" };
+}
+
 export function themeStyle(settings: ThemeSettings): CSSProperties {
   const t = themeMap[settings.id] ?? themes[0];
   const mode = settings.mode === "dark" ? t.dark : t.light;
@@ -102,6 +149,7 @@ export function themeStyle(settings: ThemeSettings): CSSProperties {
     ...mode,
     "--pf-accent": a,
     "--pf-accent-fg": settings.mode === "dark" ? "#0b0b0b" : "#ffffff",
+    "--pf-soft-bg": mix(a, mode["--pf-bg"], 0.14),
     "--pf-font-heading": t.fonts.heading,
     "--pf-font-body": t.fonts.body,
     "--pf-font-chip": t.fonts.chip,

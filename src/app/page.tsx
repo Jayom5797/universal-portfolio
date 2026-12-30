@@ -156,7 +156,7 @@ export default function Home() {
       </main>
       <footer>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm">
-          <span className="inline-flex items-center gap-2"><PrismMark size={22} /> Prism, built by DeadCode Labs. Runs on AWS Amplify, Amazon S3 and Postgres.</span>
+          <span className="inline-flex items-center gap-2"><PrismMark size={22} /> Prism, built by DeadCode Labs. Runs on AWS: DynamoDB, Amazon S3 and Bedrock.</span>
           <span>MIT License</span>
         </div>
       </footer>

@@ -52,12 +52,35 @@ export const themeSettings = z.object({
 });
 export type ThemeSettings = z.infer<typeof themeSettings>;
 
+/**
+ * How one section looks. Every value is one of a fixed set, and colours come from the portfolio's own theme and
+ * accent, so any choice is readable in light and dark. A section without `design` looks as the theme draws it.
+ */
+export const designBackgrounds = ["plain", "tint", "accent", "contrast"] as const;
+export const blockDesign = z.object({
+  /** plain: the page colour. tint: a faint wash of the accent. accent: the accent colour. contrast: the theme's opposite mode. */
+  background: z.enum(designBackgrounds).default("plain"),
+  align: z.enum(["left", "center"]).default("left"),
+  spacing: z.enum(["compact", "regular", "roomy"]).default("regular"),
+  buttonStyle: z.enum(["solid", "outline", "soft"]).default("solid"),
+  buttonShape: z.enum(["square", "rounded", "pill"]).default("rounded"),
+  /** How wide the cards of a card grid are, so a grid has more or fewer columns. */
+  cardSize: z.enum(["small", "medium", "large"]).default("medium"),
+  /** A button at the end of the section. `target` is "email" or "link:<n>", the n-th link of the profile. It never holds a web address itself. */
+  cta: z.object({
+    label: z.string().trim().min(1).max(40),
+    target: z.string().regex(/^(email|link:\d{1,2})$/),
+  }).nullable().default(null),
+});
+export type BlockDesign = z.infer<typeof blockDesign>;
+
 export const blockBase = z.object({
   id: z.string().min(1).max(64),
   type: z.string().min(1).max(40),
   visible: z.boolean().default(true),
   title: z.string().max(120).default(""),
   data: z.record(z.string(), z.unknown()).default({}),
+  design: blockDesign.optional(),
 });
 export type Block = z.infer<typeof blockBase>;
 

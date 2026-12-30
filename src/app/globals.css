@@ -189,8 +189,55 @@
 }
 .pf a { color: inherit; }
 .pf-container { max-width: var(--pf-width); margin: 0 auto; padding: 0 1.25rem; }
-.pf-section { padding: var(--pf-space) 0; border-top: var(--pf-section-rule); }
+.pf-section { padding: calc(var(--pf-space) * var(--pf-s, 1)) 0; border-top: var(--pf-section-rule); background: var(--pf-bg); color: var(--pf-fg); }
 .pf-section:first-child { border-top: 0; }
+.pf-section[data-hero] { padding-top: calc(var(--pf-space) * var(--pf-s, 1) * 1.2); }
+
+/*
+ * Section design (src/lib/design.ts). A band's colours are set as the same variables the theme uses, inline on
+ * the section (see design-style.ts), so text, cards, chips, links and buttons inside it all follow.
+ * Only the attributes below add rules, so a section with no design is drawn exactly as before.
+ */
+.pf-section[data-space="compact"] { --pf-s: 0.6; }
+.pf-section[data-space="roomy"] { --pf-s: 1.4; }
+.pf-section[data-align="center"] .pf-h2 { text-align: center; }
+.pf-section[data-align="center"] .pf-prose, .pf-section[data-align="center"] .pf-cta { text-align: center; margin-inline: auto; justify-content: center; }
+.pf-section[data-align="center"] .max-w-3xl, .pf-section[data-align="center"] .max-w-2xl { margin-inline: auto; }
+.pf-section[data-align="center"] .pf-chips { justify-content: center; }
+.pf-section[data-cards="small"] { --pf-card-min: 13rem; }
+.pf-section[data-cards="large"] { --pf-card-min: 26rem; }
+.pf-section[data-band] .pf-h2::before { color: var(--pf-accent); }
+
+/* Buttons: the style and the shape apply to every button in the section. */
+.pf-section[data-btn="outline"] .pf-btn { background: transparent; color: var(--pf-accent) !important; box-shadow: inset 0 0 0 1.5px var(--pf-accent); }
+.pf-section[data-btn="soft"] .pf-btn { background: var(--pf-soft-bg); color: var(--pf-fg) !important; }
+.pf-section[data-shape="square"] .pf-btn, .pf-section[data-shape="square"] .pf-btn-ghost { border-radius: 0; }
+.pf-section[data-shape="pill"] .pf-btn, .pf-section[data-shape="pill"] .pf-btn-ghost { border-radius: 999px; }
+.pf-cta { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.625rem; }
+/* Editor preview only: each section sits in a frame with a Regenerate button (see section-frame.tsx). */
+.pf-frame { position: relative; }
+/* Inside a frame every section is a first child, so the divider that public pages draw above it is put back. */
+.pf-frame:not(:first-child) > .pf-section { border-top: var(--pf-section-rule); }
+.pf-frame-box { position: absolute; inset: 0.4rem; z-index: 5; pointer-events: none; border-radius: 1.25rem; border: 2px solid color-mix(in srgb, var(--pf-accent) 32%, transparent); transition: border-color 0.15s; }
+.pf-frame:hover > .pf-frame-box, .pf-frame:focus-within > .pf-frame-box { border-color: color-mix(in srgb, var(--pf-accent) 85%, transparent); }
+.pf-frame[aria-busy="true"] > .pf-frame-box { border-color: var(--pf-accent); animation: pf-frame-pulse 1.4s ease-in-out infinite; }
+.pf-frame-tools { position: absolute; top: 1rem; right: 1rem; z-index: 10; font-family: var(--font-inter), system-ui, sans-serif; line-height: 1; }
+@keyframes pf-frame-pulse { 50% { opacity: 0.4; } }
+/* While Prism AI works on a section: the box glows, a light sweeps across it and a scan line moves down it. */
+.pf-frame[aria-busy="true"] > .pf-frame-box { animation: pf-frame-glow 1.8s ease-in-out infinite; box-shadow: 0 0 0 4px color-mix(in srgb, var(--pf-accent) 18%, transparent), 0 0 36px color-mix(in srgb, var(--pf-accent) 35%, transparent); }
+.pf-frame-shimmer { position: absolute; inset: 0.4rem; z-index: 4; overflow: hidden; border-radius: 1.25rem; pointer-events: none; background: color-mix(in srgb, var(--pf-bg, #fff) 38%, transparent); backdrop-filter: blur(1.5px); }
+.pf-frame-shimmer::before { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(100deg, transparent 15%, color-mix(in srgb, var(--pf-accent) 30%, transparent) 42%, color-mix(in srgb, #a78bfa 34%, transparent) 55%, transparent 85%); animation: pf-sweep 2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.pf-frame-shimmer::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--pf-accent), transparent); box-shadow: 0 0 14px 2px var(--pf-accent); animation: pf-scan 2.6s ease-in-out infinite; }
+@keyframes pf-sweep { to { transform: translateX(100%); } }
+@keyframes pf-scan { 0% { top: 0; opacity: 0; } 10%, 90% { opacity: 1; } 100% { top: calc(100% - 2px); opacity: 0; } }
+@keyframes pf-frame-glow { 50% { border-color: color-mix(in srgb, var(--pf-accent) 45%, transparent); } }
+@keyframes pf-step-in { from { opacity: 0; transform: translateY(4px); } }
+.pf-step { animation: pf-step-in 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-frame[aria-busy="true"] > .pf-frame-box { animation: none; }
+  .pf-frame-shimmer::before, .pf-frame-shimmer::after, .pf-step { animation: none; }
+  .pf-frame-shimmer::before { transform: none; background: color-mix(in srgb, var(--pf-accent) 12%, transparent); }
+}
 .pf-h1 { font-family: var(--pf-font-heading); font-weight: var(--pf-heading-weight); letter-spacing: var(--pf-heading-tracking); line-height: 1.08; font-size: clamp(2.1rem, 7cqi, var(--pf-h1-size)); }
 .pf-h2 { font-family: var(--pf-font-heading); font-weight: var(--pf-heading-weight); letter-spacing: var(--pf-heading-tracking); text-transform: var(--pf-h2-transform); font-size: var(--pf-h2-size); margin-bottom: 1.25rem; line-height: 1.2; }
 .pf-h2::before { content: var(--pf-h2-prefix); color: var(--pf-accent); margin-right: 0.5rem; font-family: var(--pf-font-mono); }

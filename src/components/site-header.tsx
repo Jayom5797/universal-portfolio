@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PrismMark, PrismWordmark } from "@/components/brand/prism-mark";
-import { backend, backendConfigured } from "@/lib/backend";
+import { fetchUser } from "@/lib/auth-client";
 
 export function Logo() {
   return (
@@ -16,10 +16,9 @@ export function Logo() {
  * bar on #090a0c, 16px 40px padding, the logo left and lowercase text links right. The default is the light app header.
  */
 export function SiteHeader({ tone = "light" }: { tone?: "light" | "dark" }) {
-  const [user, setUser] = useState<{ email: string } | null | undefined>(backendConfigured ? undefined : null);
+  const [user, setUser] = useState<{ email: string } | null | undefined>(undefined);
   useEffect(() => {
-    if (!backendConfigured) return;
-    backend().auth.getSession().then(({ data }) => setUser((data?.session?.user as { email: string }) ?? null)).catch(() => setUser(null));
+    fetchUser().then(setUser).catch(() => setUser(null));
   }, []);
 
   if (tone === "dark") {

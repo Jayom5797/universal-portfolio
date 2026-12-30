@@ -2,12 +2,16 @@ import "server-only";
 import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { HttpError } from "@/lib/server/errors";
 
 let s3: S3Client | undefined;
 const client = () => (s3 ??= new S3Client({ region: process.env.BUCKET_REGION }));
 const Bucket = () => {
   const b = process.env.BUCKET_NAME;
-  if (!b) throw new Error("BUCKET_NAME is not set");
+  if (!b) {
+    console.error("Uploads are off: set BUCKET_NAME and BUCKET_REGION to a private S3 bucket (see the README).");
+    throw new HttpError(503, "Uploads are not set up on this server yet.");
+  }
   return b;
 };
 

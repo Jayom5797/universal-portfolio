@@ -14,7 +14,7 @@ Built by **DeadCode Labs** for WeMakeDevs Winter Hacks 2026
 
 ![Prism Templates](https://img.shields.io/badge/Prism_Templates-8-7c5cff?style=for-the-badge) ![Themes](https://img.shields.io/badge/themes-4_%C3%97_light%2Fdark-3b82f6?style=for-the-badge) ![Facets](https://img.shields.io/badge/facet_types-19-14b8c6?style=for-the-badge) ![Season](https://img.shields.io/badge/new-Winter_Wrap_2026-f2a93b?style=for-the-badge)
 
-![Next.js](https://img.shields.io/badge/Next.js_16-000?style=flat-square&logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white) ![AWS Amplify](https://img.shields.io/badge/AWS_Amplify_Gen_3-ff9900?style=flat-square&logo=awsamplify&logoColor=white) ![Amazon S3](https://img.shields.io/badge/Amazon_S3-569a31?style=flat-square&logo=amazons3&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?style=flat-square&logo=postgresql&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind_4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white) ![three.js](https://img.shields.io/badge/three.js-000?style=flat-square&logo=threedotjs)
+![Next.js](https://img.shields.io/badge/Next.js_16-000?style=flat-square&logo=nextdotjs) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white) ![Amazon DynamoDB](https://img.shields.io/badge/Amazon_DynamoDB-4053d6?style=flat-square&logo=amazondynamodb&logoColor=white) ![Amazon S3](https://img.shields.io/badge/Amazon_S3-569a31?style=flat-square&logo=amazons3&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind_4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white) ![three.js](https://img.shields.io/badge/three.js-000?style=flat-square&logo=threedotjs)
 
 [Run it](#-run-it) · [Modes](#-who-it-is-for) · [Features](#-what-prism-does) · [Architecture](#%EF%B8%8F-architecture) · [Tech stack](#-tech-stack) · [Future scope](#-future-scope) · [Team](#-meet-the-developers) · [For developers](#%EF%B8%8F-for-developers)
 
@@ -26,27 +26,29 @@ Built by **DeadCode Labs** for WeMakeDevs Winter Hacks 2026
 
 ## 🚀 Run it
 
-Requirements: Node.js 22.12+, npm, AWS CLI v2 with Amplify Gen 3 (`aws amplifygen3`) and an AWS account.
+Requirements: Node.js 22.12+, npm, and an AWS account. Accounts, drafts and published pages are stored in DynamoDB, uploads in S3, and Prism AI uses Amazon Bedrock.
 
 ```bash
 git clone <this-repo-url> universal-portfolio
 cd universal-portfolio
 npm ci
-aws amplifygen3 backend info -e preview --app universal-portfolio --output json   # copy BackendUrl and PublishableKey into .env.local
+aws configure --profile prism-deploy      # an IAM user with DynamoDB and S3 access; type the keys here, never commit them
+# create .env.local with AWS_PROFILE=prism-deploy and AWS_REGION=us-east-1 (see Configuration below)
+npm run dynamodb:setup                    # creates the prism-* tables; safe to run again
 npm run dev
 ```
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Copies the PDF.js worker into `public/`, starts Next.js on http://localhost:3000 |
-| `npm run build` | Production build (the same build Amplify runs) |
+| `npm run build` | Production build |
 | `npm test` | Vitest unit tests: presets, schema validation, theme independence, upload rules, file signatures |
 | `npm run typecheck` · `npm run lint` | TypeScript and ESLint |
 | `npm run samples` | Regenerates the demo files in `public/samples` (GLB, STL, PDFs, SVGs) |
-| `aws amplifygen3 deploy` | Builds and deploys to the `preview` environment and applies `migrations/` |
-| `./scripts/aws-teardown.ps1` | Lists every AWS resource the project created; `-Destroy` deletes all of them after you type the app name |
+| `npm run dynamodb:setup` | Creates the `prism-*` DynamoDB tables in your AWS account. Reads `AWS_PROFILE` from `.env.local`; safe to run again |
+| `./scripts/aws-teardown.ps1` | For the earlier Amplify deployment only. It does not know about the DynamoDB tables |
 
-The guest editor and the example pages work without any keys. Sign-in, cloud drafts, uploads and publishing need the Amplify backend URL and publishable key in `.env.local`, plus AWS credentials that can reach the S3 bucket.
+The guest editor and the example pages work without any keys. Sign-up, sign-in, cloud drafts and publishing need AWS credentials that can use the `prism-*` DynamoDB tables (`AWS_PROFILE` in `.env.local`). Uploads also need the S3 bucket, and Prism AI needs Bedrock access.
 
 ---
 
@@ -155,13 +157,13 @@ Every example person and number is fictional and the page carries a demo banner.
 
 ### 4 · Accounts, publishing and uploads
 
-<sub>`src/lib/portfolios.ts` · `src/app/p/[slug]/page.tsx` · `src/app/api/assets/*` · `migrations/20261219150000_create_portfolios.sql`</sub>
+<sub>`src/lib/portfolios.ts` · `src/lib/server/auth/` · `src/lib/server/data/` · `src/app/api/auth/*` · `src/app/api/portfolios/*` · `src/app/p/[slug]/page.tsx` · `src/app/api/assets/*`</sub>
 
 | Step | Mechanism |
 |---|---|
-| Sign up / sign in | Amplify Gen 3 email and password auth; session kept in a cookie so server routes can identify the user |
-| Drafts | `portfolios` table, row level security: owner only |
-| Publish | Validated copy into `published_portfolios`; anyone may read snapshots, only the owner may write them |
+| Sign up / sign in | Email and password, no email step. Passwords are hashed with scrypt and stored in the `prism-users` table. A session is a random token in an HttpOnly cookie, stored only as its SHA-256 in `prism-sessions`. Sign-in attempts are rate limited per email and per address |
+| Drafts | `prism-portfolios`, keyed by owner id and portfolio id. Every route checks the session user before it reads or writes a row |
+| Publish | The validated draft is copied into the public snapshot kept with its address in `prism-slugs`. Anyone may read a snapshot, only the owner may change it |
 | Upload | Presigned S3 POST with fixed content type and size limit (25 MB models, 10 MB PDFs, 5 MB images), then a server check of the file signature; failures are deleted |
 | Serving files | Private bucket; signed GET URLs generated per request for the owner or for keys in a published snapshot |
 
@@ -180,7 +182,8 @@ Every example person and number is fictional and the page carries a demo banner.
 | Validated edits | `src/lib/ai/ops.ts` | Each operation is applied to the real document and validated; the user sees ✓ or ✗ with the reason for every change. Duplicates are refused; a 3D model aimed at a project card goes into a 3D model facet named after the project |
 | Anti-fabrication | `src/lib/ai/grounding.ts` | Roles, organisations, degrees, titles, issuers and every number the model writes must appear in what the user shared or the portfolio; otherwise the change is dropped and shown as not applied |
 | Confirmation and undo | `src/components/editor/builder.tsx` | Publishing, unpublishing, removing a facet and making email or location public wait for a Confirm click; each AI change set is one undo step |
-| History | `migrations/20261220053000_prism_ai_conversations.sql` | One conversation per portfolio, owner-only by row level security |
+| History | `src/lib/server/data/conversations.ts` | One item per portfolio in `prism-ai-conversations`, keyed by owner id and portfolio id. Only the newest 60 messages are kept, trimmed to fit a DynamoDB item |
+| Regenerate | `src/lib/ai/section-skills.ts` · `src/lib/ai/regenerate.ts` · `src/lib/server/ai/regenerate.ts` · `src/components/editor/section-frame.tsx` | Each section of the editor preview sits in a rounded box with a Regenerate button. It opens a panel for your own details, a tone and a length, and Amazon Nova Pro rewords the section, writes a first version from your details, or adds new entries. One skill per section type defines the template and what may be written. A number, name, tool or praise word that is not in your portfolio or your details is refused, links and files are never written, and each change is one undo step |
 
 ![Prism AI building a teacher's portfolio from a résumé](docs/images/prism-ai.png)
 
@@ -208,12 +211,13 @@ The publishing and storage path, with what each part can read.
 
 ```mermaid
 flowchart LR
-  B[Browser editor] -->|Data API + RLS| PG[(Postgres<br/>portfolios: owner only)]
-  B -->|publish| SNAP[(published_portfolios<br/>public read)]
+  B[Browser editor] -->|fetch + session cookie| API[Next.js route handlers]
+  API -->|owner checks| PG[(DynamoDB<br/>prism-portfolios: owner only)]
+  API -->|publish| SNAP[(DynamoDB<br/>prism-slugs: public snapshot)]
   B -->|presigned POST| S3[(S3 private bucket<br/>u/userId/uuid.ext)]
-  B -->|presign / confirm| API[Next.js route handlers]
+  B -->|presign / confirm| API
   API -->|HeadObject + signature check| S3
-  PUB[/p/slug server render/] -->|anon read| SNAP
+  PUB[/p/slug server render/] -->|server read| SNAP
   PUB -->|signed GET URLs| S3
   classDef core fill:#2a2350,color:#fff,stroke:#7c5cff
   classDef store fill:#eef6ff,color:#1e2a4a,stroke:#14b8c6
@@ -243,15 +247,15 @@ The whole system on AWS.
 
 ```mermaid
 flowchart TB
-  U[Visitor or owner] --> AMP[AWS Amplify Gen 3 hosting<br/>Next.js SSR, managed firewall]
-  AMP --> AUTH[Amplify Gen 3 auth]
-  AMP --> DB[(Amplify Gen 3 managed Postgres)]
-  AMP --> S3[(Amazon S3 assets bucket)]
+  U[Visitor or owner] --> APP[Next.js app<br/>server-rendered pages and API routes]
+  APP --> DB[(Amazon DynamoDB<br/>accounts, sessions, portfolios)]
+  APP --> BR[Amazon Bedrock<br/>Prism AI]
+  APP --> S3[(Amazon S3 assets bucket)]
   U -->|direct upload / download| S3
   U -->|repo import| GH[GitHub public API]
   classDef aws fill:#2a2350,color:#fff,stroke:#7c5cff
   classDef ext fill:#eef6ff,color:#1e2a4a,stroke:#14b8c6
-  class AMP,AUTH,DB,S3 aws
+  class APP,DB,BR,S3 aws
   class U,GH ext
 ```
 
@@ -259,11 +263,11 @@ flowchart TB
 
 | Link | Mechanism |
 |---|---|
-| Browser → Postgres | Amplify Gen 3 Data API with the user's JWT; RLS policies in `migrations/` decide every row |
+| Browser → API routes | JSON over `fetch` with the session cookie. The server checks the session and the owner on every call |
 | Browser → S3 | Presigned POST (upload) and signed GET URLs (read); bucket blocks all public access and plain HTTP |
-| Route handlers → session | `createServerAuth` reads the session cookie the browser client writes |
-| Route handlers → S3 | AWS SDK v3 with the Amplify S3 integration's scoped role |
-| Public page → Postgres | Anonymous Data API client; can read published snapshots only |
+| Route handlers → session | The `prism_session` cookie is looked up in DynamoDB by the SHA-256 of its token |
+| Route handlers → S3 | AWS SDK v3 with the server's own credentials: `AWS_PROFILE` in development, an IAM role when deployed |
+| Public page → DynamoDB | A server-side read of one published snapshot by address. Drafts are never read |
 
 ---
 
@@ -275,8 +279,8 @@ flowchart TB
 | UI | Tailwind CSS 4, shadcn/ui (Base UI), lucide icons |
 | Editor | dnd-kit (pointer + keyboard sorting), Zod 4 |
 | Media | three.js (GLTFLoader with Draco and Meshopt for GLB, STLLoader for STL), PDF.js, Recharts |
-| Hosting | AWS Amplify Gen 3 (Next.js adapter, managed WAF) |
-| Auth and data | Amplify Gen 3 auth and managed Postgres with row level security |
+| Hosting | Not fixed. `amplify.jsonc` still holds the earlier Amplify Gen 3 setup, including a backend block the app no longer uses |
+| Auth and data | Email and password login written for this app, with Amazon DynamoDB tables (`prism-*`) |
 | Files | Amazon S3 with presigned POST and signed GET |
 | Tests | Vitest (unit), Playwright + Chromium (end to end) |
 
@@ -298,7 +302,7 @@ Only Amazon first-party models are allowed; the server ignores any other id in `
 | Uploaded files | Kept until the bucket is deleted | Delete files no draft or snapshot references | Storage cost and privacy |
 | CAD formats | GLB and STL; exploded view for multi-part GLB | STEP conversion on upload | Engineers export STEP more often than GLB |
 | Credentials | Self-reported or source-linked | Issuer-verified badges | A link is not proof |
-| Email | Verification off for instant sign-up | Require verification | Prevent typo and throwaway accounts |
+| Email | No email is sent, so there is no verification and no password reset | Verification and password reset through an email service | Stop typo and throwaway accounts, and let people recover an account |
 
 ```mermaid
 flowchart LR
@@ -315,14 +319,14 @@ Other planned work: video and audio embeds, custom domains, ORCID and Crossref i
 
 | Topic | Behaviour |
 |---|---|
-| 🌐 Network | Needs the Amplify backend and S3. The guest editor and examples run with no backend; GitHub import calls api.github.com from the browser |
-| 🔒 Data access | RLS on every table; drafts are owner-only; snapshots are public only after Publish; second-account access checked in `tests/e2e/owner-flow.cjs` |
+| 🌐 Network | Needs DynamoDB and S3. The guest editor and examples run without AWS; GitHub import calls api.github.com from the browser |
+| 🔒 Data access | Every route checks the session and the owner. A portfolio is keyed by its owner, so another account cannot reach it. Snapshots are public only after Publish. Checked by `tests/e2e/dynamodb-flow.mjs` with two accounts |
 | 📁 Uploads | Type and size enforced by S3 policy, file signature checked on the server, private bucket, signed URLs only |
-| 🧯 Destructive actions | Deleting a section or portfolio and unpublishing all ask first; `aws-teardown.ps1 -Destroy` requires typing the app name |
-| 🔑 Secrets | `.env*` and `.secrets/` are git-ignored; the browser gets only the publishable key |
+| 🧯 Destructive actions | Deleting a section or portfolio and unpublishing all ask first. The DynamoDB tables have deletion protection on |
+| 🔑 Secrets | `.env*` is git-ignored and holds a profile name, never keys. Passwords are stored only as scrypt hashes and session tokens only as SHA-256 hashes |
 | 🧪 Headers | CSP, HSTS, X-Frame-Options DENY, nosniff, referrer and permissions policies |
 | 🤖 Prism AI | Résumé text is treated as untrusted data and is never stored in the portfolio; answers are checked against what the user shared; per-user limits of 20 turns per 10 minutes and 150 per day (kept in server memory, so approximate across instances) |
-| ⚠️ Known limitations | Email verification is off; removed uploads are not deleted from S3; an occasional 401 from asset routes while signed in was seen in testing and is handled by one session refresh and retry (root cause not confirmed) |
+| ⚠️ Known limitations | There is no email, so no email verification and no password reset: a forgotten password cannot be recovered. Removed uploads are not deleted from S3 |
 
 ---
 
@@ -378,7 +382,7 @@ Other planned work: video and audio embeds, custom domains, ORCID and Crossref i
 | `src/lib/ai/` | Prism AI protocol, operation engine, grounding check, completeness score |
 | `src/components/ai/` | The Prism AI panel |
 | `src/app/` | Landing, examples, guest editor, auth, dashboard, owner editor, public page, asset API |
-| `migrations/` | Postgres schema with RLS policies |
+| `migrations/` | The earlier Postgres schema with RLS policies. Unused since the move to DynamoDB; the tables are created by `scripts/dynamodb-setup.mjs` |
 | `scripts/` | Sample generator, PDF.js asset copy, AWS teardown |
 | `tests/` | Vitest unit tests and Playwright end-to-end scripts |
 | `docs/` | Requirements, design, claims ledger, submission write-up |
@@ -388,7 +392,7 @@ Other planned work: video and audio embeds, custom domains, ORCID and Crossref i
 <details>
 <summary><b>Prerequisites</b></summary>
 
-Node.js 22.12 or later, npm, AWS CLI v2 (latest, for `aws amplifygen3`). Playwright with Chromium for the end-to-end scripts. Docker is optional; without it the Amplify local stack and `db query` do not run, so develop against the cloud `preview` backend.
+Node.js 22.12 or later, npm, AWS CLI v2 (for `aws configure`). Playwright with Chromium for the end-to-end scripts.
 
 </details>
 
@@ -396,18 +400,19 @@ Node.js 22.12 or later, npm, AWS CLI v2 (latest, for `aws amplifygen3`). Playwri
 <summary><b>Configuration</b></summary>
 
 ```bash
-AMPLIFY_BACKEND_URL=https://<branch>--universal-portfolio.backend.amplify.app
-AMPLIFY_BACKEND_PUBLISHABLE_KEY=<publishable key>
+AWS_PROFILE=prism-deploy
+AWS_REGION=us-east-1
 BUCKET_NAME=universal-portfolio-assets-<account-id>
 BUCKET_REGION=us-east-1
 ```
 
 | Variable | Used by | Notes |
 |---|---|---|
-| `AMPLIFY_BACKEND_URL` | Browser and server | Set automatically on Amplify deployments |
-| `AMPLIFY_BACKEND_PUBLISHABLE_KEY` | Browser and server | Publishable, safe for clients |
-| `BUCKET_NAME`, `BUCKET_REGION` | Server only | Set by the Amplify S3 integration `assets` |
-| `BEDROCK_REGION` | Server only | Set by the Amplify Bedrock integration `ai` |
+| `AWS_PROFILE` | Server only, development | A named profile from `~/.aws/credentials`. Never put keys in `.env.local`. A deployed server uses its IAM role |
+| `AWS_REGION`, `DYNAMODB_REGION` | Server only | Region of the tables. Default `us-east-1` |
+| `DYNAMODB_TABLE_PREFIX` | Server only, optional | Default `prism-`. Must match the tables `npm run dynamodb:setup` made |
+| `BUCKET_NAME`, `BUCKET_REGION` | Server only | Your private S3 uploads bucket |
+| `BEDROCK_REGION` | Server only, optional | Defaults to `AWS_REGION` |
 | `AI_MODEL_IDS` | Server only, optional | Comma-separated Amazon Nova model ids, first is tried first |
 
 </details>
@@ -416,8 +421,8 @@ BUCKET_REGION=us-east-1
 <summary><b>Cloud setup</b></summary>
 
 1. Create a private bucket (block public access, deny non-TLS, CORS for GET/HEAD/POST from your app origins), tagged `project=universal-portfolio`.
-2. `aws amplifygen3 integration connect s3 --name assets --id <bucket> --env preview --env production`
-3. `aws amplifygen3 deploy` (preview). Production: `aws amplifygen3 deploy -e production`.
+2. Put the bucket name in `BUCKET_NAME` and its region in `BUCKET_REGION`: in `.env.local` while developing, in the host's environment variables when deployed.
+3. Run `npm run dynamodb:setup` to create the DynamoDB tables.
 
 </details>
 
@@ -429,12 +434,13 @@ npm test
 node tests/e2e/guest-flow.cjs <base-url> <screenshot-dir>
 node tests/e2e/tools-flow.cjs <base-url>
 node tests/e2e/owner-flow.cjs <base-url> <screenshot-dir>
+node --env-file-if-exists=.env.local tests/e2e/dynamodb-flow.mjs <base-url>
 node tests/e2e/ai-flow.cjs <base-url> <screenshot-dir> [résumé files]
 node tests/e2e/pdf-upload.cjs <base-url> [your.pdf ...]
 node tests/e2e/explode-flow.cjs <base-url> <screenshot-dir>
 ```
 
-Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `owner-flow.cjs` creates two `@example.com` test users on the target backend; delete them afterwards with `aws amplifygen3 backend user delete`. Run it against `preview`, not production.
+Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `owner-flow.cjs`, `ai-flow.cjs` and `pdf-upload.cjs` sign up `@example.com` test users through the UI; delete those rows from the `prism-users` table afterwards. `dynamodb-flow.mjs` needs no browser: it calls the API and the tables directly, and removes everything it creates.
 
 </details>
 
@@ -443,7 +449,7 @@ Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `o
 
 | Problem | Fix |
 |---|---|
-| Sign-in fails with "Failed to fetch" locally | The dev server origin must be in `backend.auth.trustedOrigins` (`http://localhost:3000` is listed for preview) |
+| Sign-up or sign-in says the service is unavailable | The server could not use DynamoDB. Check `AWS_PROFILE` in `.env.local`, restart `npm run dev`, and run `npm run dynamodb:setup` |
 | Upload fails at the S3 step | Check the bucket CORS allows your origin and `POST` |
 | PDF preview blank | `public/pdf.worker.min.mjs` or `public/pdfjs/` missing: run `npm run dev` or `npm run build`, which copy them. Large drawing pages take a few seconds; a "Rendering page" badge shows meanwhile |
 | `WebAssembly.instantiate` CSP error | Keep `'wasm-unsafe-eval'` in `script-src` in `next.config.ts` |

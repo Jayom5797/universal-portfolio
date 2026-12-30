@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/site-header";
 import { Onboarding } from "@/components/editor/onboarding";
-import { backend } from "@/lib/backend";
+import { signOut } from "@/lib/auth-client";
 import { clearGuestDraft, loadGuestDraft } from "@/lib/guest";
 import { docFromPreset, presetMap } from "@/lib/presets";
 import { createPortfolio, currentUser, deletePortfolio, listPortfolios, validateSlug, type PortfolioSummary } from "@/lib/portfolios";
@@ -77,7 +77,7 @@ function Dashboard() {
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
           <Logo />
           <span className="ml-auto hidden text-sm text-muted-foreground sm:block">{user?.email}</span>
-          <Button size="sm" variant="ghost" onClick={async () => { await backend().auth.signOut(); router.replace("/"); }}>Sign out</Button>
+          <Button size="sm" variant="ghost" onClick={async () => { await signOut().catch(() => {}); router.replace("/"); }}>Sign out</Button>
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-8">

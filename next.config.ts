@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 
-const backendUrl = process.env.AMPLIFY_BACKEND_URL ?? "";
 const bucketHost = process.env.BUCKET_NAME && process.env.BUCKET_REGION ? `https://${process.env.BUCKET_NAME}.s3.${process.env.BUCKET_REGION}.amazonaws.com` : "";
 const s3Any = "https://*.amazonaws.com";
 
@@ -10,7 +9,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${bucketHost || s3Any}`,
   "font-src 'self' data:",
-  `connect-src 'self' blob: data: ${backendUrl} https://api.github.com ${bucketHost || s3Any} ${s3Any}`,
+  `connect-src 'self' blob: data: https://api.github.com ${bucketHost || s3Any} ${s3Any}`,
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -19,11 +18,6 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  // Inlined into browser code: both are safe for clients (the key is the publishable key).
-  env: {
-    AMPLIFY_BACKEND_URL: process.env.AMPLIFY_BACKEND_URL,
-    AMPLIFY_BACKEND_PUBLISHABLE_KEY: process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY,
-  },
   async headers() {
     return [
       {
