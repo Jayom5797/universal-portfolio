@@ -10,7 +10,7 @@ const MODES = ["light", "dark"] as const;
 function palette(settings: ThemeSettings, background: (typeof designBackgrounds)[number]) {
   const p = { ...(themeStyle(settings) as Record<string, string>), ...(bandPalette(settings, background) ?? {}) };
   const get = (k: string) => p[k] as string;
-  return { bg: get("--pf-bg"), fg: get("--pf-fg"), muted: get("--pf-muted"), card: get("--pf-card"), chipBg: get("--pf-chip-bg"), chipFg: get("--pf-chip-fg"), softBg: get("--pf-soft-bg"), accent: get("--pf-accent"), onAccent: get("--pf-accent-fg") };
+  return { bg: get("--pf-bg"), fg: get("--pf-fg"), muted: get("--pf-muted"), card: get("--pf-card"), chipBg: get("--pf-chip-bg"), chipFg: get("--pf-chip-fg"), softBg: get("--pf-soft-bg"), accent: get("--pf-accent"), accent2: get("--pf-accent-2"), onAccent: get("--pf-accent-fg") };
 }
 
 const combos = themeIds.flatMap((id) => MODES.flatMap((mode) => accentIds.map((accent) => ({ id, mode, accent } as ThemeSettings))));
@@ -57,10 +57,12 @@ describe("every design background is readable", () => {
       need("solid button text", c.onAccent, c.accent);
       need("outline button text", c.accent, c.bg);
       need("soft button text", c.fg, c.softBg);
+      need("gradient button text, second colour", c.onAccent, c.accent2);
+      need("gradient button text, middle of the gradient", c.onAccent, mix(c.accent, c.accent2, 0.5));
     }
   }
-  it("passes WCAG AA (4.5:1) for text, cards, chips, links and all three button styles in every theme, mode, accent and background", () => {
-    expect(checked).toBe(combos.length * designBackgrounds.length * 9);
+  it("passes WCAG AA (4.5:1) for text, cards, chips, links and all three button styles and the gradient buttons in every theme, mode, accent and background", () => {
+    expect(checked).toBe(combos.length * designBackgrounds.length * 11);
     expect(failures.slice(0, 30)).toEqual([]);
   });
 });
@@ -88,7 +90,7 @@ describe("band palettes", () => {
     expect(dark["--pf-bg"]).toBe("#ffffff");
   });
   it("never writes anything but theme variables", () => {
-    for (const settings of combos.slice(0, 12)) for (const bg of designBackgrounds) for (const k of Object.keys(bandPalette(settings, bg) ?? {})) expect(k).toMatch(/^--pf-[a-z-]+$/);
+    for (const settings of combos.slice(0, 12)) for (const bg of designBackgrounds) for (const k of Object.keys(bandPalette(settings, bg) ?? {})) expect(k).toMatch(/^--pf-[a-z0-9-]+$/);
   });
 });
 

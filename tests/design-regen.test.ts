@@ -86,6 +86,24 @@ describe("checkDesign", () => {
     expect(r.design.background).toBe("plain");
     expect(checkDesign(doc, find(doc, "gallery"), { background: "tint" }).design.background).toBe("tint");
   });
+  it("avoids a tint next to a tint even when a strong band was downgraded to a tint", () => {
+    let doc = makeDoc();
+    doc = withDesign(doc, "hero", D({ background: "accent" }));
+    doc = withDesign(doc, "gallery", D({ background: "contrast" }));
+    doc = withDesign(doc, "skills", D({ background: "tint" }));
+    // The page already has two strong bands, so the proposed accent becomes a tint, which would sit next to skills.
+    const r = checkDesign(doc, find(doc, "about"), { background: "accent" });
+    expect(r.design.background).not.toBe("accent");
+    const next = withDesign(doc, "about", r.design);
+    for (let i = 1; i < next.blocks.length; i++) {
+      const a = next.blocks[i - 1].design?.background, b = next.blocks[i].design?.background;
+      expect(!(a === "tint" && b === "tint")).toBe(true);
+    }
+  });
+  it("applies the tint rule to the last section too", () => {
+    const doc = withDesign(makeDoc(), "gallery", D({ background: "tint" }));
+    expect(checkDesign(doc, find(doc, "contact"), { background: "tint", cta: { label: "Email me", target: "email" } }).design.background).toBe("plain");
+  });
   it("lets a section replace its own strong band", () => {
     const doc = withDesign(makeDoc(), "contact", D({ background: "accent" }));
     expect(checkDesign(doc, find(doc, "contact"), { background: "contrast" }).design.background).toBe("contrast");

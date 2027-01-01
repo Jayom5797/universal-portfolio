@@ -105,11 +105,6 @@ export function checkDesign(doc: PortfolioDoc, block: Block, raw: unknown): Desi
   }
 
   const n = neighboursOf(doc, block);
-  if (d.background === "tint" && (n.before?.background === "tint" || n.after?.background === "tint")) {
-    // A page of tints reads as one flat colour. Alternate with the page colour so each section stays distinct.
-    d.background = "plain";
-    adjusted.push("Two soft tints in a row were avoided so the sections stay distinct.");
-  }
   if (isStrongBand(d)) {
     if ((n.before && isStrongBand(n.before)) || (n.after && isStrongBand(n.after))) {
       d.background = "tint";
@@ -118,6 +113,12 @@ export function checkDesign(doc: PortfolioDoc, block: Block, raw: unknown): Desi
       d.background = "tint";
       adjusted.push(`A page keeps at most ${MAX_STRONG_BANDS} strong bands, so this one became a soft tint.`);
     }
+  }
+  // Checked last, because the strong-band rules above can also turn a section into a tint.
+  if (d.background === "tint" && (n.before?.background === "tint" || n.after?.background === "tint")) {
+    // A page of tints reads as one flat colour. Alternate with the page colour so each section stays distinct.
+    d.background = "plain";
+    adjusted.push("Two soft tints in a row were avoided so the sections stay distinct.");
   }
   return { design: d, adjusted };
 }

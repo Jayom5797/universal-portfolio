@@ -11,7 +11,7 @@ const region = process.env.BUCKET_REGION ?? "us-east-1";
 const bucket = process.env.BUCKET_NAME;
 let pass = 0;
 const fails = [];
-const check = (name, ok, extra = "") => { (ok ? pass++ : fails.push(`${name} ${extra}`)); console.log(`${ok ? "ok  " : "FAIL"} ${name}${ok ? "" : " " + extra}`); };
+const check = (name, ok, extra = "") => { if (ok) pass++; else fails.push(`${name} ${extra}`); console.log(`${ok ? "ok  " : "FAIL"} ${name}${ok ? "" : " " + extra}`); };
 
 let cookie = "";
 async function api(path, body, init = {}) {

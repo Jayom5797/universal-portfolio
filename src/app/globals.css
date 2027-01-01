@@ -184,12 +184,13 @@
   font-family: var(--pf-font-body);
   line-height: 1.6;
   min-height: 100%;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would make this box a scroll container and stop the sticky header from sticking. */
+  overflow-x: clip;
   container-type: inline-size;
 }
 .pf a { color: inherit; }
-.pf-container { max-width: var(--pf-width); margin: 0 auto; padding: 0 1.25rem; }
-.pf-section { padding: calc(var(--pf-space) * var(--pf-s, 1)) 0; border-top: var(--pf-section-rule); background: var(--pf-bg); color: var(--pf-fg); }
+.pf-container { max-width: var(--pf-width); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+.pf-section { scroll-margin-top: 4.5rem; padding: calc(var(--pf-space) * var(--pf-s, 1)) 0; border-top: var(--pf-section-rule); background: var(--pf-bg); color: var(--pf-fg); }
 .pf-section:first-child { border-top: 0; }
 .pf-section[data-hero] { padding-top: calc(var(--pf-space) * var(--pf-s, 1) * 1.2); }
 
@@ -209,8 +210,8 @@
 .pf-section[data-band] .pf-h2::before { color: var(--pf-accent); }
 
 /* Buttons: the style and the shape apply to every button in the section. */
-.pf-section[data-btn="outline"] .pf-btn { background: transparent; color: var(--pf-accent) !important; box-shadow: inset 0 0 0 1.5px var(--pf-accent); }
-.pf-section[data-btn="soft"] .pf-btn { background: var(--pf-soft-bg); color: var(--pf-fg) !important; }
+.pf-section[data-btn="outline"] .pf-btn { background: transparent; color: var(--pf-accent) !important; box-shadow: inset 0 0 0 1.5px var(--pf-accent); filter: none; }
+.pf-section[data-btn="soft"] .pf-btn { background: var(--pf-soft-bg); color: var(--pf-fg) !important; box-shadow: none; filter: none; }
 .pf-section[data-shape="square"] .pf-btn, .pf-section[data-shape="square"] .pf-btn-ghost { border-radius: 0; }
 .pf-section[data-shape="pill"] .pf-btn, .pf-section[data-shape="pill"] .pf-btn-ghost { border-radius: 999px; }
 .pf-cta { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.625rem; }
@@ -245,12 +246,49 @@
 .pf-muted { color: var(--pf-muted); }
 .pf-mono { font-family: var(--pf-font-mono); }
 .pf-accent { color: var(--pf-accent); }
-.pf-card { background: var(--pf-card); border: var(--pf-card-border); border-radius: var(--pf-radius); box-shadow: var(--pf-card-shadow); overflow: hidden; }
+.pf-card { background: var(--pf-card); border: var(--pf-card-border); border-radius: var(--pf-radius); box-shadow: var(--pf-card-shadow); overflow: hidden; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pf-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--pf-accent) 55%, transparent); border-color: color-mix(in srgb, var(--pf-accent) 45%, var(--pf-border)); }
+  .pf-btn:hover, .pf-btn-ghost:hover { transition-duration: .1s; }
+}
+@media (prefers-reduced-motion: reduce) { .pf-btn, .pf-btn-ghost { transition: none; } .pf-btn:hover, .pf-btn-ghost:hover { transform: none; } }
+html:has(.pf) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.pf) { scroll-behavior: auto; } }
+
+/* The bar at the top of a portfolio. Its layout follows the width of the portfolio itself (container queries), so the editor phone preview gets the narrow version. */
+.pf-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--pf-bg) 84%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(12px); backdrop-filter: saturate(1.5) blur(12px); border-bottom: 1px solid var(--pf-border); }
+.pf-header::before { content: ""; display: block; height: 3px; background: linear-gradient(90deg, var(--pf-accent), var(--pf-accent-2, var(--pf-accent))); }
+.pf-header-in { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; padding-top: .55rem; padding-bottom: .55rem; font-family: var(--pf-font-body); }
+.pf-brand { display: flex; align-items: center; gap: .6rem; min-width: 0; flex: 1 1 auto; text-decoration: none; color: var(--pf-fg); font-weight: 700; }
+.pf-brand-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2rem; height: 2rem; border-radius: calc(var(--pf-radius) * .8); background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent-2, var(--pf-accent))); color: var(--pf-accent-fg); font-size: .78rem; font-weight: 800; letter-spacing: .02em; }
+.pf-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--pf-font-heading); font-size: 1rem; }
+.pf-header-btn { flex: none; padding: .42rem .95rem; font-size: .88rem; }
+.pf-nav { order: 3; flex: 1 1 100%; display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .15rem; }
+.pf-nav::-webkit-scrollbar { display: none; }
+.pf-nav a { flex: none; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .35rem .75rem; border-radius: 999px; font-size: .86rem; color: var(--pf-muted); text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+.pf-nav a:hover { color: var(--pf-fg); background: var(--pf-soft-bg); }
+.pf-nav a[aria-current="location"] { color: var(--pf-fg); background: var(--pf-soft-bg); box-shadow: inset 0 -2px 0 var(--pf-accent); }
+@container (min-width: 56rem) {
+  .pf-brand { flex: none; }
+  .pf-nav { order: 0; flex: 1 1 auto; justify-content: flex-end; padding-bottom: 0; }
+}
+.pf-section.pf-footer { padding: 1.75rem 0; position: relative; }
+.pf-footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--pf-accent), var(--pf-accent-2, var(--pf-accent)), transparent); opacity: .7; }
 .pf-chip { display: inline-flex; align-items: center; gap: .25rem; font-size: .78rem; padding: .15rem .55rem; border-radius: 999px; background: var(--pf-chip-bg); color: var(--pf-chip-fg); font-family: var(--pf-font-chip); }
-.pf-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.1rem; border-radius: var(--pf-radius); background: var(--pf-accent); color: var(--pf-accent-fg) !important; font-weight: 600; text-decoration: none; }
-.pf-btn-ghost { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1rem; border-radius: var(--pf-radius); border: 1px solid var(--pf-border); text-decoration: none; font-size: .92rem; }
+.pf-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.1rem; border-radius: var(--pf-radius); background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent-2, var(--pf-accent))); color: var(--pf-accent-fg) !important; font-weight: 600; text-decoration: none; box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--pf-accent) 75%, transparent); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+.pf-btn:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 12px 26px -8px color-mix(in srgb, var(--pf-accent) 80%, transparent); }
+.pf-btn:active { transform: translateY(0); }
+.pf-btn:focus-visible, .pf-btn-ghost:focus-visible, .pf-nav a:focus-visible, .pf-brand:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
+.pf-btn-ghost { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1rem; border-radius: var(--pf-radius); border: 1px solid color-mix(in srgb, var(--pf-accent) 42%, var(--pf-border)); background: color-mix(in srgb, var(--pf-accent) 6%, transparent); text-decoration: none; font-size: .92rem; font-weight: 500; transition: transform .15s ease, background-color .15s ease, border-color .15s ease; }
+.pf-btn-ghost svg { color: var(--pf-accent); }
+.pf-btn-ghost:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--pf-accent) 14%, transparent); border-color: var(--pf-accent); }
 .pf-link { color: var(--pf-accent) !important; text-decoration: underline; text-underline-offset: 3px; }
-.pf-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--pf-card-min)), 1fr)); }
+/* auto-fit lets two cards share the whole row instead of leaving empty columns. A lone card stays a readable width. */
+.pf-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pf-card-min)), 1fr)); }
+.pf-grid > :only-child { max-width: 46rem; }
+/* Short number cards: at most four to a row, always filling the row. */
+.pf-stats { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(max(9rem, calc((100% - 2.25rem) / 4)), 1fr)); }
+.pf-stats > :only-child { max-width: 24rem; }
 .pf-prose p + p { margin-top: .9rem; }
 .pf-rule { border-color: var(--pf-border); }
 .pf-banner { background: var(--pf-chip-bg); color: var(--pf-chip-fg); font-size: .82rem; text-align: center; padding: .45rem 1rem; }

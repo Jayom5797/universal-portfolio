@@ -64,27 +64,44 @@ function Hero({ block, data, profile }: RenderProps) {
   const resolve = useAsset();
   const avatar = resolve(profile.avatar);
   const center = data.layout === "center";
+  // Without a photo, a left-aligned hero would leave its right side empty on a wide screen. It uses two columns instead:
+  // the name and headline on the left, the bio, place and links on the right. Narrow screens stack them as before.
+  const columns = !center && !avatar;
   const design = useSectionDesign(block, true);
+  const title = (
+    <>
+      {avatar && center ? <img src={avatar} alt="" className="mx-auto mb-6 h-28 w-28 rounded-full object-cover" /> : null}
+      <h1 className="pf-h1">{profile.name || "Your name"}</h1>
+      {profile.headline ? <p className="pf-accent mt-3 text-lg font-medium">{profile.headline}</p> : null}
+    </>
+  );
+  const details = (
+    <>
+      {profile.bio ? <p className={`pf-muted max-w-2xl text-base ${columns ? "mt-0" : "mt-4"}`} style={center ? { marginInline: "auto" } : undefined}>{profile.bio}</p> : null}
+      {profile.location ? <p className="pf-muted mt-3 inline-flex items-center gap-1 text-sm"><MapPin size={14} />{profile.location}</p> : null}
+      <div className={`mt-6 flex flex-wrap gap-2.5 ${center ? "justify-center" : ""}`}>
+        {data.ctaLabel && data.ctaUrl ? <ExtLink href={data.ctaUrl} className="pf-btn">{data.ctaLabel}</ExtLink>
+          : profile.email.trim() ? <a href={`mailto:${profile.email.trim()}`} className="pf-btn"><Mail size={16} />Email me</a> : null}
+        {profile.links.filter((l) => l.url).map((l, i) => <ExtLink key={i} href={l.url} className="pf-btn-ghost">{l.label || l.url}<ExternalLink size={13} /></ExtLink>)}
+      </div>
+    </>
+  );
   return (
     <section id={`s-${block.id}`} className="pf-section" data-hero="" style={design.style} {...design.attrs}>
-      <div className={`pf-container ${center ? "text-center" : "pf-split grid items-center gap-10 @3xl:grid-cols-[1fr_auto]"}`}>
-        <div className={center ? "mx-auto max-w-3xl" : ""}>
-          {avatar && center ? <img src={avatar} alt="" className="mx-auto mb-6 h-28 w-28 rounded-full object-cover" /> : null}
-          <h1 className="pf-h1">{profile.name || "Your name"}</h1>
-          {profile.headline ? <p className="pf-accent mt-3 text-lg font-medium">{profile.headline}</p> : null}
-          {profile.bio ? <p className="pf-muted mt-4 max-w-2xl text-base" style={center ? { marginInline: "auto" } : undefined}>{profile.bio}</p> : null}
-          {profile.location ? <p className="pf-muted mt-3 inline-flex items-center gap-1 text-sm"><MapPin size={14} />{profile.location}</p> : null}
-          <div className={`mt-6 flex flex-wrap gap-2.5 ${center ? "justify-center" : ""}`}>
-            {data.ctaLabel && data.ctaUrl ? <ExtLink href={data.ctaUrl} className="pf-btn">{data.ctaLabel}</ExtLink> : null}
-            {profile.links.filter((l) => l.url).map((l, i) => <ExtLink key={i} href={l.url} className="pf-btn-ghost">{l.label || l.url}<ExternalLink size={13} /></ExtLink>)}
-          </div>
+      {columns ? (
+        <div className="pf-container pf-split grid items-start gap-x-14 gap-y-5 @3xl:grid-cols-[1.15fr_1fr]">
+          <div>{title}</div>
+          <div className="@3xl:pt-2">{details}</div>
         </div>
-        {avatar && !center ? <img src={avatar} alt={profile.name} className="h-40 w-40 rounded-[var(--pf-radius)] object-cover @3xl:h-52 @3xl:w-52" /> : null}
-      </div>
+      ) : (
+        <div className={`pf-container ${center ? "text-center" : "pf-split grid items-center gap-10 @3xl:grid-cols-[1fr_auto]"}`}>
+          <div className={center ? "mx-auto max-w-3xl" : ""}>{title}{details}</div>
+          {avatar && !center ? <img src={avatar} alt={profile.name} className="h-40 w-40 rounded-[var(--pf-radius)] object-cover @3xl:h-52 @3xl:w-52" /> : null}
+        </div>
+      )}
     </section>
   );
 }
-
 const renderers: Record<string, (p: RenderProps) => ReactNode> = {
   hero: Hero,
   about: ({ block, data }) => <Section block={block}><div className="max-w-3xl text-[1.05rem]"><Paragraphs text={data.body} /></div></Section>,
@@ -294,7 +311,7 @@ const renderers: Record<string, (p: RenderProps) => ReactNode> = {
   chart: ({ block, data }) => (
     <Section block={block}>
       {data.kpis?.length ? (
-        <div className="mb-6 grid grid-cols-2 gap-3 @3xl:grid-cols-3">
+        <div className="pf-stats mb-6">
           {data.kpis.map((k: D, i: number) => (
             <div key={i} className="pf-card p-4">
               <p className="pf-muted text-xs uppercase tracking-wide">{k.label}</p>

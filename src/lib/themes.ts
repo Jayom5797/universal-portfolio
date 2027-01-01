@@ -25,7 +25,7 @@ export const themes: ThemeDefinition[] = [
     description: "Neutral, generous whitespace, clear type.",
     fonts: { heading: FONT_SANS, body: FONT_SANS, chip: FONT_SANS },
     tokens: {
-      "--pf-width": "60rem", "--pf-space": "4.5rem", "--pf-radius": "0.75rem", "--pf-h1-size": "3.4rem", "--pf-h2-size": "1.5rem",
+      "--pf-width": "72rem", "--pf-space": "4.5rem", "--pf-radius": "0.75rem", "--pf-h1-size": "3.4rem", "--pf-h2-size": "1.5rem",
       "--pf-heading-weight": "650", "--pf-heading-tracking": "-0.02em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
       "--pf-card-min": "17rem", "--pf-section-rule": "0",
     },
@@ -40,7 +40,7 @@ export const themes: ThemeDefinition[] = [
     description: "Serif headlines, strong hierarchy, story-led.",
     fonts: { heading: FONT_SERIF, body: FONT_SANS, chip: FONT_SANS },
     tokens: {
-      "--pf-width": "56rem", "--pf-space": "5rem", "--pf-radius": "0.25rem", "--pf-h1-size": "4.4rem", "--pf-h2-size": "2.1rem",
+      "--pf-width": "64rem", "--pf-space": "5rem", "--pf-radius": "0.25rem", "--pf-h1-size": "4.4rem", "--pf-h2-size": "2.1rem",
       "--pf-heading-weight": "500", "--pf-heading-tracking": "-0.015em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
       "--pf-card-min": "20rem", "--pf-section-rule": "1px solid var(--pf-border)",
     },
@@ -55,7 +55,7 @@ export const themes: ThemeDefinition[] = [
     description: "Precise grid, mono labels, specs up front.",
     fonts: { heading: FONT_DISPLAY, body: FONT_SANS, chip: FONT_MONO },
     tokens: {
-      "--pf-width": "68rem", "--pf-space": "3.75rem", "--pf-radius": "0.25rem", "--pf-h1-size": "3.6rem", "--pf-h2-size": "0.95rem",
+      "--pf-width": "80rem", "--pf-space": "3.75rem", "--pf-radius": "0.25rem", "--pf-h1-size": "3.6rem", "--pf-h2-size": "0.95rem",
       "--pf-heading-weight": "600", "--pf-heading-tracking": "0.06em", "--pf-h2-transform": "uppercase", "--pf-h2-prefix": "'//'",
       "--pf-card-min": "16rem", "--pf-section-rule": "1px dashed var(--pf-border)",
     },
@@ -70,7 +70,7 @@ export const themes: ThemeDefinition[] = [
     description: "Big imagery, bold display type, visual-first.",
     fonts: { heading: FONT_DISPLAY, body: FONT_SANS, chip: FONT_SANS },
     tokens: {
-      "--pf-width": "74rem", "--pf-space": "5.5rem", "--pf-radius": "1.25rem", "--pf-h1-size": "5rem", "--pf-h2-size": "2.4rem",
+      "--pf-width": "84rem", "--pf-space": "5.5rem", "--pf-radius": "1.25rem", "--pf-h1-size": "5rem", "--pf-h2-size": "2.4rem",
       "--pf-heading-weight": "700", "--pf-heading-tracking": "-0.035em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
       "--pf-card-min": "22rem", "--pf-section-rule": "0",
     },
@@ -91,6 +91,19 @@ export const accents: Record<ThemeSettings["accent"], { label: string; light: st
   slate: { label: "Slate", light: "#334155", dark: "#cbd5e1" },
 };
 
+/**
+ * A second colour for each accent, so buttons and the header strip can be a gradient instead of a flat fill.
+ * Every colour is dark enough for white text in light mode and light enough for dark text in dark mode,
+ * and tests/design.test.ts checks the text contrast on it, so a gradient button is as readable as a flat one.
+ */
+export const accentPartners: Record<ThemeSettings["accent"], { light: string; dark: string }> = {
+  blue: { light: "#6d28d9", dark: "#b69cff" },
+  teal: { light: "#1d4ed8", dark: "#7aa2ff" },
+  orange: { light: "#be123c", dark: "#fb7185" },
+  rose: { light: "#6d28d9", dark: "#b69cff" },
+  violet: { light: "#1d4ed8", dark: "#7aa2ff" },
+  slate: { light: "#0f766e", dark: "#4fd1c5" },
+};
 export const themeMap = Object.fromEntries(themes.map((t) => [t.id, t])) as Record<ThemeId, ThemeDefinition>;
 
 /**
@@ -130,13 +143,15 @@ export function bandPalette(settings: ThemeSettings, background: (typeof designB
       "--pf-chip-fg": onA,
       "--pf-soft-bg": mix(away, a, dark ? 0.3 : 0.2),
       "--pf-accent": onA,
+      "--pf-accent-2": onA,
       "--pf-accent-fg": a,
     };
   }
   // contrast: the theme's own palette for the opposite mode.
   const other = dark ? t.light : t.dark;
   const a2 = dark ? accent.light : accent.dark;
-  return { ...other, "--pf-soft-bg": mix(a2, other["--pf-bg"], 0.14), "--pf-accent": a2, "--pf-accent-fg": dark ? "#ffffff" : "#0b0b0b" };
+  const partner = accentPartners[settings.accent] ?? accentPartners.blue;
+  return { ...other, "--pf-soft-bg": mix(a2, other["--pf-bg"], 0.14), "--pf-accent": a2, "--pf-accent-2": dark ? partner.light : partner.dark, "--pf-accent-fg": dark ? "#ffffff" : "#0b0b0b" };
 }
 
 export function themeStyle(settings: ThemeSettings): CSSProperties {
@@ -148,6 +163,7 @@ export function themeStyle(settings: ThemeSettings): CSSProperties {
     ...t.tokens,
     ...mode,
     "--pf-accent": a,
+    "--pf-accent-2": (accentPartners[settings.accent] ?? accentPartners.blue)[settings.mode === "dark" ? "dark" : "light"],
     "--pf-accent-fg": settings.mode === "dark" ? "#0b0b0b" : "#ffffff",
     "--pf-soft-bg": mix(a, mode["--pf-bg"], 0.14),
     "--pf-font-heading": t.fonts.heading,
