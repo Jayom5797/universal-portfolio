@@ -161,7 +161,10 @@ Every example person and number is fictional and the page carries a demo banner.
 
 | Step | Mechanism |
 |---|---|
-| Sign up / sign in | Email and password, no email step. Passwords are hashed with scrypt and stored in the `prism-users` table. A session is a random token in an HttpOnly cookie, stored only as its SHA-256 in `prism-sessions`. Sign-in attempts are rate limited per email and per address |
+| Sign up / sign in | Email and password, with no email step to confirm an account. Passwords are hashed with scrypt and stored in the `prism-users` table. A session is a random token in an HttpOnly cookie, stored only as its SHA-256 in `prism-sessions`. Sign-in attempts are rate limited per email and per address |
+| Password reset | `src/app/api/auth/forgot` Â· `src/app/api/auth/reset` Â· `src/lib/server/auth/reset.ts` Â· `src/lib/server/mail.ts` | "Forgot password?" on the sign-in page sends a link that works once for an hour. The link holds a random token after `#` (so it never reaches a server log), and only its SHA-256 is stored. The answer is the same whether or not the address has an account, requests are rate limited, and a reset signs the account out everywhere. Mail goes through Amazon SES (see Configuration). In development with no `MAIL_FROM`, the email is written to the git-ignored `.dev-mail-outbox.jsonl` and the server console |
+| First address | `src/lib/slug.ts` Â· `src/lib/server/data/portfolios.ts` Â· `src/components/editor/address-dialog.tsx` | A new portfolio gets an address made from the person's name, so nobody picks one before they have seen anything. The pencil next to `/p/<address>` in the editor changes it, the first publish asks to confirm it, and a published page moves with its address in one transaction |
+| Your details | `src/components/ai/your-details.tsx` Â· `src/lib/profile-links.ts` | The Prism AI start screen has a card for email, GitHub username and LinkedIn address. It saves straight to the profile with no model call, imports public GitHub repositories, and a GitHub import anywhere also adds the GitHub link to the profile |
 | Drafts | `prism-portfolios`, keyed by owner id and portfolio id. Every route checks the session user before it reads or writes a row |
 | Publish | The validated draft is copied into the public snapshot kept with its address in `prism-slugs`. Anyone may read a snapshot, only the owner may change it |
 | Upload | Presigned S3 POST with fixed content type and size limit (25 MB models, 10 MB PDFs, 5 MB images), then a server check of the file signature; failures are deleted |
@@ -303,7 +306,7 @@ Only Amazon first-party models are allowed; the server ignores any other id in `
 | Uploaded files | Kept until the bucket is deleted | Delete files no draft or snapshot references | Storage cost and privacy |
 | CAD formats | GLB and STL; exploded view for multi-part GLB | STEP conversion on upload | Engineers export STEP more often than GLB |
 | Credentials | Self-reported or source-linked | Issuer-verified badges | A link is not proof |
-| Email | No email is sent, so there is no verification and no password reset | Verification and password reset through an email service | Stop typo and throwaway accounts, and let people recover an account |
+| Email | Password reset is built (Amazon SES). There is still no email verification at sign-up | Verify the address when an account is created | Stop typo and throwaway accounts |
 
 ```mermaid
 flowchart LR
@@ -327,7 +330,7 @@ Other planned work: video and audio embeds, custom domains, ORCID and Crossref i
 | 🔑 Secrets | `.env*` is git-ignored and holds a profile name, never keys. Passwords are stored only as scrypt hashes and session tokens only as SHA-256 hashes |
 | 🧪 Headers | CSP, HSTS, X-Frame-Options DENY, nosniff, referrer and permissions policies |
 | 🤖 Prism AI | Résumé text is treated as untrusted data and is never stored in the portfolio; answers are checked against what the user shared; per-user limits of 20 turns per 10 minutes and 150 per day (kept in server memory, so approximate across instances) |
-| ⚠️ Known limitations | There is no email, so no email verification and no password reset: a forgotten password cannot be recovered. Removed uploads are not deleted from S3 |
+| ⚠️ Known limitations | There is no email verification at sign-up, and password reset needs `MAIL_FROM` and `APP_URL` (an SES sender) before it works in production. Removed uploads are not deleted from S3 |
 
 ---
 
@@ -413,6 +416,9 @@ BUCKET_REGION=us-east-1
 | `AWS_REGION`, `DYNAMODB_REGION` | Server only | Region of the tables. Default `us-east-1` |
 | `DYNAMODB_TABLE_PREFIX` | Server only, optional | Default `prism-`. Must match the tables `npm run dynamodb:setup` made |
 | `BUCKET_NAME`, `BUCKET_REGION` | Server only | Your private S3 uploads bucket |
+| `MAIL_FROM` | Server only, needed for password reset in production | A sender verified in Amazon SES, for example `Prism <no-reply@example.com>`. The server's role needs `ses:SendEmail` on it |
+| `APP_URL` | Server only, needed for password reset in production | The public address of the site, for example `https://prism.example.com`. Reset links are built from it, never from the request's Host header |
+| `MAIL_REGION` | Server only, optional | SES region. Defaults to `AWS_REGION` |
 | `BEDROCK_REGION` | Server only, optional | Defaults to `AWS_REGION` |
 | `AI_MODEL_IDS` | Server only, optional | Comma-separated Amazon Nova model ids, first is tried first |
 
@@ -436,12 +442,14 @@ node tests/e2e/guest-flow.cjs <base-url> <screenshot-dir>
 node tests/e2e/tools-flow.cjs <base-url>
 node tests/e2e/owner-flow.cjs <base-url> <screenshot-dir>
 node --env-file-if-exists=.env.local tests/e2e/dynamodb-flow.mjs <base-url>
+node --env-file-if-exists=.env.local tests/e2e/uploads-flow.mjs <base-url>
+node --env-file-if-exists=.env.local tests/e2e/onboarding-flow.mjs <base-url>
 node tests/e2e/ai-flow.cjs <base-url> <screenshot-dir> [résumé files]
 node tests/e2e/pdf-upload.cjs <base-url> [your.pdf ...]
 node tests/e2e/explode-flow.cjs <base-url> <screenshot-dir>
 ```
 
-Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `owner-flow.cjs`, `ai-flow.cjs` and `pdf-upload.cjs` sign up `@example.com` test users through the UI; delete those rows from the `prism-users` table afterwards. `dynamodb-flow.mjs` needs no browser: it calls the API and the tables directly, and removes everything it creates.
+Run the Playwright scripts with `NODE_PATH` pointing at a Playwright install. `owner-flow.cjs`, `ai-flow.cjs` and `pdf-upload.cjs` sign up `@example.com` test users through the UI; delete those rows from the `prism-users` table afterwards. `dynamodb-flow.mjs`, `uploads-flow.mjs` and `onboarding-flow.mjs` need no browser: they call the API and the tables directly, and remove everything they create. `onboarding-flow.mjs` tests password reset through the development outbox, so run it against `npm run dev` from the repository root with `MAIL_FROM` unset.
 
 </details>
 

@@ -14,6 +14,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
   const from = params.get("from");
   const fromGuest = from === "guest";
   const fromAi = from === "ai";
+  const justReset = params.get("reset") === "1";
   const carry = from === "guest" || from === "ai" ? `?from=${from}` : "";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +41,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
 
   return (
     <form action={submit} className="space-y-4" noValidate>
+      {justReset && mode === "signin" ? <p role="status" className="rounded-md bg-accent p-3 text-sm text-accent-foreground">Your password was changed. Sign in with the new one.</p> : null}
       {fromAi ? <p className="rounded-md bg-accent p-3 text-sm text-accent-foreground">Prism AI opens right after you {mode === "signup" ? "create your account" : "sign in"}.</p> : null}
       {fromGuest ? <p className="rounded-md bg-accent p-3 text-sm text-accent-foreground">Your guest Prism will be offered for import after you {mode === "signup" ? "create your account" : "sign in"}.</p> : null}
       {mode === "signup" ? (
@@ -47,7 +49,10 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
       ) : null}
       <div className="space-y-1"><label htmlFor="email" className="text-sm font-medium">Email</label><Input id="email" name="email" type="email" autoComplete="email" maxLength={254} required /></div>
       <div className="space-y-1">
-        <label htmlFor="password" className="text-sm font-medium">Password</label>
+        <div className="flex items-baseline justify-between gap-2">
+          <label htmlFor="password" className="text-sm font-medium">Password</label>
+          {mode === "signin" ? <Link className="text-xs text-muted-foreground underline" href="/forgot-password">Forgot password?</Link> : null}
+        </div>
         <Input id="password" name="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={8} maxLength={128} required />
         {mode === "signup" ? <p className="text-xs text-muted-foreground">At least 8 characters.</p> : null}
       </div>

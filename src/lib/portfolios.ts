@@ -29,14 +29,27 @@ export async function listPortfolios(): Promise<PortfolioSummary[]> {
   return (await api<{ items: PortfolioSummary[] }>("/api/portfolios")).items;
 }
 
-export async function createPortfolio(slug: string, doc: PortfolioDoc): Promise<string> {
-  const s = validateSlug(slug);
-  if (!s.ok) throw new Error(s.error);
+/**
+ * Creates a portfolio. With no address the server makes one from `base` (the person's name) and returns it, so nobody
+ * has to pick an address before they have seen anything. It can be changed later with renameSlug.
+ */
+export async function createPortfolio(slug: string | null, doc: PortfolioDoc, base?: string): Promise<{ id: string; slug: string }> {
   const parsed = parseDoc(doc);
   if (!parsed.ok) throw new Error(parsed.error);
-  return (await api<{ id: string }>("/api/portfolios", { method: "POST", body: { slug: s.slug, doc: parsed.doc } })).id;
+  if (slug !== null) {
+    const s = validateSlug(slug);
+    if (!s.ok) throw new Error(s.error);
+    slug = s.slug;
+  }
+  return api<{ id: string; slug: string }>("/api/portfolios", { method: "POST", body: { ...(slug ? { slug } : { base }), doc: parsed.doc } });
 }
 
+/** Moves a portfolio to a new address. Throws a sentence when the address is invalid or taken. */
+export async function renameSlug(id: string, slug: string): Promise<string> {
+  const s = validateSlug(slug);
+  if (!s.ok) throw new Error(s.error);
+  return (await api<{ slug: string }>(`/api/portfolios/${encodeURIComponent(id)}`, { method: "PATCH", body: { slug: s.slug } })).slug;
+}
 export async function getPortfolio(id: string): Promise<{ row: PortfolioRow; doc: PortfolioDoc; publishedAt: string | null } | null> {
   let res: { row: PortfolioRow; doc: unknown; publishedAt: string | null };
   try {

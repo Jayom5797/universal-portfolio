@@ -18,6 +18,7 @@
     "@ai-sdk/amazon-bedrock": "^5.0.168",
     "@aws-sdk/client-dynamodb": "^3.1194.0",
     "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/client-sesv2": "^3.1199.0",
     "@aws-sdk/credential-providers": "^3.1194.0",
     "@aws-sdk/lib-dynamodb": "^3.1194.0",
     "@aws-sdk/s3-presigned-post": "^3.1194.0",

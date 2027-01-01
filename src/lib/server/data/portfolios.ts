@@ -1,9 +1,9 @@
 import "server-only";
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { DeleteCommand, GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { parseDoc } from "@/lib/doc";
 import type { PortfolioDoc } from "@/lib/schema";
-import { validateSlug } from "@/lib/slug";
+import { slugCandidates, validateSlug } from "@/lib/slug";
 import { db, failedConditions, isConditionFailure, tables } from "@/lib/server/db/client";
 import { HttpError, notFound } from "@/lib/server/errors";
 
@@ -269,4 +269,60 @@ export async function getPublished(slug: string): Promise<{ doc: PortfolioDoc; o
 /** Checks the portfolio exists and belongs to the owner, for data that hangs off it. */
 export async function assertOwns(ownerId: string, id: string): Promise<void> {
   if (!(await getItem(ownerId, id))) throw notFound();
+}
+
+/**
+ * Creates a portfolio at an address made from `baseText`, adding a short random ending when the address is taken.
+ * Used when the person has not chosen an address yet; they can change it later with renameSlug.
+ */
+export async function createPortfolioAuto(ownerId: string, baseText: string, docRaw: unknown): Promise<{ id: string; slug: string }> {
+  for (const slug of slugCandidates(baseText, () => randomBytes(2).toString("hex"))) {
+    try {
+      return { id: await createPortfolio(ownerId, slug, docRaw), slug };
+    } catch (e) {
+      if (e instanceof HttpError && e.status === 409) continue;
+      throw e;
+    }
+  }
+  throw new HttpError(409, "Could not find a free address. Try again in a moment.");
+}
+
+/**
+ * Moves a portfolio to a new address in one transaction: the new address is claimed, the old one released, and a
+ * published page moves with it. Two people can never end up with the same address.
+ */
+export async function renameSlug(ownerId: string, id: string, slugRaw: string): Promise<string> {
+  const s = validateSlug(slugRaw);
+  if (!s.ok) throw new HttpError(400, s.error);
+  const item = await getItem(ownerId, id);
+  if (!item) throw notFound();
+  if (item.slug === s.slug) return s.slug;
+  const old = (await db().send(new GetCommand({ TableName: tables.slugs, Key: { slug: item.slug }, ConsistentRead: true }))).Item;
+  const now = new Date().toISOString();
+  const moved: Record<string, unknown> = { slug: s.slug, portfolioId: id, ownerId, createdAt: String(old?.createdAt ?? now) };
+  if (old && typeof old.snapshot === "string") { moved.snapshot = old.snapshot; moved.publishedAt = old.publishedAt; }
+  try {
+    await db().send(new TransactWriteCommand({
+      TransactItems: [
+        { Put: { TableName: tables.slugs, Item: moved, ConditionExpression: "attribute_not_exists(#s)", ExpressionAttributeNames: { "#s": "slug" } } },
+        { Delete: { TableName: tables.slugs, Key: { slug: item.slug }, ConditionExpression: "#pid = :id AND #o = :o", ExpressionAttributeNames: { "#pid": "portfolioId", "#o": "ownerId" }, ExpressionAttributeValues: { ":id": id, ":o": ownerId } } },
+        {
+          Update: {
+            TableName: tables.portfolios,
+            Key: { ownerId, id },
+            ConditionExpression: "attribute_exists(#i) AND #s = :old",
+            UpdateExpression: "SET #s = :new, #u = :now",
+            ExpressionAttributeNames: { "#i": "id", "#s": "slug", "#u": "updatedAt" },
+            ExpressionAttributeValues: { ":old": item.slug, ":new": s.slug, ":now": now },
+          },
+        },
+      ],
+    }));
+  } catch (e) {
+    const failed = failedConditions(e);
+    if (failed.includes(0)) throw new HttpError(409, "That address is already taken. Choose another.");
+    if (isConditionFailure(e)) throw new HttpError(409, "The address changed while you were editing it. Reload the page and try again.");
+    throw e;
+  }
+  return s.slug;
 }

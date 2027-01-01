@@ -54,3 +54,5 @@ next-env.d.ts
 /2d/
 /public/pdfjs/
 /public/draco/
+# Development password-reset emails (see src/lib/server/mail.ts)
+/.dev-mail-outbox.jsonl

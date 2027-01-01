@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { PrismOrb } from "@/components/ui/prism-orb";
@@ -11,7 +11,7 @@ import { fetchGithubRepos } from "@/lib/github";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /** Imports public repositories from the GitHub REST API (unauthenticated, 60 requests per hour per IP). */
-export function GithubImport({ block, onChange }: { block: Block; onChange: (data: Record<string, unknown>) => void }) {
+export function GithubImport({ block, onChange, onImported }: { block: Block; onChange: (data: Record<string, unknown>) => void; onImported?: (username: string) => boolean }) {
   const data = block.data as any;
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -21,7 +21,8 @@ export function GithubImport({ block, onChange }: { block: Block; onChange: (dat
     try {
       const items = await fetchGithubRepos(String(data.username ?? ""));
       onChange({ ...data, items, importedAt: new Date().toISOString() });
-      setMsg(`Imported ${items.length} repositories. Review and edit them below.`);
+      const linked = onImported?.(String(data.username ?? "")) ?? false;
+      setMsg(`Imported ${items.length} repositories${linked ? " and added your GitHub link to your profile" : ""}. Review and edit them below.`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : "Import failed.");
     } finally {

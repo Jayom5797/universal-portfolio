@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PrismOrb } from "@/components/ui/prism-orb";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Info, Monitor, Palette, PanelLeftClose, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Info, Monitor, Palette, PanelLeftClose, Pencil, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blockDefinitions, getBlockDefinition, type BlockCategory, type Field } from "@/blocks/definitions";
 import { FieldForm } from "@/components/editor/field-form";
@@ -12,12 +12,14 @@ import { CsvImport, GithubImport } from "@/components/editor/block-tools";
 import { EditorEnvProvider, type EditorEnv } from "@/components/editor/editor-env";
 import { DesignControls } from "@/components/editor/design-controls";
 import { SectionFrame, type RegenRequest } from "@/components/editor/section-frame";
+import { AddressDialog } from "@/components/editor/address-dialog";
 import { PortfolioRenderer } from "@/components/portfolio/portfolio-renderer";
 import { applyPatches, blockName, capability, type Patch } from "@/lib/ai/regenerate";
 import { staticResolver } from "@/components/portfolio/assets";
 import { collectAssetKeys, createBlock, isUploadedKey, parseDoc } from "@/lib/doc";
 import { accentIds, newId, themeIds, type Block, type PortfolioDoc, type Profile } from "@/lib/schema";
 import { accents, themeMap } from "@/lib/themes";
+import { withGithubLink } from "@/lib/profile-links";
 import { cn } from "@/lib/utils";
 import { PrismAiPanel, type AiBridge } from "@/components/ai/prism-ai-panel";
 import type { ChatMessage, OpOutcome } from "@/lib/ai/protocol";
@@ -28,6 +30,8 @@ export interface Persistence {
   publish?: (doc: PortfolioDoc) => Promise<void>;
   unpublish?: () => Promise<void>;
   slug?: string;
+  /** Moves the portfolio to a new address and returns the address that was saved. Owners only. */
+  rename?: (slug: string) => Promise<string>;
   publishedAt?: string | null;
   env: EditorEnv;
   /** Prism AI conversation storage; present only for signed-in owners. */
@@ -52,7 +56,9 @@ const profileFields: Field[] = [
   ] },
 ];
 
-const categoryLabels: Record<BlockCategory, string> = { profile: "Profile", work: "Work", media: "Media", data: "Data", general: "General" };
+const categoryLabels: Record<BlockCategory, string> = { profile: "About you", work: "Your work", media: "Images, models and files", data: "Numbers and charts", general: "Other" };
+/** The sections most people want first. The picker shows the ones a page does not have yet at the top. */
+const SUGGESTED_TYPES = ["about", "skills", "experience", "projects", "education", "achievements", "contact"];
 
 export function Builder({ initial, persistence, heading }: { initial: PortfolioDoc; persistence: Persistence; heading: string }) {
   const [doc, setDoc] = useState<PortfolioDoc>(initial);
@@ -64,6 +70,11 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
   const docRef = useRef<PortfolioDoc>(initial);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [query, setQuery] = useState("");
+  // The address (/p/<slug>) can change, so it lives in state; the ref lets a publish that follows a rename see the new one.
+  const [slug, setSlug] = useState(persistence.slug ?? "");
+  const slugRef = useRef(persistence.slug ?? "");
+  const [addressDialog, setAddressDialog] = useState<null | "edit" | "publish">(null);
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
   const [lastSaved, setLastSaved] = useState<PortfolioDoc>(initial);
@@ -119,6 +130,13 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
   const updateBlock = (id: string, patch: Partial<Block>) => setDoc((d) => ({ ...d, blocks: d.blocks.map((b) => (b.id === id ? { ...b, ...patch } : b)) }));
   const selected = doc.blocks.find((b) => b.id === selectedId) ?? null;
 
+  /** After a GitHub import in the repositories facet: puts the person's GitHub address on the profile unless it is already there. */
+  function addGithubLink(username: string): boolean {
+    if (withGithubLink(docRef.current.profile.links, username) === docRef.current.profile.links) return false;
+    setDoc((d) => ({ ...d, profile: { ...d.profile, links: withGithubLink(d.profile.links, username) } }));
+    return true;
+  }
+
   function addBlock(type: string) {
     const block = createBlock(type);
     setDoc((d) => {
@@ -153,7 +171,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
     try {
       await persistence.publish(parsed.doc);
       setPublishedAt(new Date().toISOString());
-      const message = `Published. Your Prism Profile now shows this version at /p/${persistence.slug}.`;
+      const message = `Published. Your Prism Profile now shows this version at /p/${slugRef.current}.`;
       setPublishMsg(message);
       return { op: "publish", ok: true, message };
     } catch (e) { return fail(e instanceof Error ? e.message : "Publishing failed."); }
@@ -305,7 +323,14 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
     window.addEventListener("pointerup", up);
   }
 
-  const grouped = (Object.keys(categoryLabels) as BlockCategory[]).map((c) => ({ c, defs: blockDefinitions.filter((d) => d.category === c) }));
+  const have = new Set(doc.blocks.map((b) => b.type));
+  const q = query.trim().toLowerCase();
+  const pickerGroups: { key: string; title: string; defs: typeof blockDefinitions }[] = q
+    ? [{ key: "found", title: "Matches", defs: blockDefinitions.filter((d) => `${d.label} ${d.description} ${d.type}`.toLowerCase().includes(q)) }].filter((g) => g.defs.length)
+    : [
+        { key: "suggested", title: "Suggested for you", defs: SUGGESTED_TYPES.filter((t) => !have.has(t)).flatMap((t) => blockDefinitions.filter((d) => d.type === t)) },
+        ...(Object.keys(categoryLabels) as BlockCategory[]).map((c) => ({ key: c, title: categoryLabels[c], defs: blockDefinitions.filter((d) => d.category === c) })),
+      ].filter((g) => g.defs.length);
 
   return (
     <EditorEnvProvider value={persistence.env}>
@@ -314,7 +339,12 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
         <header className="flex flex-wrap items-center gap-2 border-b bg-background px-3 py-2">
           <Link href={persistence.mode === "owner" ? "/dashboard" : "/"} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={16} /> {persistence.mode === "owner" ? "Dashboard" : "Home"}</Link>
           <span className="mx-1 h-5 w-px bg-border" />
-          <h1 className="truncate text-sm font-semibold">{heading}</h1>
+          {persistence.mode === "owner" && persistence.rename ? (
+            <button type="button" onClick={() => setAddressDialog("edit")} title="Change the address" aria-label={`Address /p/${slug}. Change it`}
+              className="group flex min-w-0 items-center gap-1.5 rounded px-1 py-0.5 text-sm font-semibold hover:bg-muted">
+              <span className="truncate">/p/{slug}</span><Pencil size={13} className="shrink-0 text-muted-foreground group-hover:text-foreground" aria-hidden="true" />
+            </button>
+          ) : <h1 className="truncate text-sm font-semibold">{heading}</h1>}
           <SaveBadge state={save} guest={persistence.mode === "guest"} />
           {history.length ? <Button size="sm" variant="ghost" onClick={() => setPublishMsg(undo().message)} title={`Undo: ${history[history.length - 1].label}`}><Undo2 /> Undo</Button> : null}
           <div className="ml-auto flex items-center gap-1.5">
@@ -324,20 +354,33 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
             </div>
             {persistence.mode === "owner" ? (
               <>
-                {publishedAt && persistence.slug ? <Button size="sm" variant="outline" render={<a href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer" />} nativeButton={false}><ExternalLink /> View live</Button> : null}
+                {publishedAt && slug ? <Button size="sm" variant="outline" render={<a href={`/p/${slug}`} target="_blank" rel="noopener noreferrer" />} nativeButton={false}><ExternalLink /> View live</Button> : null}
                 {publishedAt ? <Button size="sm" variant="ghost" onClick={() => unpublish()} disabled={publishing}>Unpublish</Button> : null}
-                <Button size="sm" variant="accent" onClick={() => publish()} disabled={publishing || !!error}>{publishing ? <PrismOrb /> : <Globe />}{publishedAt ? "Publish changes" : "Publish your Prism"}</Button>
+                <Button size="sm" variant="accent" onClick={() => (publishedAt || !persistence.rename ? publish() : setAddressDialog("publish"))} disabled={publishing || !!error}>{publishing ? <PrismOrb /> : <Globe />}{publishedAt ? "Publish changes" : "Publish your Prism"}</Button>
               </>
             ) : (
               <Button size="sm" render={<Link href="/signup?from=guest" />} nativeButton={false}><Globe /> Sign up to publish your Prism</Button>
             )}
           </div>
         </header>
+        {persistence.rename ? (
+          <AddressDialog open={addressDialog !== null} mode={addressDialog ?? "edit"} current={slug} published={!!publishedAt} onClose={() => setAddressDialog(null)}
+            onSubmit={async (next) => {
+              const mode = addressDialog;
+              if (next !== slugRef.current) {
+                const saved = await persistence.rename!(next);
+                slugRef.current = saved;
+                setSlug(saved);
+              }
+              setAddressDialog(null);
+              if (mode === "publish") await publish();
+            }} />
+        ) : null}
         {publishMsg || error ? (
           <div role="status" className={cn("flex items-center gap-2 border-b px-3 py-1.5 text-xs", error ? "bg-destructive/10 text-destructive" : "bg-accent text-accent-foreground")}>
             {error ? <AlertTriangle size={14} /> : <Check size={14} />}
             <span>{error ? `Not saved: ${error}` : publishMsg}</span>
-            {!error && publishedAt && persistence.slug ? <a className="underline" href={`/p/${persistence.slug}`} target="_blank" rel="noopener noreferrer">/p/{persistence.slug}</a> : null}
+            {!error && publishedAt && slug ? <a className="underline" href={`/p/${slug}`} target="_blank" rel="noopener noreferrer">/p/{slug}</a> : null}
           </div>
         ) : null}
         {regenNote ? (
@@ -397,15 +440,21 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
               ) : null}
               {tab === "facets" && adding ? (
                 <div className="space-y-4">
-                  <Button variant="ghost" size="sm" onClick={() => setAdding(false)}><ArrowLeft /> Back</Button>
-                  {grouped.map(({ c, defs }) => (
-                    <div key={c}>
-                      <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{categoryLabels[c]}</h3>
+                  <Button variant="ghost" size="sm" onClick={() => { setAdding(false); setQuery(""); }}><ArrowLeft /> Back</Button>
+                  <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search, for example projects or contact" aria-label="Search facet types"
+                    className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm" />
+                  {pickerGroups.length === 0 ? <p className="text-sm text-muted-foreground">Nothing matches &quot;{query.trim()}&quot;.</p> : null}
+                  {pickerGroups.map(({ key, title, defs }) => (
+                    <div key={key}>
+                      <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>
                       <ul className="space-y-1.5">
                         {defs.map((d) => (
                           <li key={d.type}>
-                            <button onClick={() => addBlock(d.type)} className="w-full rounded-lg border bg-card px-3 py-2 text-left hover:border-primary">
-                              <span className="block text-sm font-medium">{d.label}</span>
+                            <button onClick={() => { addBlock(d.type); setQuery(""); }} className="w-full rounded-lg border bg-card px-3 py-2 text-left hover:border-primary">
+                              <span className="flex items-center justify-between gap-2">
+                                <span className="text-sm font-medium">{d.label}</span>
+                                {have.has(d.type) ? <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] text-muted-foreground">On your page</span> : null}
+                              </span>
                               <span className="block text-xs text-muted-foreground">{d.description}</span>
                             </button>
                           </li>
@@ -424,7 +473,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
                     <input id="block-title" value={selected.title} onChange={(e) => updateBlock(selected.id, { title: e.target.value })}
                       className="mt-1 h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm" placeholder="(no heading)" />
                   </div>
-                  {selected.type === "repos" ? <GithubImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} /> : null}
+                  {selected.type === "repos" ? <GithubImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} onImported={addGithubLink} /> : null}
                   {selected.type === "chart" ? <CsvImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} /> : null}
                   {selected.type === "hero" ? <p className="rounded-md bg-muted p-2 text-xs">Name, headline, photo and links come from the Profile tab.</p> : null}
                   <DesignControls block={selected} profile={doc.profile} hero={selected.type === "hero"} onChange={(design) => updateBlock(selected.id, { design })} />

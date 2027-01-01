@@ -2,13 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LoadingState, PrismOrb } from "@/components/ui/prism-orb";
-import { ArrowUp, Check, FileText, GitBranch, MessageSquare, Paperclip, PencilLine, RefreshCw, Sparkles, Undo2, X } from "lucide-react";
+import { ArrowUp, Check, FileText, MessageSquare, Paperclip, PencilLine, RefreshCw, Sparkles, Undo2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PrismMark } from "@/components/brand/prism-mark";
 import { applyDocOp, contextFor } from "@/lib/ai/ops";
 import { assessCompleteness } from "@/lib/ai/completeness";
 import { needsConfirmation, type AiOp, type ChatMessage, type OpOutcome, type TurnAttachment, type TurnEvent, type TurnResult } from "@/lib/ai/protocol";
 import { fetchGithubRepos } from "@/lib/github";
+import { detailsLinks, readDetails, withGithubLink, type DetailsInput } from "@/lib/profile-links";
+import { YourDetails, detailsFrom } from "@/components/ai/your-details";
 import { presetMap } from "@/lib/presets";
 import type { AssetRef, PortfolioDoc } from "@/lib/schema";
 import { themeMap, themeStyle } from "@/lib/themes";
@@ -60,7 +62,6 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
   const [status, setStatus] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
-  const [github, setGithub] = useState("");
   const uploads = useRef<(AssetRef & { kind?: string })[]>([]);
   const fileInput = useRef<HTMLInputElement>(null);
   const resumeIntent = useRef(false);
@@ -158,7 +159,16 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
             : { op: "add_facet", facetType: "repos", data: { username: op.username, items, importedAt: new Date().toISOString() } };
           const r = applyDocOp(working, sub, ctx);
           if (r.outcome.ok) { working = r.doc; changed = true; }
-          outcomes.push({ op: op.op, ok: r.outcome.ok, message: r.outcome.ok ? `Imported ${items.length} repositories from GitHub user ${op.username}` : r.outcome.message });
+          // The person gave their GitHub name, so their GitHub address goes on the profile too (unless it already links there).
+          let linkAdded = false;
+          if (r.outcome.ok) {
+            const links = withGithubLink(working.profile.links, op.username ?? "");
+            if (links !== working.profile.links) {
+              const lr = applyDocOp(working, { op: "set_profile", profile: { links } }, ctx);
+              if (lr.outcome.ok) { working = lr.doc; linkAdded = true; }
+            }
+          }
+          outcomes.push({ op: op.op, ok: r.outcome.ok, message: r.outcome.ok ? `Imported ${items.length} repositories from GitHub user ${op.username}${linkAdded ? " and added your GitHub link to your profile" : ""}` : r.outcome.message });
         } catch (e) {
           outcomes.push({ op: op.op, ok: false, message: e instanceof Error ? e.message : "GitHub import failed." });
         }
@@ -172,6 +182,36 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
     return { outcomes, deferred };
   }
 
+  /**
+   * Saves the start screen's "Your details" card straight into the profile, with no model call. A GitHub username also
+   * imports the person's public repositories. Resolves with a sentence for the card; throws an Error to show a problem.
+   */
+  async function saveDetails(input: DetailsInput): Promise<string> {
+    const read = readDetails(input);
+    if (!read.ok) throw new Error(read.error);
+    const base = bridge.getDoc();
+    const ctx = contextFor(base, uploads.current);
+    const profile: { email?: string; links?: { label: string; url: string }[] } = {};
+    if (read.email && read.email !== base.profile.email) profile.email = read.email;
+    const links = detailsLinks(base.profile.links, read);
+    if (JSON.stringify(links) !== JSON.stringify(base.profile.links)) profile.links = links;
+    const done: string[] = [];
+    if (Object.keys(profile).length) {
+      const r = applyDocOp(base, { op: "set_profile", profile }, ctx);
+      if (!r.outcome.ok) throw new Error(r.outcome.message);
+      bridge.commit(r.doc, "Your details");
+      if (profile.email) done.push("email");
+      if (read.linkedin) done.push("LinkedIn link");
+      if (read.github) done.push("GitHub link");
+    }
+    if (read.github) {
+      const { outcomes } = await execute([{ op: "import_github", username: read.github }]);
+      const o = outcomes[0];
+      if (o && !o.ok) throw new Error(`${done.length ? `Saved your ${done.join(", ")}. ` : ""}${o.message}`);
+      if (o?.ok) done.push("public repositories");
+    }
+    return done.length ? `Saved: ${done.join(", ")}. You can change them later in the Profile tab.` : "Those details are already saved.";
+  }
   async function send(text: string, attachments: Pending[] = pending.filter((p) => p.status === "ready")) {
     const clean = text.trim();
     if ((!clean && !attachments.length) || busy) return;
@@ -337,14 +377,7 @@ export function PrismAiPanel({ bridge }: { bridge: AiBridge }) {
                 <MessageSquare size={18} className="mt-0.5 shrink-0" style={{ color: "var(--spectrum-2)" }} />
                 <span><span className="block text-sm font-semibold">Start from scratch</span><span className="block text-xs text-muted-foreground">Answer a few questions about your profession and work.</span></span>
               </button>
-              <div className="rounded-xl border bg-card p-3">
-                <p className="flex items-center gap-2 text-sm font-semibold"><GitBranch size={18} style={{ color: "var(--spectrum-3)" }} /> Import a profile</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Supported today: GitHub (public repositories). LinkedIn has no permitted import; paste its link in the chat instead.</p>
-                <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (github.trim()) send(`Import my GitHub profile. My GitHub username is ${github.trim()}.`); }}>
-                  <input value={github} onChange={(e) => setGithub(e.target.value)} placeholder="GitHub username" aria-label="GitHub username" className="h-8 min-w-0 flex-1 rounded-lg border border-input bg-background px-2.5 text-sm" />
-                  <Button size="sm" type="submit" disabled={!github.trim()}>Import</Button>
-                </form>
-              </div>
+              <YourDetails initial={detailsFrom(doc.profile)} disabled={busy} onSave={saveDetails} />
               <button className="flex items-center gap-2 px-1 text-left text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={bridge.openManual}><PencilLine size={14} /> Build manually instead</button>
             </div>
           </div>

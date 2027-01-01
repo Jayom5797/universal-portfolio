@@ -22,7 +22,8 @@ const files = [
   ["teach-meera-joshi", DOCX, "docx"],
 ] as const;
 
-describe("résumé text extraction", () => {
+// The first PDF or DOCX read loads its parser, which can take several seconds on a busy machine.
+describe("résumé text extraction", { timeout: 30_000 }, () => {
   for (const [name, mime, ext] of files) {
     it(`${name}.${ext}: every name, employer, date and sentence comes through`, async () => {
       const expected = JSON.parse(readFileSync(path.join(dir, `${name}.json`), "utf8")) as Record<string, unknown>;
