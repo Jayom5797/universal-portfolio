@@ -1,0 +1,28 @@
+{
+  "section": "testimonials",
+  "title": "Four fictional quotes, one without a role and one long",
+  "data": {
+    "items": [
+      {
+        "quote": "Aarav wrote our rules down as tests, and now I change them myself without calling anyone.",
+        "author": "Priya Nair",
+        "role": "Physics lab coordinator"
+      },
+      {
+        "quote": "Careful, quick to listen, and he explains what he did.",
+        "author": "Dr. S. Kulkarni",
+        "role": "Supervisor"
+      },
+      {
+        "quote": "He kept the old pages working the whole time we moved to the new design, which I did not think was possible. Every step was checked, and every change came with a note telling us what to look at first.",
+        "author": "M. Desai",
+        "role": "Intranet owner"
+      },
+      {
+        "quote": "Good teacher.",
+        "author": "A first-year student",
+        "role": ""
+      }
+    ]
+  }
+}

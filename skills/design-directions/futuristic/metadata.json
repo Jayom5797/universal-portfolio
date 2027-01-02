@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.futuristic",
+  "name": "Futuristic",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "A dark terminal-like look: monospace uppercase headings, accent glow and thin outlines.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "futuristic"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

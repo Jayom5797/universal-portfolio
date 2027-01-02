@@ -1,0 +1,7 @@
+{
+  "section": "text",
+  "title": "Three paragraphs of fictional text",
+  "data": {
+    "body": "I keep a short notebook of things I got wrong and what fixed them. The entries are small on purpose: a command, a wrong assumption, the line that corrected it.\n\nMost of them are about databases and deployment, because that is where my own projects broke most often.\n\nIf one of them saves you an evening, it did its job."
+  }
+}

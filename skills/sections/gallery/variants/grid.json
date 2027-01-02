@@ -1,0 +1,21 @@
+{
+  "id": "gallery.grid",
+  "name": "Grid",
+  "summary": "Images cropped to the same shape in two or three columns.",
+  "whenToUse": "Default. Images of mixed shapes that should look tidy.",
+  "renderer": {
+    "component": "gallery",
+    "config": {
+      "variant": "gallery.grid"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

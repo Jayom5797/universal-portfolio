@@ -1,0 +1,28 @@
+{
+  "id": "section.about",
+  "name": "About",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how the about text is laid out: plain prose, the heading beside the text, or a large lead paragraph with columns.",
+  "appliesTo": {
+    "sections": [
+      "about"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.body"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "about.prose"
+}

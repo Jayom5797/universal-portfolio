@@ -1,0 +1,20 @@
+{
+  "id": "resources.list",
+  "name": "Rows",
+  "summary": "One row per resource with its links and audience at the end.",
+  "whenToUse": "Many resources with short descriptions, in a dense list.",
+  "renderer": {
+    "component": "resources",
+    "config": {
+      "variant": "resources.list"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

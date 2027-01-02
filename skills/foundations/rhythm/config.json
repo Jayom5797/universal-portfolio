@@ -1,0 +1,35 @@
+{
+  "maxStrong": 2,
+  "patterns": {
+    "flat": {
+      "cycle": [
+        "plain"
+      ],
+      "contact": "plain"
+    },
+    "alternate": {
+      "cycle": [
+        "plain",
+        "tint"
+      ],
+      "contact": "tint"
+    },
+    "banded": {
+      "cycle": [
+        "plain",
+        "plain",
+        "tint"
+      ],
+      "contact": "accent"
+    },
+    "punctuated": {
+      "cycle": [
+        "plain",
+        "tint",
+        "plain",
+        "contrast"
+      ],
+      "contact": "accent"
+    }
+  }
+}

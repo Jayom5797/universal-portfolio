@@ -1,0 +1,7 @@
+{
+  "section": "equipment",
+  "variantId": "equipment.table",
+  "overrides": {
+    "density": "compact"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "section": "projects",
+  "title": "Five fictional projects: two images, one long title, missing links",
+  "data": {
+    "items": [
+      {
+        "title": "Campus lab booking platform",
+        "summary": "A web app that lets students reserve lab slots and lets staff see usage by week.\n\nBuilt with the lab coordinators, who wrote the booking rules.",
+        "role": "Lead developer",
+        "methods": ["Next.js", "PostgreSQL", "Playwright"],
+        "outcome": "Used by four labs",
+        "image": { "key": "samples/project-lab.svg", "name": "project-lab.svg", "mime": "image/svg+xml", "size": 1000 },
+        "url": "https://lab.example.com",
+        "repoUrl": "https://github.com/example/lab-booking"
+      },
+      {
+        "title": "Mess feedback board",
+        "summary": "Students rate hostel meals and the committee reads a weekly digest.",
+        "role": "Solo project",
+        "methods": ["Go", "SQLite"],
+        "outcome": "",
+        "image": { "key": "samples/project-mess.svg", "name": "project-mess.svg", "mime": "image/svg+xml", "size": 1000 },
+        "url": "",
+        "repoUrl": "https://github.com/example/mess-feedback"
+      },
+      {
+        "title": "A design-system migration for the departmental intranet that had to keep every old page working during the move",
+        "summary": "Moved forty pages from a hand-written stylesheet to shared components, one section at a time, with a visual check on each step.",
+        "role": "",
+        "methods": ["React", "Storybook", "CSS"],
+        "outcome": "No page went offline during the migration",
+        "image": null,
+        "url": "https://intranet.example.com/design",
+        "repoUrl": ""
+      },
+      {
+        "title": "Notes CLI",
+        "summary": "",
+        "role": "",
+        "methods": [],
+        "outcome": "",
+        "image": null,
+        "url": "",
+        "repoUrl": ""
+      },
+      {
+        "title": "Weather station dashboard",
+        "summary": "Reads a small sensor kit over serial and charts temperature and humidity for the last week.",
+        "role": "Hardware and software",
+        "methods": ["Python", "Arduino"],
+        "outcome": "",
+        "image": { "key": "samples/project-lab.svg", "name": "project-lab.svg", "mime": "image/svg+xml", "size": 1000 },
+        "url": "",
+        "repoUrl": "https://github.com/example/weather-station"
+      }
+    ]
+  }
+}

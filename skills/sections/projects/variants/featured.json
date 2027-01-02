@@ -1,0 +1,10 @@
+{
+  "id": "projects.featured",
+  "name": "Featured",
+  "summary": "The first project is shown large, with the others in smaller cards below it.",
+  "whenToUse": "Two to seven projects where the first listed is the main work. The person's order decides; nothing is ranked.",
+  "renderer": { "component": "projects", "config": { "variant": "projects.featured" } },
+  "defaults": {},
+  "allowedOverrides": ["density", "background", "buttonStyle", "buttonShape", "cardSize"],
+  "requires": ["data.items"]
+}

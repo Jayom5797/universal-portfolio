@@ -1,0 +1,20 @@
+{
+  "id": "gallery.lead",
+  "name": "Lead image",
+  "summary": "The first image wide across the top, the rest in a grid under it.",
+  "whenToUse": "Three or more images where the first one sets the scene. The person's first image leads.",
+  "renderer": {
+    "component": "gallery",
+    "config": {
+      "variant": "gallery.lead"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

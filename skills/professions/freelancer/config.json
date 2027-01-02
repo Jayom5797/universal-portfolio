@@ -1,0 +1,44 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "freelancer",
+    "freelance",
+    "independent contractor",
+    "self employed"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "skills",
+    "projects",
+    "testimonials",
+    "links",
+    "contact"
+  ],
+  "priorities": [
+    "projects",
+    "testimonials"
+  ],
+  "layouts": {
+    "projects": "projects.alternating",
+    "testimonials": "testimonials.grid",
+    "skills": "skills.groups",
+    "links": "links.buttons",
+    "contact": "contact.banner"
+  },
+  "directions": [
+    "creative",
+    "minimal",
+    "corporate"
+  ],
+  "cta": {
+    "label": "Hire me",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "testimonials": "projects"
+  }
+}

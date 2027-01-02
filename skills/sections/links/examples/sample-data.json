@@ -1,0 +1,33 @@
+{
+  "section": "links",
+  "title": "Five fictional links, two without a description",
+  "data": {
+    "items": [
+      {
+        "label": "Lab booking (live)",
+        "url": "https://lab.example.com",
+        "description": "The running app, with a demo account."
+      },
+      {
+        "label": "Notes notebook",
+        "url": "https://example.com/notes",
+        "description": "Short entries about what went wrong and what fixed it."
+      },
+      {
+        "label": "Conference talk",
+        "url": "https://example.com/talk",
+        "description": ""
+      },
+      {
+        "label": "Newsletter",
+        "url": "https://example.com/newsletter",
+        "description": "One email a month."
+      },
+      {
+        "label": "Source for this site",
+        "url": "https://github.com/example/site",
+        "description": ""
+      }
+    ]
+  }
+}

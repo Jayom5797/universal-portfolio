@@ -1,0 +1,20 @@
+{
+  "id": "equipment.table",
+  "name": "Table",
+  "summary": "A table with a column for the machine, its specification and its notes.",
+  "whenToUse": "Six or more machines that are compared by specification.",
+  "renderer": {
+    "component": "equipment",
+    "config": {
+      "variant": "equipment.table"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

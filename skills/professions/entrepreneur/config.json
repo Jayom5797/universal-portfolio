@@ -1,0 +1,48 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "entrepreneur",
+    "founder",
+    "co founder",
+    "startup"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "projects",
+    "chart",
+    "experience",
+    "achievements",
+    "testimonials",
+    "links",
+    "contact"
+  ],
+  "priorities": [
+    "projects",
+    "chart",
+    "testimonials"
+  ],
+  "layouts": {
+    "projects": "projects.featured",
+    "chart": "chart.strip",
+    "testimonials": "testimonials.lead",
+    "experience": "experience.timeline",
+    "links": "links.list",
+    "contact": "contact.banner"
+  },
+  "directions": [
+    "corporate",
+    "creative",
+    "bento"
+  ],
+  "cta": {
+    "label": "Let us talk",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "chart": "projects"
+  }
+}

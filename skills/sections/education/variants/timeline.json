@@ -1,0 +1,20 @@
+{
+  "id": "education.timeline",
+  "name": "Timeline",
+  "summary": "A vertical line with a dot for each entry, the degree and dates on the same line.",
+  "whenToUse": "Three or more entries with dates, told in the order the person gave.",
+  "renderer": {
+    "component": "education",
+    "config": {
+      "variant": "education.timeline"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

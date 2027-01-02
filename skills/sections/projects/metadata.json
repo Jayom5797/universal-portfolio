@@ -1,0 +1,18 @@
+{
+  "id": "section.projects",
+  "name": "Projects",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a portfolio's projects are laid out: a card grid, one featured project, or alternating image and text rows.",
+  "appliesTo": {
+    "sections": ["projects"],
+    "professions": ["*"],
+    "directions": ["*"]
+  },
+  "inputs": {
+    "required": ["data.items"],
+    "optional": []
+  },
+  "dependencies": ["quality.content-integrity"],
+  "fallbackVariant": "projects.card-grid"
+}

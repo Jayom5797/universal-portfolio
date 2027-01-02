@@ -39,7 +39,7 @@ export function designOf(block: Pick<Block, "design">): BlockDesign {
 export function sameDesign(a: Pick<Block, "design">, b: Pick<Block, "design">): boolean {
   const x = designOf(a);
   const y = designOf(b);
-  return (Object.keys(DEFAULT_DESIGN) as (keyof BlockDesign)[]).every((k) => JSON.stringify(x[k]) === JSON.stringify(y[k]));
+  return ([...Object.keys(DEFAULT_DESIGN), "variant", "auto"] as (keyof BlockDesign)[]).every((k) => JSON.stringify(x[k]) === JSON.stringify(y[k]));
 }
 
 /** A strong band is an accent or contrast background. They are used sparingly so a page keeps its rhythm. */

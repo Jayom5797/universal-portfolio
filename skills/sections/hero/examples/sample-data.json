@@ -1,0 +1,36 @@
+{
+  "section": "hero",
+  "title": "A fictional developer with a photo, a bio, a location and three links",
+  "data": {
+    "layout": "split",
+    "ctaLabel": "",
+    "ctaUrl": ""
+  },
+  "profile": {
+    "name": "Aarav Mehta",
+    "headline": "Student developer, web and small tools",
+    "bio": "I build small web apps for my campus and write about what I learn. I am looking for a summer internship.",
+    "location": "Pune, India",
+    "email": "aarav@example.com",
+    "avatar": {
+      "key": "samples/avatar-dev.svg",
+      "name": "avatar-dev.svg",
+      "mime": "image/svg+xml",
+      "size": 1000
+    },
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/example"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/example"
+      },
+      {
+        "label": "Personal site",
+        "url": "https://aarav.example.com/about"
+      }
+    ]
+  }
+}

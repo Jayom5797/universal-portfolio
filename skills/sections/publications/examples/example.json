@@ -1,0 +1,7 @@
+{
+  "section": "publications",
+  "variantId": "publications.by-year",
+  "overrides": {
+    "density": "balanced"
+  }
+}

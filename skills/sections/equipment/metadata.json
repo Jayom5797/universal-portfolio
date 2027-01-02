@@ -1,0 +1,30 @@
+{
+  "id": "section.equipment",
+  "name": "Equipment",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how machines and equipment are laid out: picture cards, rows with specifications, or a table.",
+  "appliesTo": {
+    "sections": [
+      "equipment"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": [
+      "data.intro"
+    ]
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "equipment.grid"
+}

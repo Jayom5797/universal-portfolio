@@ -11,7 +11,6 @@ import { SiteHeader } from "@/components/site-header";
 import { clearGuestDraft, loadGuestDraft, saveGuestDraft } from "@/lib/guest";
 import { docFromPreset, presetMap } from "@/lib/presets";
 import type { PortfolioDoc } from "@/lib/schema";
-import { themeMap } from "@/lib/themes";
 
 function GuestEditor() {
   const params = useSearchParams();

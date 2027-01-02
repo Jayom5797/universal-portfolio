@@ -1,0 +1,32 @@
+{
+  "id": "quality.pinned-layouts",
+  "name": "Pinned layouts",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks that a design plan never replaces a layout the person chose by hand.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "pins-kept",
+      "kind": "code",
+      "ref": "checkPinnedLayouts",
+      "says": "Every manually chosen layout is the same before and after a plan, unless the person asked for a change."
+    }
+  ]
+}

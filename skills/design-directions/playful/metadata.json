@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.playful",
+  "name": "Playful",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Friendly and lively: big rounded cards, thick outlines, pill buttons and items that rise in turn.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "playful"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

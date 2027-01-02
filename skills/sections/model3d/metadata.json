@@ -1,0 +1,30 @@
+{
+  "id": "section.model3d",
+  "name": "3D model",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a 3D model section is laid out: viewer with a side column, viewer with details below, or viewer with a strip of specifications.",
+  "appliesTo": {
+    "sections": [
+      "model3d"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": [
+      "data.model",
+      "data.caption",
+      "data.specs"
+    ]
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "model3d.side"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "projects.card-grid",
+  "name": "Card grid",
+  "summary": "Every project is a card in a responsive grid: image on top, then title, summary and links.",
+  "whenToUse": "Default. Any number of projects, short summaries, or projects without images.",
+  "renderer": { "component": "projects", "config": { "variant": "projects.card-grid" } },
+  "defaults": {},
+  "allowedOverrides": ["density", "background", "buttonStyle", "buttonShape", "cardSize"],
+  "requires": ["data.items"]
+}

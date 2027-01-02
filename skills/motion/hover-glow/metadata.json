@@ -1,0 +1,26 @@
+{
+  "id": "motion.hover-glow",
+  "name": "Hover glow",
+  "category": "motion",
+  "version": "1.0.0",
+  "description": "Cards and buttons gain a soft accent glow when pointed at.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.motion-safety"
+  ],
+  "fallbackVariant": null
+}

@@ -1,0 +1,20 @@
+{
+  "id": "case-study.split",
+  "name": "Split",
+  "summary": "The story in a wide column, with the image and a table of facts beside it.",
+  "whenToUse": "Default. A case study with an image and a few facts, and written parts of moderate length.",
+  "renderer": {
+    "component": "caseStudy",
+    "config": {
+      "variant": "case-study.split"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.heading"
+  ]
+}

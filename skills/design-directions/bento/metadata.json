@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.bento",
+  "name": "Bento",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Modular tiles: rounded cards of similar weight in compact grids with a gentle settle.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "bento"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

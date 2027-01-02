@@ -1,0 +1,20 @@
+{
+  "id": "publications.by-year",
+  "name": "By year",
+  "summary": "Publications under their year, with the year in a column on the left.",
+  "whenToUse": "Five or more publications across two or more years.",
+  "renderer": {
+    "component": "publications",
+    "config": {
+      "variant": "publications.by-year"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

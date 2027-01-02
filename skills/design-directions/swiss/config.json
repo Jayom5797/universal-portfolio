@@ -1,0 +1,78 @@
+{
+  "themes": [
+    "minimal",
+    "technical"
+  ],
+  "accents": [
+    "rose",
+    "blue"
+  ],
+  "modes": [
+    "light"
+  ],
+  "tokens": {
+    "--pf-radius": "0",
+    "--pf-h1-size": "4.2rem",
+    "--pf-heading-weight": "700",
+    "--pf-heading-tracking": "-0.03em",
+    "--pf-section-rule": "2px solid var(--pf-fg)",
+    "--pf-card-border": "1px solid var(--pf-fg)",
+    "--pf-card-shadow": "none"
+  },
+  "headingFont": "display",
+  "density": "balanced",
+  "rhythm": "flat",
+  "align": "left",
+  "cardSize": "medium",
+  "button": {
+    "style": "solid",
+    "shape": "square"
+  },
+  "image": "sharp",
+  "motion": "still",
+  "layouts": {
+    "skills": [
+      "skills.rows"
+    ],
+    "experience": [
+      "experience.rows"
+    ],
+    "publications": [
+      "publications.by-year"
+    ],
+    "resources": [
+      "resources.by-audience"
+    ],
+    "about": [
+      "about.aside"
+    ],
+    "education": [
+      "education.list"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "text.callout",
+      "links.buttons",
+      "contact.banner"
+    ],
+    "accents": [],
+    "modes": [
+      "dark"
+    ],
+    "motion": [
+      "fade",
+      "rise",
+      "slide",
+      "scale",
+      "stagger",
+      "cinematic"
+    ]
+  },
+  "keywords": [
+    "swiss",
+    "international style",
+    "grid based",
+    "grotesque"
+  ]
+}

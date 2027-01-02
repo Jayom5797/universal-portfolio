@@ -1,0 +1,20 @@
+{
+  "id": "gallery.masonry",
+  "name": "Masonry",
+  "summary": "Images kept at their own proportions and packed into columns.",
+  "whenToUse": "Images with different proportions that must not be cropped, such as drawings and renders.",
+  "renderer": {
+    "component": "gallery",
+    "config": {
+      "variant": "gallery.masonry"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

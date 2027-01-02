@@ -1,0 +1,32 @@
+{
+  "id": "quality.motion-safety",
+  "name": "Motion safety",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks the motion presets in the stylesheet: reduced-motion guard, nothing infinite, one-shot entrances.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "reduced-motion",
+      "kind": "code",
+      "ref": "checkMotionCss",
+      "says": "Every animation of the motion presets (the .pf[data-motion] rules) runs only when reduced motion is not requested, and none loops."
+    }
+  ]
+}

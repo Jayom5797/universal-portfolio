@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.creative",
+  "name": "Creative",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Bold and expressive: very large display type, big radii, pill buttons and a rising entrance.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "creative"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

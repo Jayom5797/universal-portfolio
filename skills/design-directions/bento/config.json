@@ -1,0 +1,75 @@
+{
+  "themes": [
+    "showcase",
+    "minimal"
+  ],
+  "accents": [
+    "violet",
+    "blue",
+    "teal"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "tokens": {
+    "--pf-radius": "1.5rem",
+    "--pf-card-min": "14rem",
+    "--pf-card-border": "1px solid var(--pf-border)",
+    "--pf-card-shadow": "0 2px 0 rgba(0,0,0,.04)",
+    "--pf-space": "4rem"
+  },
+  "headingFont": "sans",
+  "density": "compact",
+  "rhythm": "alternate",
+  "align": "left",
+  "cardSize": "small",
+  "button": {
+    "style": "soft",
+    "shape": "rounded"
+  },
+  "image": "soft",
+  "motion": "scale",
+  "layouts": {
+    "skills": [
+      "skills.cards"
+    ],
+    "projects": [
+      "projects.card-grid"
+    ],
+    "achievements": [
+      "achievements.cards"
+    ],
+    "education": [
+      "education.cards"
+    ],
+    "experience": [
+      "experience.cards"
+    ],
+    "gallery": [
+      "gallery.masonry"
+    ],
+    "links": [
+      "links.grid"
+    ],
+    "repos": [
+      "repos.grid"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "text.columns"
+    ],
+    "accents": [],
+    "modes": [],
+    "motion": [
+      "still"
+    ]
+  },
+  "keywords": [
+    "bento",
+    "tiles",
+    "modular",
+    "tile"
+  ]
+}

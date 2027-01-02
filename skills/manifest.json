@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "sections": ["hero", "about", "text", "skills", "projects", "caseStudy", "experience", "education", "achievements", "repos", "equipment", "model3d", "gallery", "document", "chart", "publications", "resources", "testimonials", "links", "contact"],
+  "professions": ["software-developer", "ux-designer", "student", "photographer", "researcher", "entrepreneur", "freelancer", "architect", "data-scientist", "graphic-designer", "content-creator", "consultant", "educator", "engineer", "marketing-professional"],
+  "directions": ["minimal", "editorial", "cinematic", "corporate", "brutalist", "bento", "futuristic", "luxury", "swiss", "creative", "technical", "academic", "monochrome", "elegant", "playful"],
+  "themes": ["minimal", "editorial", "technical", "showcase"],
+  "accents": ["blue", "teal", "orange", "rose", "violet", "slate"],
+  "renderers": {
+    "hero": { "storedIn": "design.variant", "config": { "variant": ["hero.split", "hero.centered", "hero.statement"] } },
+    "about": { "storedIn": "design.variant", "config": { "variant": ["about.prose", "about.aside", "about.lead"] } },
+    "text": { "storedIn": "design.variant", "config": { "variant": ["text.prose", "text.columns", "text.callout"] } },
+    "skills": { "storedIn": "design.variant", "config": { "variant": ["skills.groups", "skills.rows", "skills.cards"] } },
+    "projects": { "storedIn": "design.variant", "config": { "variant": ["projects.card-grid", "projects.featured", "projects.alternating"] } },
+    "caseStudy": { "storedIn": "design.variant", "config": { "variant": ["case-study.split", "case-study.narrative", "case-study.columns"] } },
+    "experience": { "storedIn": "design.variant", "config": { "variant": ["experience.timeline", "experience.rows", "experience.cards"] } },
+    "education": { "storedIn": "design.variant", "config": { "variant": ["education.list", "education.cards", "education.timeline"] } },
+    "achievements": { "storedIn": "design.variant", "config": { "variant": ["achievements.cards", "achievements.list", "achievements.grouped"] } },
+    "repos": { "storedIn": "design.variant", "config": { "variant": ["repos.grid", "repos.list", "repos.by-language"] } },
+    "equipment": { "storedIn": "design.variant", "config": { "variant": ["equipment.grid", "equipment.list", "equipment.table"] } },
+    "model3d": { "storedIn": "design.variant", "config": { "variant": ["model3d.side", "model3d.stacked", "model3d.strip"] } },
+    "gallery": { "storedIn": "design.variant", "config": { "variant": ["gallery.grid", "gallery.masonry", "gallery.lead"] } },
+    "document": { "storedIn": "design.variant", "config": { "variant": ["document.viewer", "document.card", "document.split"] } },
+    "chart": { "storedIn": "design.variant", "config": { "variant": ["chart.stacked", "chart.side", "chart.strip"] } },
+    "publications": { "storedIn": "design.variant", "config": { "variant": ["publications.list", "publications.by-year", "publications.cards"] } },
+    "resources": { "storedIn": "design.variant", "config": { "variant": ["resources.grid", "resources.list", "resources.by-audience"] } },
+    "testimonials": { "storedIn": "design.variant", "config": { "variant": ["testimonials.grid", "testimonials.stacked", "testimonials.lead"] } },
+    "links": { "storedIn": "design.variant", "config": { "variant": ["links.grid", "links.list", "links.buttons"] } },
+    "contact": { "storedIn": "design.variant", "config": { "variant": ["contact.minimal-cta", "contact.split", "contact.banner"] } }
+  }
+}

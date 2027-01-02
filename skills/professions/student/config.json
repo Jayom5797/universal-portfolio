@@ -1,0 +1,50 @@
+{
+  "presetIds": [
+    "winter-wrap"
+  ],
+  "keywords": [
+    "student",
+    "undergraduate",
+    "graduate student",
+    "fresher",
+    "final year"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "education",
+    "projects",
+    "skills",
+    "achievements",
+    "experience",
+    "contact"
+  ],
+  "priorities": [
+    "education",
+    "projects",
+    "skills"
+  ],
+  "layouts": {
+    "education": "education.timeline",
+    "projects": "projects.card-grid",
+    "skills": "skills.cards",
+    "achievements": "achievements.cards",
+    "experience": "experience.cards"
+  },
+  "directions": [
+    "minimal",
+    "playful",
+    "bento"
+  ],
+  "cta": {
+    "label": "Get in touch",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "projects": "skills",
+    "experience": "education"
+  }
+}

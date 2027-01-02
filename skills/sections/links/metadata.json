@@ -1,0 +1,28 @@
+{
+  "id": "section.links",
+  "name": "Links",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a list of links is laid out: cards, rows with the address shown, or a row of buttons.",
+  "appliesTo": {
+    "sections": [
+      "links"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "links.grid"
+}

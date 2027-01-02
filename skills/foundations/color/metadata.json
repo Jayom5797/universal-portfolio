@@ -1,0 +1,24 @@
+{
+  "id": "foundation.color",
+  "name": "Color",
+  "category": "foundation",
+  "version": "1.0.0",
+  "description": "Contrast minimums and the limit on strong colour bands, enforced by code.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null
+}

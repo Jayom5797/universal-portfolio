@@ -1,0 +1,75 @@
+{
+  "themes": [
+    "editorial",
+    "minimal"
+  ],
+  "accents": [
+    "rose",
+    "violet",
+    "teal"
+  ],
+  "modes": [
+    "light"
+  ],
+  "tokens": {
+    "--pf-radius": "0.5rem",
+    "--pf-heading-weight": "400",
+    "--pf-h1-size": "4.6rem",
+    "--pf-space": "5.5rem",
+    "--pf-card-shadow": "0 18px 40px -26px rgba(0,0,0,.25)",
+    "--pf-card-border": "0"
+  },
+  "headingFont": "serif",
+  "density": "spacious",
+  "rhythm": "alternate",
+  "align": "center",
+  "cardSize": "medium",
+  "button": {
+    "style": "soft",
+    "shape": "pill"
+  },
+  "image": "soft",
+  "motion": "rise",
+  "layouts": {
+    "testimonials": [
+      "testimonials.stacked"
+    ],
+    "about": [
+      "about.lead"
+    ],
+    "gallery": [
+      "gallery.lead"
+    ],
+    "projects": [
+      "projects.featured"
+    ],
+    "skills": [
+      "skills.groups"
+    ],
+    "contact": [
+      "contact.split"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "equipment.table",
+      "links.list"
+    ],
+    "accents": [
+      "orange"
+    ],
+    "modes": [
+      "dark"
+    ],
+    "motion": [
+      "still",
+      "hover-glow"
+    ]
+  },
+  "keywords": [
+    "elegant",
+    "refined",
+    "graceful",
+    "soft"
+  ]
+}

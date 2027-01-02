@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { accentIds, assetRef, themeIds } from "@/lib/schema";
+import type { UsageRecord } from "@/lib/skills/token-budget";
 
 /**
  * The contract between Prism AI and Prism Builder. The model proposes operations; the browser applies
@@ -13,6 +14,7 @@ export const opNames = [
   "add_facet", // facetType, title?, data, position? (index) or afterFacetId?
   "update_facet", // facetId, title?, data? (merged), visible?
   "move_facet", // facetId, position (target index) or afterFacetId / beforeFacetId
+  "set_layout", // facetId, layout (a layout id of that facet's type)
   "remove_facet", // facetId (needs confirmation)
   "attach_asset", // facetId, field (path like "model" or "items.1.image"), assetKey
   "import_github", // username, facetId? (repos facet)
@@ -35,6 +37,8 @@ export const aiOp = z.object({
   profile: z.record(z.string(), z.unknown()).optional(),
   theme: z.object({ id: z.enum(themeIds).optional(), mode: z.enum(["light", "dark"]).optional(), accent: z.enum(accentIds).optional() }).optional(),
   presetId: z.string().max(40).optional(),
+  /** For set_layout: the id of one of the facet type's layouts, for example "projects.featured". */
+  layout: z.string().max(60).optional(),
   field: z.string().max(80).optional(),
   assetKey: z.string().max(300).optional(),
   username: z.string().max(40).optional(),
@@ -190,7 +194,7 @@ export type TurnRequest = z.infer<typeof turnRequest>;
 export type TurnEvent =
   | { type: "status"; text: string }
   | { type: "reply"; text: string }
-  | { type: "final"; result: TurnResult; invalid?: InvalidOp[]; model: string }
+  | { type: "final"; result: TurnResult; invalid?: InvalidOp[]; model: string; usage?: UsageRecord }
   | { type: "error"; message: string; retryable: boolean };
 
 /** Operations that wait for an explicit Confirm click before they run. */

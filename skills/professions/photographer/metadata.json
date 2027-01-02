@@ -1,0 +1,26 @@
+{
+  "id": "profession.photographer",
+  "name": "Photographer",
+  "category": "profession",
+  "version": "1.0.0",
+  "description": "A large gallery and a few stories first, in a dark and cinematic or monochrome design.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "photographer"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": null
+}

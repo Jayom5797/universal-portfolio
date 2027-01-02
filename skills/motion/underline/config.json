@@ -1,0 +1,7 @@
+{
+  "entrance": "none",
+  "stagger": false,
+  "hover": "default",
+  "links": "underline",
+  "duration": "fast"
+}

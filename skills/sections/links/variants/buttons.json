@@ -1,0 +1,21 @@
+{
+  "id": "links.buttons",
+  "name": "Buttons",
+  "summary": "Every link as a button in a wrapping row, with its description inside.",
+  "whenToUse": "Three to eight short links, such as profiles and projects.",
+  "renderer": {
+    "component": "links",
+    "config": {
+      "variant": "links.buttons"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "buttonShape"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

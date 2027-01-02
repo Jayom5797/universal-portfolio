@@ -1,0 +1,20 @@
+{
+  "id": "testimonials.grid",
+  "name": "Grid",
+  "summary": "Quotes in cards, two columns on a wide page.",
+  "whenToUse": "Default. Two to six quotes of similar length.",
+  "renderer": {
+    "component": "testimonials",
+    "config": {
+      "variant": "testimonials.grid"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

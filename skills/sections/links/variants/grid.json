@@ -1,0 +1,21 @@
+{
+  "id": "links.grid",
+  "name": "Grid",
+  "summary": "Each link as a card with its description.",
+  "whenToUse": "Default. Up to twelve links with descriptions.",
+  "renderer": {
+    "component": "links",
+    "config": {
+      "variant": "links.grid"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

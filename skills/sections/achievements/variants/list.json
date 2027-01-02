@@ -1,0 +1,20 @@
+{
+  "id": "achievements.list",
+  "name": "Rows",
+  "summary": "Compact rows with the kind as a tag at the end of each.",
+  "whenToUse": "Many credentials, or ones with short details, for a dense list.",
+  "renderer": {
+    "component": "achievements",
+    "config": {
+      "variant": "achievements.list"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

@@ -3,6 +3,7 @@ import { createBlock, parseDoc } from "@/lib/doc";
 import { hasItems } from "@/lib/ai/completeness";
 import { presetMap } from "@/lib/presets";
 import type { AssetRef, Block, PortfolioDoc } from "@/lib/schema";
+import { isLayoutOf, layoutChoices, restrictToLayout, withLayout } from "@/lib/skills/design-apply";
 import type { AiOp, OpOutcome } from "@/lib/ai/protocol";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -235,6 +236,16 @@ export function applyDocOp(doc: PortfolioDoc, op: AiOp, ctx: OpContext): ApplyRe
       else return fail(doc, op, "Say where to move it (a position or another facet).");
       rest.splice(at, 0, target);
       return commit(doc, { ...doc, blocks: rest }, op, op.summary || `Moved ${label(target)} to position ${at + 1}`);
+    }
+    case "set_layout": {
+      const target = resolveId(doc, ctx, op.facetId);
+      if (!target) return fail(doc, op, `No facet with id "${op.facetId ?? ""}".`);
+      // Only a layout registered for this kind of facet is accepted, so an invented or misspelled id changes nothing.
+      if (!isLayoutOf(target.type, op.layout)) return fail(doc, op, `"${String(op.layout ?? "").slice(0, 40)}" is not a layout of ${label(target)}.`);
+      const design = withLayout(target, op.layout);
+      const next = design ? { ...restrictToLayout(design, op.layout), variant: op.layout } : design;
+      const name = layoutChoices(target.type).find((c) => c.id === op.layout)?.name ?? op.layout;
+      return commit(doc, { ...doc, blocks: doc.blocks.map((b) => (b.id === target.id ? { ...b, design: next } : b)) }, op, op.summary || `Set the layout of ${label(target)} to ${name}`);
     }
     case "remove_facet": {
       const target = resolveId(doc, ctx, op.facetId);

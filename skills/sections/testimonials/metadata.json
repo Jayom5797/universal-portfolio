@@ -1,0 +1,28 @@
+{
+  "id": "section.testimonials",
+  "name": "Testimonials",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how quotes from other people are laid out: a card grid, a single stacked column, or one large lead quote over a grid.",
+  "appliesTo": {
+    "sections": [
+      "testimonials"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "testimonials.grid"
+}

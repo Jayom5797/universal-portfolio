@@ -76,7 +76,7 @@ export function PdfViewer({ url, fileName, allowDownload }: { url: string; fileN
 
   return (
     <div className="pf-card">
-      <div ref={box} className="relative max-h-[70vh] overflow-auto bg-white" aria-busy={rendering}>
+      <div ref={box} className="relative max-h-[70vh] overflow-auto bg-white" aria-busy={rendering} role="region" aria-label={`${fileName}, scrollable pages`} tabIndex={0}>
         {rendering && !error ? <p className="absolute left-3 top-3 rounded bg-neutral-900/80 px-2 py-1 text-xs text-white">Rendering page {page}…</p> : null}
         {error ? <p className="p-6 text-sm text-neutral-600">{error}</p> : <canvas ref={canvas} aria-label={`Preview of ${fileName}`} />}
         {!doc && !error ? <p className="p-6 text-sm text-neutral-500">Loading document…</p> : null}

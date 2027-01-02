@@ -1,0 +1,50 @@
+{
+  "presetIds": [
+    "research"
+  ],
+  "keywords": [
+    "researcher",
+    "research scientist",
+    "phd",
+    "postdoc",
+    "scientist"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "publications",
+    "projects",
+    "education",
+    "achievements",
+    "resources",
+    "contact"
+  ],
+  "priorities": [
+    "publications",
+    "projects",
+    "education"
+  ],
+  "layouts": {
+    "publications": "publications.by-year",
+    "projects": "projects.card-grid",
+    "education": "education.timeline",
+    "achievements": "achievements.grouped",
+    "about": "about.aside",
+    "resources": "resources.by-audience"
+  },
+  "directions": [
+    "academic",
+    "swiss",
+    "editorial"
+  ],
+  "cta": {
+    "label": "Contact me",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "publications": "projects"
+  }
+}

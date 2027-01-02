@@ -1,0 +1,7 @@
+{
+  "section": "hero",
+  "variantId": "hero.statement",
+  "overrides": {
+    "density": "balanced"
+  }
+}

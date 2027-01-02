@@ -46,6 +46,7 @@ npm run dev
 | `npm run typecheck` · `npm run lint` | TypeScript and ESLint |
 | `npm run samples` | Regenerates the demo files in `public/samples` (GLB, STL, PDFs, SVGs) |
 | `npm run dynamodb:setup` | Creates the `prism-*` DynamoDB tables in your AWS account. Reads `AWS_PROFILE` from `.env.local`; safe to run again |
+| `npm run skills:build` · `skills:check` · `skills:validate` · `skills:bench` | Build, verify, validate and measure the skill engine (see `skills/README.md`). `skills:check` fails when a generated file is out of date and runs before `npm run build` |
 | `./scripts/aws-teardown.ps1` | For the earlier Amplify deployment only. It does not know about the DynamoDB tables |
 
 The guest editor and the example pages work without any keys. Sign-up, sign-in, cloud drafts and publishing need AWS credentials that can use the `prism-*` DynamoDB tables (`AWS_PROFILE` in `.env.local`). Uploads also need the S3 bucket, and Prism AI needs Bedrock access.
@@ -162,9 +163,9 @@ Every example person and number is fictional and the page carries a demo banner.
 | Step | Mechanism |
 |---|---|
 | Sign up / sign in | Email and password, with no email step to confirm an account. Passwords are hashed with scrypt and stored in the `prism-users` table. A session is a random token in an HttpOnly cookie, stored only as its SHA-256 in `prism-sessions`. Sign-in attempts are rate limited per email and per address |
-| Password reset | `src/app/api/auth/forgot` Â· `src/app/api/auth/reset` Â· `src/lib/server/auth/reset.ts` Â· `src/lib/server/mail.ts` | "Forgot password?" on the sign-in page sends a link that works once for an hour. The link holds a random token after `#` (so it never reaches a server log), and only its SHA-256 is stored. The answer is the same whether or not the address has an account, requests are rate limited, and a reset signs the account out everywhere. Mail goes through Amazon SES (see Configuration). In development with no `MAIL_FROM`, the email is written to the git-ignored `.dev-mail-outbox.jsonl` and the server console |
-| First address | `src/lib/slug.ts` Â· `src/lib/server/data/portfolios.ts` Â· `src/components/editor/address-dialog.tsx` | A new portfolio gets an address made from the person's name, so nobody picks one before they have seen anything. The pencil next to `/p/<address>` in the editor changes it, the first publish asks to confirm it, and a published page moves with its address in one transaction |
-| Your details | `src/components/ai/your-details.tsx` Â· `src/lib/profile-links.ts` | The Prism AI start screen has a card for email, GitHub username and LinkedIn address. It saves straight to the profile with no model call, imports public GitHub repositories, and a GitHub import anywhere also adds the GitHub link to the profile |
+| Password reset | `src/app/api/auth/forgot` · `src/app/api/auth/reset` · `src/lib/server/auth/reset.ts` · `src/lib/server/mail.ts` | "Forgot password?" on the sign-in page sends a link that works once for an hour. The link holds a random token after `#` (so it never reaches a server log), and only its SHA-256 is stored. The answer is the same whether or not the address has an account, requests are rate limited, and a reset signs the account out everywhere. Mail goes through Amazon SES (see Configuration). In development with no `MAIL_FROM`, the email is written to the git-ignored `.dev-mail-outbox.jsonl` and the server console |
+| First address | `src/lib/slug.ts` · `src/lib/server/data/portfolios.ts` · `src/components/editor/address-dialog.tsx` | A new portfolio gets an address made from the person's name, so nobody picks one before they have seen anything. The pencil next to `/p/<address>` in the editor changes it, the first publish asks to confirm it, and a published page moves with its address in one transaction |
+| Your details | `src/components/ai/your-details.tsx` · `src/lib/profile-links.ts` | The Prism AI start screen has a card for email, GitHub username and LinkedIn address. It saves straight to the profile with no model call, imports public GitHub repositories, and a GitHub import anywhere also adds the GitHub link to the profile |
 | Drafts | `prism-portfolios`, keyed by owner id and portfolio id. Every route checks the session user before it reads or writes a row |
 | Publish | The validated draft is copied into the public snapshot kept with its address in `prism-slugs`. Anyone may read a snapshot, only the owner may change it |
 | Upload | Presigned S3 POST with fixed content type and size limit (25 MB models, 10 MB PDFs, 5 MB images), then a server check of the file signature; failures are deleted |
@@ -187,6 +188,7 @@ Every example person and number is fictional and the page carries a demo banner.
 | Confirmation and undo | `src/components/editor/builder.tsx` | Publishing, unpublishing, removing a facet and making email or location public wait for a Confirm click; each AI change set is one undo step |
 | History | `src/lib/server/data/conversations.ts` | One item per portfolio in `prism-ai-conversations`, keyed by owner id and portfolio id. Only the newest 60 messages are kept, trimmed to fit a DynamoDB item |
 | Regenerate | `src/lib/ai/section-skills.ts` · `src/lib/ai/regenerate.ts` · `src/lib/server/ai/regenerate.ts` · `src/components/editor/section-frame.tsx` | Each section of the editor preview sits in a rounded box with a Regenerate button. It opens a panel for your own details, a tone and a length, and Amazon Nova Pro rewords the section, writes a first version from your details, or adds new entries. One skill per section type defines the template and what may be written. A number, name, tool or praise word that is not in your portfolio or your details is refused, links and files are never written, and each change is one undo step |
+| Skill engine | `skills/` · `src/lib/skills/` · `src/lib/quality/` · `scripts/build-skills.mjs` | 80 validated skills (20 sections with 60 layouts, 15 design directions, 15 professions, 10 foundations, 10 motion presets, 10 quality skills) compiled into generated files, so a request loads only the skills it needs and a deployed server reads no skill file. A deterministic design director plans a whole portfolio in code; only a wish it cannot read makes one small AI request. Layouts are stored in the optional `design.variant`, directions in `theme.direction`; without them a portfolio looks exactly as before. Architecture, how to add a skill or a layout, token results and limits: `skills/README.md` |
 | Section design | `src/lib/design.ts` · `src/lib/ai/design-plan.ts` · `src/components/editor/design-controls.tsx` · `src/lib/server/ai/regenerate.ts` | Every section can carry an optional design: background (plain, soft tint, accent colour or contrast band), alignment, spacing, button style and shape, card size and one button to your own email or a profile link. Edit it by hand under Design in the facet editor, or tick Design in the Regenerate panel and Amazon Nova Pro picks from those fixed options. The model never writes colours or links. Code keeps at most two strong bands per page, none next to each other, never two soft tints in a row, and a button only where your profile has a target. Colours come from the theme, and a test checks the text contrast of every theme, mode, accent and background. Progress steps and a Cancel button show while it works. A portfolio with no design looks exactly as before |
 
 ![Prism AI building a teacher's portfolio from a résumé](docs/images/prism-ai.png)
@@ -330,6 +332,7 @@ Other planned work: video and audio embeds, custom domains, ORCID and Crossref i
 | 🔑 Secrets | `.env*` is git-ignored and holds a profile name, never keys. Passwords are stored only as scrypt hashes and session tokens only as SHA-256 hashes |
 | 🧪 Headers | CSP, HSTS, X-Frame-Options DENY, nosniff, referrer and permissions policies |
 | 🤖 Prism AI | Résumé text is treated as untrusted data and is never stored in the portfolio; answers are checked against what the user shared; per-user limits of 20 turns per 10 minutes and 150 per day (kept in server memory, so approximate across instances) |
+| AI routes (Phase 5) | Every AI route checks the request origin, the session, a size cap and the request schema. A person may have two AI requests running at once, and a provider call is cut off after 20 to 75 seconds depending on the route. Text from résumés, data files and imports is fenced and cannot close its own fence. Usage records hold counts and failure kinds, never text. Details in `skills/README.md` |
 | ⚠️ Known limitations | There is no email verification at sign-up, and password reset needs `MAIL_FROM` and `APP_URL` (an SES sender) before it works in production. Removed uploads are not deleted from S3 |
 
 ---
@@ -403,6 +406,7 @@ Node.js 22.12 or later, npm, AWS CLI v2 (for `aws configure`). Playwright with C
 <details>
 <summary><b>Configuration</b></summary>
 
+Copy `.env.example` to `.env.local`; it lists every variable with its default.
 ```bash
 AWS_PROFILE=prism-deploy
 AWS_REGION=us-east-1
@@ -420,7 +424,10 @@ BUCKET_REGION=us-east-1
 | `APP_URL` | Server only, needed for password reset in production | The public address of the site, for example `https://prism.example.com`. Reset links are built from it, never from the request's Host header |
 | `MAIL_REGION` | Server only, optional | SES region. Defaults to `AWS_REGION` |
 | `BEDROCK_REGION` | Server only, optional | Defaults to `AWS_REGION` |
-| `AI_MODEL_IDS` | Server only, optional | Comma-separated Amazon Nova model ids, first is tried first |
+| `AI_MODEL_IDS` | Server only, optional | Comma-separated Amazon Nova model ids for chat, first is tried first |
+| `AI_REGENERATE_MODEL_ID` | Server only, optional | Amazon Nova model for Regenerate and the whole-page design planner. Default `us.amazon.nova-pro-v1:0` |
+| `AI_SKILLS` | Server only, optional | `off` sends the complete chat prompt and skips layout skills in design requests |
+| `DEV_MAIL_OUTBOX` | Server only, development | File that password-reset emails are written to when nothing is sent |
 
 </details>
 
@@ -431,6 +438,16 @@ BUCKET_REGION=us-east-1
 2. Put the bucket name in `BUCKET_NAME` and its region in `BUCKET_REGION`: in `.env.local` while developing, in the host's environment variables when deployed.
 3. Run `npm run dynamodb:setup` to create the DynamoDB tables.
 
+</details>
+
+<details>
+<summary><b>Production build</b></summary>
+
+```bash
+npm run build    # checks the generated skill files, copies the PDF worker, builds with Turbopack
+npm start        # serves the build on port 3000
+```
+The build needs no network. The server needs the variables above and AWS access to DynamoDB, S3 and Bedrock; it reads nothing from `skills/` at run time. Published pages download about 200 KB of JavaScript (Next.js itself is most of it); the 3D viewer, PDF reader and chart load only on pages that have one.
 </details>
 
 <details>

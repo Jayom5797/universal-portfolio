@@ -1,0 +1,7 @@
+{
+  "section": "text",
+  "variantId": "text.callout",
+  "overrides": {
+    "background": "tint"
+  }
+}

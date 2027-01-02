@@ -1,0 +1,43 @@
+{
+  "section": "achievements",
+  "title": "Five fictional credentials of three kinds, some without issuer, date or link",
+  "data": {
+    "items": [
+      {
+        "title": "Cloud practitioner certification",
+        "kind": "certification",
+        "issuer": "Example Cloud",
+        "date": "2025",
+        "url": "https://example.com/verify/123"
+      },
+      {
+        "title": "First place, campus hackathon",
+        "kind": "award",
+        "issuer": "Example University",
+        "date": "2024",
+        "url": ""
+      },
+      {
+        "title": "Dean's list, two semesters",
+        "kind": "achievement",
+        "issuer": "",
+        "date": "",
+        "url": ""
+      },
+      {
+        "title": "Secure coding badge",
+        "kind": "certification",
+        "issuer": "Example Security",
+        "date": "2024",
+        "url": "https://example.com/badge/9"
+      },
+      {
+        "title": "Best project, first-year showcase",
+        "kind": "award",
+        "issuer": "Example Institute of Technology",
+        "date": "2023",
+        "url": ""
+      }
+    ]
+  }
+}

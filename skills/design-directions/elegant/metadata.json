@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.elegant",
+  "name": "Elegant",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Graceful and centred: light serif type, soft shadows, pill buttons and an unhurried rise.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "elegant"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

@@ -1,0 +1,20 @@
+{
+  "id": "achievements.grouped",
+  "name": "Grouped by kind",
+  "summary": "Separate lists for certifications, awards and achievements.",
+  "whenToUse": "Credentials of two or more kinds, four or more in total.",
+  "renderer": {
+    "component": "achievements",
+    "config": {
+      "variant": "achievements.grouped"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

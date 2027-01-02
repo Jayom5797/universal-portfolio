@@ -1,0 +1,7 @@
+{
+  "section": "about",
+  "title": "Three paragraphs of fictional text",
+  "data": {
+    "body": "I am a third-year computer science student who likes turning messy campus problems into small, dependable tools.\n\nLast year I built a lab booking app with the lab coordinators, who wrote the rules it enforces. I learned more from their feedback than from any course.\n\nOutside class I write short notes about what I learn and help first-year students with their first projects."
+  }
+}

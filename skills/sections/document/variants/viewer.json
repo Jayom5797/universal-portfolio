@@ -1,0 +1,18 @@
+{
+  "id": "document.viewer",
+  "name": "Viewer",
+  "summary": "The description above an embedded PDF viewer.",
+  "whenToUse": "Default. A PDF the visitor should read on the page, such as a drawing or a paper.",
+  "renderer": {
+    "component": "document",
+    "config": {
+      "variant": "document.viewer"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": []
+}

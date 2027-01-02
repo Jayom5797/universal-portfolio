@@ -1,0 +1,29 @@
+{
+  "id": "section.document",
+  "name": "Document",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a PDF is presented: an embedded viewer, a card with an open button, or a description beside the viewer.",
+  "appliesTo": {
+    "sections": [
+      "document"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": [
+      "data.file",
+      "data.description"
+    ]
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "document.viewer"
+}

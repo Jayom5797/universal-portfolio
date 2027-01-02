@@ -1,0 +1,42 @@
+{
+  "section": "skills",
+  "title": "Four groups, one without a name, one with a very long item",
+  "data": {
+    "groups": [
+      {
+        "name": "Languages",
+        "items": [
+          "Go",
+          "SQL",
+          "Python",
+          "TypeScript"
+        ]
+      },
+      {
+        "name": "Frameworks",
+        "items": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "FastAPI"
+        ]
+      },
+      {
+        "name": "Tools",
+        "items": [
+          "Git",
+          "Docker",
+          "Playwright",
+          "Postgres administration and query tuning for small teams"
+        ]
+      },
+      {
+        "name": "",
+        "items": [
+          "Technical writing",
+          "Code review"
+        ]
+      }
+    ]
+  }
+}

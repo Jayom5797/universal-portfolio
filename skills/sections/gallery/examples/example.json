@@ -1,0 +1,7 @@
+{
+  "section": "gallery",
+  "variantId": "gallery.masonry",
+  "overrides": {
+    "density": "balanced"
+  }
+}

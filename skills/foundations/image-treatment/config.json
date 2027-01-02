@@ -1,0 +1,34 @@
+{
+  "treatments": {
+    "natural": {
+      "filter": "none",
+      "radius": "inherit",
+      "frame": "none"
+    },
+    "sharp": {
+      "filter": "none",
+      "radius": "0",
+      "frame": "none"
+    },
+    "grayscale": {
+      "filter": "grayscale(1) contrast(1.05)",
+      "radius": "inherit",
+      "frame": "none"
+    },
+    "framed": {
+      "filter": "none",
+      "radius": "0",
+      "frame": "0 0 0 6px var(--pf-card), 0 0 0 7px var(--pf-border)"
+    },
+    "soft": {
+      "filter": "saturate(.92)",
+      "radius": "1rem",
+      "frame": "0 14px 30px -18px rgba(0,0,0,.35)"
+    },
+    "cinematic": {
+      "filter": "contrast(1.08) saturate(.9) brightness(.96)",
+      "radius": ".25rem",
+      "frame": "none"
+    }
+  }
+}

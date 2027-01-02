@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.corporate",
+  "name": "Corporate",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Clear and dependable: ruled sections, modest corners, solid buttons and steady structure.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "corporate"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

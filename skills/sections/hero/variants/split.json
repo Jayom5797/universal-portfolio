@@ -1,0 +1,23 @@
+{
+  "id": "hero.split",
+  "name": "Split",
+  "summary": "Name and headline on one side, bio and buttons on the other; a photo sits beside the text.",
+  "whenToUse": "Default. A longer bio or headline, or a profile with a photo.",
+  "renderer": {
+    "component": "hero",
+    "config": {
+      "variant": "hero.split"
+    }
+  },
+  "legacyLayout": "split",
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "buttonStyle",
+    "buttonShape"
+  ],
+  "requires": [
+    "profile.name"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "themes": [
+    "editorial",
+    "minimal"
+  ],
+  "accents": [
+    "rose",
+    "orange",
+    "slate"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "tokens": {
+    "--pf-h1-size": "5rem",
+    "--pf-h2-size": "2.3rem",
+    "--pf-heading-weight": "500",
+    "--pf-section-rule": "1px solid var(--pf-border)"
+  },
+  "headingFont": "serif",
+  "density": "balanced",
+  "rhythm": "alternate",
+  "align": "left",
+  "cardSize": "large",
+  "button": {
+    "style": "outline",
+    "shape": "square"
+  },
+  "image": "framed",
+  "motion": "rise",
+  "layouts": {
+    "about": [
+      "about.lead",
+      "about.aside"
+    ],
+    "projects": [
+      "projects.alternating"
+    ],
+    "gallery": [
+      "gallery.lead"
+    ],
+    "testimonials": [
+      "testimonials.lead"
+    ],
+    "experience": [
+      "experience.rows"
+    ],
+    "caseStudy": [
+      "case-study.narrative"
+    ],
+    "publications": [
+      "publications.by-year"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "links.buttons"
+    ],
+    "accents": [],
+    "modes": [],
+    "motion": [
+      "scale"
+    ]
+  },
+  "keywords": [
+    "editorial",
+    "magazine",
+    "story",
+    "storytelling"
+  ]
+}

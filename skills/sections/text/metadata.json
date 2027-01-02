@@ -1,0 +1,28 @@
+{
+  "id": "section.text",
+  "name": "Text",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a free text section is laid out: plain prose, flowing columns, or a callout panel.",
+  "appliesTo": {
+    "sections": [
+      "text"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.body"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "text.prose"
+}

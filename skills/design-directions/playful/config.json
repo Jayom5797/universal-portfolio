@@ -1,0 +1,75 @@
+{
+  "themes": [
+    "showcase",
+    "minimal"
+  ],
+  "accents": [
+    "orange",
+    "rose",
+    "teal",
+    "violet"
+  ],
+  "modes": [
+    "light"
+  ],
+  "tokens": {
+    "--pf-radius": "1.75rem",
+    "--pf-heading-weight": "800",
+    "--pf-card-shadow": "0 10px 0 -6px color-mix(in srgb, var(--pf-accent) 35%, transparent)",
+    "--pf-card-border": "2px solid var(--pf-border)"
+  },
+  "headingFont": "display",
+  "density": "balanced",
+  "rhythm": "punctuated",
+  "align": "center",
+  "cardSize": "large",
+  "button": {
+    "style": "solid",
+    "shape": "pill"
+  },
+  "image": "soft",
+  "motion": "stagger",
+  "layouts": {
+    "links": [
+      "links.buttons"
+    ],
+    "skills": [
+      "skills.cards"
+    ],
+    "projects": [
+      "projects.card-grid"
+    ],
+    "gallery": [
+      "gallery.masonry"
+    ],
+    "achievements": [
+      "achievements.cards"
+    ],
+    "testimonials": [
+      "testimonials.grid"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "equipment.table",
+      "publications.by-year"
+    ],
+    "accents": [
+      "slate"
+    ],
+    "modes": [
+      "dark"
+    ],
+    "motion": [
+      "still",
+      "cinematic"
+    ]
+  },
+  "keywords": [
+    "playful",
+    "fun",
+    "friendly",
+    "colourful",
+    "colorful"
+  ]
+}

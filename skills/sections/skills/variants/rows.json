@@ -1,0 +1,20 @@
+{
+  "id": "skills.rows",
+  "name": "Rows",
+  "summary": "One row per group: the group name on the left, its skills beside it.",
+  "whenToUse": "Three or more named groups with several skills each, for a tidy, scannable list.",
+  "renderer": {
+    "component": "skills",
+    "config": {
+      "variant": "skills.rows"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.groups"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "contact.split",
+  "name": "Split with details",
+  "summary": "The message on one side and a card listing email, location and links on the other.",
+  "whenToUse": "Three or more ways to reach the person (email, location, several links), or a longer message.",
+  "renderer": { "component": "contact", "config": { "variant": "contact.split" } },
+  "defaults": {},
+  "allowedOverrides": ["density", "background", "buttonStyle", "buttonShape"],
+  "requires": []
+}

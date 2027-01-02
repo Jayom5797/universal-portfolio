@@ -1,0 +1,5 @@
+{
+  "section": "contact",
+  "variantId": "contact.split",
+  "overrides": { "buttonShape": "pill" }
+}

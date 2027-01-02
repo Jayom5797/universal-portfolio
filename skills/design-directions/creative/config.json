@@ -1,0 +1,71 @@
+{
+  "themes": [
+    "showcase",
+    "editorial"
+  ],
+  "accents": [
+    "rose",
+    "violet",
+    "orange"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "tokens": {
+    "--pf-radius": "1.75rem",
+    "--pf-h1-size": "6rem",
+    "--pf-heading-weight": "800",
+    "--pf-heading-tracking": "-0.05em",
+    "--pf-space": "5.5rem"
+  },
+  "headingFont": "display",
+  "density": "spacious",
+  "rhythm": "punctuated",
+  "align": "left",
+  "cardSize": "large",
+  "button": {
+    "style": "solid",
+    "shape": "pill"
+  },
+  "image": "soft",
+  "motion": "rise",
+  "layouts": {
+    "hero": [
+      "hero.statement"
+    ],
+    "projects": [
+      "projects.alternating"
+    ],
+    "gallery": [
+      "gallery.masonry"
+    ],
+    "links": [
+      "links.buttons"
+    ],
+    "about": [
+      "about.lead"
+    ],
+    "testimonials": [
+      "testimonials.lead"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "equipment.table"
+    ],
+    "accents": [
+      "slate"
+    ],
+    "modes": [],
+    "motion": [
+      "still"
+    ]
+  },
+  "keywords": [
+    "creative",
+    "artistic",
+    "expressive",
+    "bold"
+  ]
+}

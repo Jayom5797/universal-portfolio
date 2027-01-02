@@ -1,0 +1,26 @@
+{
+  "id": "profession.consultant",
+  "name": "Consultant",
+  "category": "profession",
+  "version": "1.0.0",
+  "description": "Engagements, voices of clients and credentials first, in a corporate design.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "consultant"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": null
+}

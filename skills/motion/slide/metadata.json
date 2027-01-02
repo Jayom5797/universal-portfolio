@@ -1,0 +1,26 @@
+{
+  "id": "motion.slide",
+  "name": "Slide",
+  "category": "motion",
+  "version": "1.0.0",
+  "description": "Sections slide in from the side while fading, once.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.motion-safety"
+  ],
+  "fallbackVariant": null
+}

@@ -1,0 +1,5 @@
+{
+  "section": "projects",
+  "variantId": "projects.featured",
+  "overrides": { "density": "balanced", "cardSize": "medium" }
+}

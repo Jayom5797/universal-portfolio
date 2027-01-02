@@ -1,0 +1,20 @@
+{
+  "id": "about.aside",
+  "name": "Heading aside",
+  "summary": "The heading in a narrow column on the left, the text in a wider column beside it.",
+  "whenToUse": "Two or more paragraphs in a calm, editorial style. Needs a wide page to show.",
+  "renderer": {
+    "component": "about",
+    "config": {
+      "variant": "about.aside"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.body"
+  ]
+}

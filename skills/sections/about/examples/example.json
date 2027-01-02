@@ -1,0 +1,7 @@
+{
+  "section": "about",
+  "variantId": "about.lead",
+  "overrides": {
+    "density": "spacious"
+  }
+}

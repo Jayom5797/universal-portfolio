@@ -1,0 +1,7 @@
+{
+  "section": "links",
+  "variantId": "links.buttons",
+  "overrides": {
+    "buttonShape": "pill"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "section": "repos",
+  "variantId": "repos.by-language",
+  "overrides": {
+    "density": "balanced"
+  }
+}

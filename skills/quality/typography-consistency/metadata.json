@@ -1,0 +1,32 @@
+{
+  "id": "quality.typography-consistency",
+  "name": "Typography consistency",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks the number of font families and the size range of headings.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "font-system",
+      "kind": "code",
+      "ref": "checkTypography",
+      "says": "The page uses at most three font families and its heading sizes are within the allowed range."
+    }
+  ]
+}

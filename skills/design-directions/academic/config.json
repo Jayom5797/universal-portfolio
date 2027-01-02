@@ -1,0 +1,75 @@
+{
+  "themes": [
+    "editorial",
+    "minimal"
+  ],
+  "accents": [
+    "blue",
+    "slate",
+    "violet"
+  ],
+  "modes": [
+    "light"
+  ],
+  "tokens": {
+    "--pf-h1-size": "3.6rem",
+    "--pf-h2-size": "1.7rem",
+    "--pf-heading-weight": "600",
+    "--pf-card-shadow": "none",
+    "--pf-section-rule": "1px solid var(--pf-border)"
+  },
+  "headingFont": "serif",
+  "density": "balanced",
+  "rhythm": "flat",
+  "align": "left",
+  "cardSize": "medium",
+  "button": {
+    "style": "outline",
+    "shape": "rounded"
+  },
+  "image": "natural",
+  "motion": "fade",
+  "layouts": {
+    "publications": [
+      "publications.by-year"
+    ],
+    "education": [
+      "education.timeline"
+    ],
+    "resources": [
+      "resources.by-audience"
+    ],
+    "experience": [
+      "experience.timeline"
+    ],
+    "achievements": [
+      "achievements.grouped"
+    ],
+    "about": [
+      "about.prose"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "links.buttons",
+      "skills.cards"
+    ],
+    "accents": [
+      "orange"
+    ],
+    "modes": [
+      "dark"
+    ],
+    "motion": [
+      "scale",
+      "stagger",
+      "cinematic"
+    ]
+  },
+  "keywords": [
+    "academic",
+    "scholarly",
+    "scientific",
+    "citation"
+  ]
+}

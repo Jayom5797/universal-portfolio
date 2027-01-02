@@ -1,0 +1,49 @@
+{
+  "section": "chart",
+  "title": "Three fictional numbers and a bar chart",
+  "data": {
+    "kpis": [
+      {
+        "label": "Double bookings",
+        "value": "0",
+        "note": "Since launch"
+      },
+      {
+        "label": "Active users",
+        "value": "300",
+        "note": "Students and staff"
+      },
+      {
+        "label": "Labs",
+        "value": "4",
+        "note": ""
+      }
+    ],
+    "chartType": "bar",
+    "chartTitle": "Bookings per week",
+    "unit": "bookings",
+    "points": [
+      {
+        "label": "W1",
+        "value": 42
+      },
+      {
+        "label": "W2",
+        "value": 58
+      },
+      {
+        "label": "W3",
+        "value": 61
+      },
+      {
+        "label": "W4",
+        "value": 75
+      },
+      {
+        "label": "W5",
+        "value": 70
+      }
+    ],
+    "source": "Booking system export, spring semester"
+  }
+}

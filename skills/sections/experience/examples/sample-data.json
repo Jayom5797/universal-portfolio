@@ -1,0 +1,36 @@
+{
+  "section": "experience",
+  "title": "Four fictional roles, one without an organisation, one current, one without a summary",
+  "data": {
+    "items": [
+      {
+        "role": "Web development intern",
+        "org": "Example Labs",
+        "start": "May 2025",
+        "end": "Aug 2025",
+        "summary": "Built an internal dashboard for the support team and wrote the tests for its API.\n\nPaired with two engineers on code review."
+      },
+      {
+        "role": "Teaching assistant, databases",
+        "org": "Example University",
+        "start": "Jan 2025",
+        "end": "",
+        "summary": "Run weekly lab sessions for 40 students and mark the SQL assignments."
+      },
+      {
+        "role": "Open source contributor",
+        "org": "",
+        "start": "2024",
+        "end": "2025",
+        "summary": "Fixed documentation and small bugs in two tools I use."
+      },
+      {
+        "role": "Campus IT volunteer",
+        "org": "Example University",
+        "start": "2023",
+        "end": "2024",
+        "summary": ""
+      }
+    ]
+  }
+}

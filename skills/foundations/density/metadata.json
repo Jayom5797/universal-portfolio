@@ -1,0 +1,24 @@
+{
+  "id": "foundation.density",
+  "name": "Density",
+  "category": "foundation",
+  "version": "1.0.0",
+  "description": "How compact, balanced or spacious maps onto section spacing and card size.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null
+}

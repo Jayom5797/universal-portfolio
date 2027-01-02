@@ -1,0 +1,21 @@
+{
+  "id": "resources.grid",
+  "name": "Grid",
+  "summary": "Each resource as a card with its audience tag, description and links.",
+  "whenToUse": "Default. Up to twelve resources.",
+  "renderer": {
+    "component": "resources",
+    "config": {
+      "variant": "resources.grid"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

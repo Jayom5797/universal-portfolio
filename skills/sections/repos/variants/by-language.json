@@ -1,0 +1,20 @@
+{
+  "id": "repos.by-language",
+  "name": "By language",
+  "summary": "Repositories listed under the language they are written in.",
+  "whenToUse": "Six or more repositories in two or more languages.",
+  "renderer": {
+    "component": "repos",
+    "config": {
+      "variant": "repos.by-language"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "section.education",
+  "name": "Education",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how education is laid out: a simple list, one card per entry, or a vertical timeline.",
+  "appliesTo": {
+    "sections": [
+      "education"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "education.list"
+}

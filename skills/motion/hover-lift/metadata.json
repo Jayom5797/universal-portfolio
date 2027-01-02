@@ -1,0 +1,26 @@
+{
+  "id": "motion.hover-lift",
+  "name": "Hover lift",
+  "category": "motion",
+  "version": "1.0.0",
+  "description": "Cards and buttons rise slightly when pointed at, with no entrance animation.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.motion-safety"
+  ],
+  "fallbackVariant": null
+}

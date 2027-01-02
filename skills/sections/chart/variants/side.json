@@ -1,0 +1,20 @@
+{
+  "id": "chart.side",
+  "name": "Chart and column",
+  "summary": "The chart on the left and the key numbers stacked in a column on the right.",
+  "whenToUse": "Two to four key numbers with notes, on a wide page.",
+  "renderer": {
+    "component": "chart",
+    "config": {
+      "variant": "chart.side"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.points"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "section.resources",
+  "name": "Resources",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how shared resources are laid out: a card grid, compact rows, or groups by audience.",
+  "appliesTo": {
+    "sections": [
+      "resources"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "resources.grid"
+}

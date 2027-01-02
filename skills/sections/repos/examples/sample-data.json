@@ -1,0 +1,52 @@
+{
+  "section": "repos",
+  "title": "Six fictional repositories in three languages and one without a language",
+  "data": {
+    "username": "example",
+    "importedAt": "2025-03-01T10:00:00.000Z",
+    "items": [
+      {
+        "name": "lab-booking",
+        "description": "Booking rules as data, with a small web front end.",
+        "language": "TypeScript",
+        "stars": 42,
+        "url": "https://github.com/example/lab-booking"
+      },
+      {
+        "name": "mess-feedback",
+        "description": "Students rate hostel meals; a weekly digest goes to the committee.",
+        "language": "Go",
+        "stars": 7,
+        "url": "https://github.com/example/mess-feedback"
+      },
+      {
+        "name": "notes-cli",
+        "description": "",
+        "language": "Go",
+        "stars": 0,
+        "url": "https://github.com/example/notes-cli"
+      },
+      {
+        "name": "weather-station",
+        "description": "Reads a sensor kit over serial and charts the last week.",
+        "language": "Python",
+        "stars": 3,
+        "url": "https://github.com/example/weather-station"
+      },
+      {
+        "name": "dotfiles",
+        "description": "My editor and shell setup.",
+        "language": "",
+        "stars": 1,
+        "url": "https://github.com/example/dotfiles"
+      },
+      {
+        "name": "design-system-migration",
+        "description": "Scripts I used to move a stylesheet to shared components one section at a time.",
+        "language": "TypeScript",
+        "stars": 12,
+        "url": "https://github.com/example/design-system-migration"
+      }
+    ]
+  }
+}

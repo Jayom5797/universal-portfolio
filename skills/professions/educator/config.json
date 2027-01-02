@@ -1,0 +1,52 @@
+{
+  "presetIds": [
+    "teaching"
+  ],
+  "keywords": [
+    "educator",
+    "teacher",
+    "lecturer",
+    "tutor",
+    "professor",
+    "instructor"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "skills",
+    "resources",
+    "document",
+    "experience",
+    "education",
+    "testimonials",
+    "contact"
+  ],
+  "priorities": [
+    "resources",
+    "document",
+    "testimonials"
+  ],
+  "layouts": {
+    "resources": "resources.by-audience",
+    "skills": "skills.groups",
+    "document": "document.viewer",
+    "testimonials": "testimonials.grid",
+    "experience": "experience.timeline"
+  },
+  "directions": [
+    "academic",
+    "playful",
+    "elegant",
+    "minimal"
+  ],
+  "cta": {
+    "label": "Get in touch",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "resources": "document"
+  }
+}

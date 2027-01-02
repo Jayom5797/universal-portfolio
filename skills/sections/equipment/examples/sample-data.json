@@ -1,0 +1,60 @@
+{
+  "section": "equipment",
+  "title": "An intro and six fictional machines, three with images",
+  "data": {
+    "intro": "The machines I am trained on and the tolerances I have worked to.",
+    "items": [
+      {
+        "name": "3-axis CNC mill",
+        "spec": "600 x 400 x 350 mm travel",
+        "notes": "Aluminium and mild steel fixtures.",
+        "image": {
+          "key": "samples/cad-bracket.svg",
+          "name": "cad-bracket.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        }
+      },
+      {
+        "name": "CNC lathe",
+        "spec": "200 mm swing",
+        "notes": "",
+        "image": null
+      },
+      {
+        "name": "FDM 3D printer",
+        "spec": "0.2 mm layers",
+        "notes": "PETG and nylon prototypes, print-in-place hinges.",
+        "image": {
+          "key": "samples/cad-fixture.svg",
+          "name": "cad-fixture.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        }
+      },
+      {
+        "name": "Surface grinder",
+        "spec": "+/- 0.005 mm",
+        "notes": "",
+        "image": null
+      },
+      {
+        "name": "Coordinate measuring machine",
+        "spec": "",
+        "notes": "Inspection reports for small batches.",
+        "image": {
+          "key": "samples/cad-section.svg",
+          "name": "cad-section.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        }
+      },
+      {
+        "name": "Laser cutter",
+        "spec": "80 W CO2",
+        "notes": "",
+        "image": null
+      }
+    ]
+  }
+}

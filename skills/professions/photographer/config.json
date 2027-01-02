@@ -1,0 +1,44 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "photographer",
+    "photography",
+    "photojournalist",
+    "videographer"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "gallery",
+    "projects",
+    "testimonials",
+    "contact"
+  ],
+  "priorities": [
+    "gallery",
+    "projects"
+  ],
+  "layouts": {
+    "gallery": "gallery.lead",
+    "projects": "projects.alternating",
+    "testimonials": "testimonials.stacked",
+    "about": "about.aside",
+    "contact": "contact.split"
+  },
+  "directions": [
+    "cinematic",
+    "monochrome",
+    "editorial",
+    "elegant"
+  ],
+  "cta": {
+    "label": "Work with me",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "projects": "gallery"
+  }
+}

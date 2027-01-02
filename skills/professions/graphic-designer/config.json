@@ -1,0 +1,48 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "graphic designer",
+    "brand designer",
+    "visual designer",
+    "illustrator",
+    "art director"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "gallery",
+    "projects",
+    "caseStudy",
+    "skills",
+    "testimonials",
+    "contact"
+  ],
+  "priorities": [
+    "gallery",
+    "projects",
+    "caseStudy"
+  ],
+  "layouts": {
+    "gallery": "gallery.masonry",
+    "projects": "projects.featured",
+    "caseStudy": "case-study.split",
+    "testimonials": "testimonials.stacked",
+    "skills": "skills.cards"
+  },
+  "directions": [
+    "creative",
+    "brutalist",
+    "swiss",
+    "playful"
+  ],
+  "cta": {
+    "label": "Say hello",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "gallery": "projects"
+  }
+}

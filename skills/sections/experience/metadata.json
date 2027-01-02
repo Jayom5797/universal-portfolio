@@ -1,0 +1,28 @@
+{
+  "id": "section.experience",
+  "name": "Experience",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how work experience is laid out: a vertical timeline, dated rows, or one card per role.",
+  "appliesTo": {
+    "sections": [
+      "experience"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "experience.timeline"
+}

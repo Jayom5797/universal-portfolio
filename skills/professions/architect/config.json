@@ -1,0 +1,51 @@
+{
+  "presetIds": [
+    "architecture"
+  ],
+  "keywords": [
+    "architect",
+    "architecture",
+    "urban designer",
+    "landscape architect",
+    "interior designer"
+  ],
+  "sections": [
+    "hero",
+    "caseStudy",
+    "gallery",
+    "model3d",
+    "document",
+    "education",
+    "experience",
+    "contact"
+  ],
+  "priorities": [
+    "caseStudy",
+    "gallery",
+    "model3d"
+  ],
+  "layouts": {
+    "caseStudy": "case-study.narrative",
+    "gallery": "gallery.lead",
+    "model3d": "model3d.stacked",
+    "document": "document.card",
+    "education": "education.list"
+  },
+  "directions": [
+    "luxury",
+    "monochrome",
+    "swiss",
+    "editorial"
+  ],
+  "cta": {
+    "label": "Enquire",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "model3d": "gallery",
+    "caseStudy": "gallery"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "links.list",
+  "name": "Rows",
+  "summary": "One row per link with the description and the address in small type.",
+  "whenToUse": "Links whose destination a visitor wants to see, such as articles, talks and repositories.",
+  "renderer": {
+    "component": "links",
+    "config": {
+      "variant": "links.list"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

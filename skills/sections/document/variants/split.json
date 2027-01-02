@@ -1,0 +1,18 @@
+{
+  "id": "document.split",
+  "name": "Split",
+  "summary": "The description in a narrow column beside the viewer.",
+  "whenToUse": "A PDF with a description of a paragraph or more, on a wide page.",
+  "renderer": {
+    "component": "document",
+    "config": {
+      "variant": "document.split"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": []
+}

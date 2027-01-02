@@ -1,0 +1,23 @@
+{
+  "id": "hero.centered",
+  "name": "Centered",
+  "summary": "Everything centred; the photo is a small circle above the name.",
+  "whenToUse": "A short or missing bio, a strong one-line headline, or one main link.",
+  "renderer": {
+    "component": "hero",
+    "config": {
+      "variant": "hero.centered"
+    }
+  },
+  "legacyLayout": "center",
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "buttonStyle",
+    "buttonShape"
+  ],
+  "requires": [
+    "profile.name"
+  ]
+}

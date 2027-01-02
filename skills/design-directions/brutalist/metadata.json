@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.brutalist",
+  "name": "Brutalist",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Raw and stark: thick black borders, hard offset shadows, uppercase headings and no motion.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "brutalist"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

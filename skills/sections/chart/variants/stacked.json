@@ -1,0 +1,20 @@
+{
+  "id": "chart.stacked",
+  "name": "Stacked",
+  "summary": "The key numbers in cards above the chart.",
+  "whenToUse": "Default. Up to four key numbers and a chart.",
+  "renderer": {
+    "component": "chart",
+    "config": {
+      "variant": "chart.stacked"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.points"
+  ]
+}

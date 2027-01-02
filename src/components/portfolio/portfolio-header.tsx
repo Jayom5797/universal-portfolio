@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { PageNav } from "@/lib/nav";
 
@@ -20,17 +20,43 @@ function initials(name: string): string {
  * The bar at the top of a portfolio: the person's name, links to their sections, and one button. It sticks to the top
  * while the page scrolls and marks the section being read. On a wide portfolio the links sit in the bar. On a narrow
  * one (a phone, or the editor's phone preview) they move into a menu that opens under the bar. The switch follows the
- * width of the portfolio itself (container queries), not the browser window.
+ * width of the portfolio itself (container queries), not the browser window. A portfolio with many sections can still have
+ * more links than the bar holds at a width that is "wide": the bar then measures itself and switches to the menu, so the button
+ * never leaves the screen.
  */
 export function PortfolioHeader({ name, nav }: { name: string; nav: PageNav }) {
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLElement>(null);
+  const [compact, setCompact] = useState(false);
+  const needed = useRef(0);
   const button = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const ids = nav.items.map((i) => i.id).join("|");
   const hasMenu = nav.items.length > 1;
 
+  // Where the links do not fit in the bar, use the menu. `needed` remembers how wide the bar must be for them to fit again.
+  useLayoutEffect(() => {
+    const row = bar.current?.querySelector<HTMLElement>(".pf-header-in");
+    if (!row || !hasMenu) return;
+    const check = () => {
+      if (!compact) {
+        const nav = row.querySelector<HTMLElement>(".pf-nav");
+        // The links are right-aligned, so too many of them spill out to the left, where scrollWidth cannot see. Measure their span instead.
+        const first = nav?.firstElementChild?.getBoundingClientRect();
+        const last = nav?.lastElementChild?.getBoundingClientRect();
+        if (nav && first && last && getComputedStyle(nav).display !== "none" && last.right - first.left > nav.clientWidth + 1) {
+          needed.current = row.clientWidth + (last.right - first.left - nav.clientWidth);
+          setCompact(true);
+        }
+      } else if (row.clientWidth >= needed.current + 4) setCompact(false);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(row);
+    document.fonts?.ready.then(check).catch(() => {});
+    return () => observer.disconnect();
+  }, [compact, hasMenu, ids]);
   useEffect(() => {
     // The top section is watched too: while it is the one in view, no link is marked.
     const els = [nav.topId, ...ids.split("|")].filter((id): id is string => !!id).map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
@@ -79,11 +105,13 @@ export function PortfolioHeader({ name, nav }: { name: string; nav: PageNav }) {
   const ctaClick = nav.cta?.internal ? go(nav.cta.href.slice(1)) : () => setOpen(false);
 
   return (
-    <header className="pf-header" ref={bar} data-menu={hasMenu ? "" : undefined}>
+    <header className="pf-header" ref={bar} data-menu={hasMenu ? "" : undefined} data-compact={compact ? "" : undefined}>
       <div className="pf-container pf-header-in">
-        <a href={nav.topId ? `#${nav.topId}` : "#"} className="pf-brand" onClick={(e) => { e.preventDefault(); setOpen(false); scrollToSection(nav.topId); }} aria-label={`${name || "Portfolio"}, back to the top`}>
+        <a href={nav.topId ? `#${nav.topId}` : "#"} className="pf-brand" onClick={(e) => { e.preventDefault(); setOpen(false); scrollToSection(nav.topId); }}>
           <span className="pf-brand-mark" aria-hidden="true">{initials(name)}</span>
           <span className="pf-brand-name">{name || "Your name"}</span>
+            {/* Spoken after the name. The link has no aria-label of its own, so its name always starts with the text people see. */}
+            <span className="sr-only">, back to the top</span>
         </a>
         {hasMenu ? (
           <nav className="pf-nav" aria-label="Sections">

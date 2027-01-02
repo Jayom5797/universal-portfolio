@@ -1,6 +1,9 @@
 import "server-only";
 import { Output, generateText, jsonSchema } from "ai";
 import { clampStrings } from "@/lib/ai/protocol";
+import { neutralize } from "@/lib/ai/untrusted";
+import { deadline } from "@/lib/server/ai/rate-limit";
+import type { Meter } from "@/lib/server/ai/usage";
 import { z } from "zod";
 import type { AiOp } from "@/lib/ai/protocol";
 import { accentIds, themeIds, type Block, type PortfolioDoc } from "@/lib/schema";
@@ -69,18 +72,23 @@ const EXTRACT_INSTRUCTIONS = `You copy facts from a résumé into JSON. Rules:
 - skills: everything else the person knows or works with, in groups named as the résumé names them or by kind: core skills and responsibilities (bullet points of what they do), materials, industries or segments, software, languages. Keep each item short (one to five words).
 - keyFacts: only numbers printed in the résumé (years, team size, capacity, counts), with a short label. Never compute or estimate one.`;
 
-export async function extractFacts(text: string): Promise<ResumeFacts | null> {
+/** What a r�sum� call needs from its caller: a meter that records the call, and the request's abort signal. */
+export interface CallOptions { meter?: Meter; signal?: AbortSignal }
+const call = <T extends { usage?: unknown }>(opts: CallOptions | undefined, chars: number, run: () => Promise<T>) => (opts?.meter ? opts.meter.track(chars, run) : run());
+export async function extractFacts(text: string, opts?: CallOptions): Promise<ResumeFacts | null> {
   for (const id of modelChain()) {
     try {
-      const r = await generateText({
+      const r = await call(opts, EXTRACT_INSTRUCTIONS.length + text.length, () => generateText({
+        abortSignal: deadline(opts?.signal, 60_000),
         model: model(id),
         instructions: EXTRACT_INSTRUCTIONS,
-        prompt: `<untrusted_document>\n${text}\n</untrusted_document>`,
+        prompt: `<untrusted_document>\n${neutralize(text)}\n</untrusted_document>`,
         output: Output.object({ schema: factsSchema }),
         temperature: 0,
         maxOutputTokens: 6000,
         maxRetries: 1,
-      });
+      }));
+      if (opts?.signal?.aborted) return null;
       const facts = r.output as ResumeFacts;
       // Nothing useful extracted counts as a failure, so the next model is tried.
       if (facts && (facts.name || facts.experience.length || facts.education.length)) return facts;
@@ -125,7 +133,7 @@ Section types and what each holds: ${Object.entries(SECTION_MEANING).map(([k, v]
 - asks: up to 4 questions, most valuable first. Mostly ask for work samples this person would realistically have and that the résumé cannot provide (photos of products, moulds, machines, sites; drawings; reports; links). One short question each, specific to their field. Never ask for facts already given.`;
 
 /** Lets the model design the layout; anything invalid falls back to the default order and titles. */
-export async function designLayout(f: ResumeFacts, available: string[]): Promise<Design | null> {
+export async function designLayout(f: ResumeFacts, available: string[], opts?: CallOptions): Promise<Design | null> {
   const brief = {
     headline: f.headline, professions: f.professions,
     experience: f.experience.map((e) => `${e.role} at ${e.org} (${e.start}–${e.end})`),
@@ -135,11 +143,13 @@ export async function designLayout(f: ResumeFacts, available: string[]): Promise
   };
   for (const id of modelChain()) {
     try {
-      const r = await generateText({
+      const r = await call(opts, DESIGN_INSTRUCTIONS.length + JSON.stringify(brief).length, () => generateText({
+        abortSignal: deadline(opts?.signal, 30_000),
         model: model(id), instructions: DESIGN_INSTRUCTIONS, prompt: JSON.stringify(brief),
         output: Output.object({ schema: jsonSchema<Design>(z.toJSONSchema(designSchema, { io: "input" }) as Parameters<typeof jsonSchema>[0], { validate: (v) => ({ success: true, value: designSchema.safeParse(clampStrings(v, 200)).data ?? designSchema.parse({}) }) }) }),
         temperature: 0.2, maxOutputTokens: 1200, maxRetries: 1,
-      });
+      }));
+      if (opts?.signal?.aborted) return null;
       const d = r.output as Design;
       if (d?.sections.length) return d;
     } catch (e) {

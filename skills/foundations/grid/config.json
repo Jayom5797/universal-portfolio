@@ -1,0 +1,18 @@
+{
+  "cardMinRem": {
+    "small": 13,
+    "medium": 17,
+    "large": 26
+  },
+  "maxColumns": 4,
+  "containerBreakpointsRem": [
+    32,
+    36,
+    40,
+    42,
+    48,
+    52,
+    56,
+    64
+  ]
+}

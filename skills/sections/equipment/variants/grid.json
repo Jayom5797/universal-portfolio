@@ -1,0 +1,21 @@
+{
+  "id": "equipment.grid",
+  "name": "Grid",
+  "summary": "Picture cards with the name, specification and notes.",
+  "whenToUse": "Default. Machines with photos, two to twelve of them.",
+  "renderer": {
+    "component": "equipment",
+    "config": {
+      "variant": "equipment.grid"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

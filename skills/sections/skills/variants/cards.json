@@ -1,0 +1,21 @@
+{
+  "id": "skills.cards",
+  "name": "Cards",
+  "summary": "Each group in its own card.",
+  "whenToUse": "Two to six groups that each deserve a visual box, such as tools, languages and methods.",
+  "renderer": {
+    "component": "skills",
+    "config": {
+      "variant": "skills.cards"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.groups"
+  ]
+}

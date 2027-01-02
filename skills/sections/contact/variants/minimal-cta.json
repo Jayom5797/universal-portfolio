@@ -1,0 +1,10 @@
+{
+  "id": "contact.minimal-cta",
+  "name": "Minimal call to action",
+  "summary": "A short message with the email and profile links as buttons underneath.",
+  "whenToUse": "Default. A short message with one or two ways to reach the person.",
+  "renderer": { "component": "contact", "config": { "variant": "contact.minimal-cta" } },
+  "defaults": {},
+  "allowedOverrides": ["density", "background", "buttonStyle", "buttonShape"],
+  "requires": []
+}

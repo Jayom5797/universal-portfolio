@@ -189,8 +189,10 @@
   container-type: inline-size;
 }
 .pf a { color: inherit; }
-.pf-container { max-width: var(--pf-width); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+/* The page uses the whole width of the screen with 70px at each side (less on a narrow page, never under 20px), up to 120rem (1920px) where it is centred. Text blocks keep their own reading width. */
+.pf-container { max-width: var(--pf-width); margin: 0 auto; padding: 0 clamp(1.25rem, 7cqi, 4.375rem); }
 .pf-section { scroll-margin-top: 4.5rem; padding: calc(var(--pf-space) * var(--pf-s, 1)) 0; border-top: var(--pf-section-rule); background: var(--pf-bg); color: var(--pf-fg); }
+.pf-section { overflow-wrap: break-word; } /* a very long unbroken word wraps instead of widening the page; normal text is unaffected */
 .pf-section:first-child { border-top: 0; }
 .pf-section[data-hero] { padding-top: calc(var(--pf-space) * var(--pf-s, 1) * 1.2); }
 
@@ -283,13 +285,22 @@ html:has(.pf) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .pf-menu { animation: none; } }
 @container (min-width: 56rem) {
   .pf-brand { flex: none; }
-  .pf-nav { display: flex; flex: 1 1 auto; justify-content: flex-end; }
+  .pf-nav { display: flex; flex: 1 1 auto; justify-content: flex-end; min-width: 0; overflow: hidden; }
   .pf-menu-btn, .pf-menu { display: none; }
   .pf-header[data-menu] .pf-header-btn { display: inline-flex; }
-}.pf-section.pf-footer { padding: 1.75rem 0; position: relative; }
+}
+/* More links than the bar holds at this width (PortfolioHeader measures it): the menu takes over, as on a narrow page, so the button stays on screen. */
+.pf-header[data-compact] .pf-nav { display: none; }
+.pf-header[data-compact] .pf-menu-btn { display: inline-flex; }
+.pf-header[data-compact] .pf-menu { display: block; }
+.pf-header[data-compact][data-menu] .pf-header-btn { display: none; }
+.pf-header[data-compact] .pf-brand { flex: 1 1 auto; }
+.pf-section.pf-footer { padding: 1.75rem 0; position: relative; }
 .pf-footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--pf-accent), var(--pf-accent-2, var(--pf-accent)), transparent); opacity: .7; }
 .pf-chip { display: inline-flex; align-items: center; gap: .25rem; font-size: .78rem; padding: .15rem .55rem; border-radius: 999px; background: var(--pf-chip-bg); color: var(--pf-chip-fg); font-family: var(--pf-font-chip); }
 .pf-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.1rem; border-radius: var(--pf-radius); background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent-2, var(--pf-accent))); color: var(--pf-accent-fg) !important; font-weight: 600; text-decoration: none; box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--pf-accent) 75%, transparent); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+/* A button or link button never grows wider than its container: a very long address or label wraps instead of scrolling the page sideways. */
+.pf-btn, .pf-btn-ghost { max-width: 100%; overflow-wrap: anywhere; }
 .pf-btn:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 12px 26px -8px color-mix(in srgb, var(--pf-accent) 80%, transparent); }
 .pf-btn:active { transform: translateY(0); }
 .pf-btn:focus-visible, .pf-btn-ghost:focus-visible, .pf-nav a:focus-visible, .pf-brand:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
@@ -311,3 +322,320 @@ html:has(.pf) { scroll-behavior: smooth; }
 
 
 
+
+
+/*
+ * Section layouts (src/components/portfolio/variants.tsx). Only the layouts named in design.variant use these classes;
+ * the default layouts keep the markup and rules they always had. Breakpoints are container queries, so the editor's
+ * phone preview gets the narrow layout. Colours come from the theme tokens only.
+ */
+.pfv-summary { white-space: pre-line; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.6; }
+.pfv-title { overflow-wrap: anywhere; }
+.pfv-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: auto; padding-top: .5rem; }
+.pfv-actions > a { min-width: 0; max-width: 100%; }
+.pfv-stack { display: grid; gap: 1.25rem; min-width: 0; }
+
+/* Featured: one project large, the rest in smaller cards. */
+.pfv-feature { display: grid; grid-template-columns: minmax(0, 1fr); }
+.pfv-feature-media img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 24rem; object-fit: cover; }
+.pfv-feature-body { display: flex; flex-direction: column; gap: .8rem; min-width: 0; padding: clamp(1.25rem, 3.2cqi, 2.25rem); }
+.pfv-feature-title { font-size: clamp(1.4rem, 3.6cqi, 2.1rem); line-height: 1.2; }
+.pfv-compact { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--pf-card-min) * .85)), 1fr)); }
+.pfv-compact > :only-child { max-width: 46rem; }
+.pfv-compact-card { display: flex; flex-direction: column; min-width: 0; }
+.pfv-compact-media { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.pfv-compact-body { display: flex; flex: 1; flex-direction: column; gap: .6rem; min-width: 0; padding: 1.25rem; }
+@container (min-width: 52rem) {
+  .pfv-feature.has-media { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .pfv-feature-media { position: relative; min-height: 20rem; }
+  .pfv-feature-media img { position: absolute; inset: 0; height: 100%; max-height: none; aspect-ratio: auto; }
+  .pfv-feature-body { justify-content: center; }
+}
+
+/* Alternating: a full row per project, the image on one side and the text on the other. */
+.pfv-rows { display: grid; gap: clamp(2rem, 6cqi, 4rem); min-width: 0; }
+.pfv-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: center; min-width: 0; }
+.pfv-row-media img { display: block; width: 100%; aspect-ratio: 16 / 10; max-height: 24rem; object-fit: cover; border-radius: var(--pf-radius); border: var(--pf-card-border); box-shadow: var(--pf-card-shadow); }
+.pfv-row-body { display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.pfv-row-title { font-size: clamp(1.3rem, 3cqi, 1.75rem); line-height: 1.25; }
+.pfv-row:not(.has-media) .pfv-row-body { max-width: 46rem; padding-left: 1.25rem; border-left: 3px solid var(--pf-accent); }
+@container (min-width: 52rem) {
+  .pfv-row.has-media { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5cqi, 3.5rem); }
+  .pfv-row.has-media.is-flipped { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .pfv-row.is-flipped .pfv-row-media { order: 2; }
+  .pfv-row-media img { max-height: none; }
+}
+
+/* Contact: the message beside a card that lists the ways to get in touch. */
+.pfv-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; min-width: 0; }
+.pfv-split.is-single { max-width: 42rem; }
+.pfv-split-message { font-size: clamp(1.2rem, 2.6cqi, 1.7rem); line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; }
+.pfv-contact-list { list-style: none; margin: 0; padding: .35rem; display: grid; min-width: 0; }
+.pfv-contact-list.pf-card:hover { transform: none; box-shadow: var(--pf-card-shadow); border-color: inherit; }
+.pfv-contact-list > li + li { border-top: 1px solid var(--pf-border); }
+.pfv-contact-row { display: flex; align-items: center; gap: .85rem; min-width: 0; min-height: 3.25rem; padding: .8rem 1rem; border-radius: calc(var(--pf-radius) * .7); color: inherit; text-decoration: none; transition: background-color .15s ease; }
+a.pfv-contact-row:hover { background: var(--pf-soft-bg); }
+a.pfv-contact-row:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: -2px; }
+.pfv-row-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: calc(var(--pf-radius) * .6); background: var(--pf-soft-bg); color: var(--pf-accent); }
+.pfv-row-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.pfv-row-label { font-size: .78rem; line-height: 1.3; color: var(--pf-muted); overflow-wrap: anywhere; }
+.pfv-row-value { font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.pfv-row-arrow { flex: none; color: var(--pf-muted); }
+a.pfv-contact-row:hover .pfv-row-arrow { color: var(--pf-accent); }
+@container (min-width: 48rem) {
+  .pfv-split:not(.is-single) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5cqi, 3.5rem); }
+}
+
+/* Banner: a full-width closing section on the accent gradient, with the text and buttons inverted. */
+.pf-section[data-variant="contact.banner"] { background: linear-gradient(135deg, var(--pf-accent), var(--pf-accent-2, var(--pf-accent))); color: var(--pf-accent-fg); border-top: 0; }
+.pf-section[data-variant="contact.banner"] .pf-h2 { text-align: center; }
+.pf-section[data-variant="contact.banner"] .pf-h2::before { display: none; }
+.pfv-banner { display: grid; justify-items: center; gap: 1.5rem; max-width: 48rem; margin-inline: auto; text-align: center; }
+.pfv-banner-message { font-family: var(--pf-font-heading); font-size: clamp(1.35rem, 3.8cqi, 2.2rem); line-height: 1.25; white-space: pre-line; overflow-wrap: anywhere; }
+.pfv-banner-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; max-width: 100%; }
+.pfv-banner-actions > a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.pf-section[data-variant="contact.banner"] .pf-btn { background: var(--pf-accent-fg); color: var(--pf-accent) !important; box-shadow: 0 10px 26px -12px rgb(0 0 0 / .5); filter: none; }
+.pf-section[data-variant="contact.banner"] .pf-btn:hover { filter: none; box-shadow: 0 14px 30px -12px rgb(0 0 0 / .55); }
+.pf-section[data-variant="contact.banner"] .pf-btn-ghost { background: transparent; color: var(--pf-accent-fg); border: 1.5px solid color-mix(in srgb, var(--pf-accent-fg) 75%, transparent); }
+.pf-section[data-variant="contact.banner"] .pf-btn-ghost:hover { background: color-mix(in srgb, var(--pf-accent-fg) 16%, transparent); border-color: var(--pf-accent-fg); }
+.pf-section[data-variant="contact.banner"] .pf-btn-ghost svg { color: currentColor; }
+.pf-section[data-variant="contact.banner"] .pf-btn:focus-visible, .pf-section[data-variant="contact.banner"] .pf-btn-ghost:focus-visible { outline-color: var(--pf-accent-fg); }
+
+/*
+ * More section layouts (variants-hero.tsx, variants-text.tsx, variants-lists.tsx, variants-media.tsx). Same rules as above:
+ * theme tokens only, container queries, no animation, and a section without design.variant is drawn as it always was.
+ */
+
+/* Hero: statement */
+.pfv-statement { display: grid; gap: 1.1rem; min-width: 0; }
+.pfv-statement-avatar { width: 5.5rem; height: 5.5rem; border-radius: var(--pf-radius); object-fit: cover; }
+.pfv-statement-name { font-size: clamp(2.6rem, 10cqi, calc(var(--pf-h1-size) * 1.5)); line-height: 1.02; overflow-wrap: anywhere; }
+.pfv-statement-headline { font-size: clamp(1.15rem, 2.6cqi, 1.6rem); font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.pfv-statement-rest { display: grid; gap: 1.5rem; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--pf-border); min-width: 0; }
+.pfv-statement-bio { max-width: 42rem; font-size: 1.05rem; line-height: 1.6; overflow-wrap: anywhere; }
+.pfv-statement-aside { display: grid; gap: 1rem; align-content: start; justify-items: start; min-width: 0; }
+.pfv-statement-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+@container (min-width: 48rem) {
+  .pfv-statement-rest { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; }
+}
+
+/* About: heading in a side column */
+@container (min-width: 48rem) {
+  .pf-section[data-variant="about.aside"] > .pf-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); column-gap: clamp(2rem, 5cqi, 4rem); align-items: start; }
+  .pf-section[data-variant="about.aside"] .pf-h2 { grid-column: 1; margin-bottom: 0; }
+  .pf-section[data-variant="about.aside"] .pfv-aside-body { grid-column: 2; grid-row: 1 / span 2; }
+  .pf-section[data-variant="about.aside"] .pf-cta { grid-column: 2; }
+}
+.pfv-aside-body { max-width: 44rem; min-width: 0; }
+
+/* About: lead paragraph, Text: columns and callout */
+.pfv-lead { max-width: 52rem; margin-bottom: 1.5rem; font-size: clamp(1.3rem, 3cqi, 1.9rem); font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+.pfv-columns { max-width: 64rem; overflow-wrap: anywhere; }
+.pfv-columns > p + p { margin-top: 1rem; }
+@container (min-width: 48rem) { .pfv-columns { column-count: 2; column-gap: clamp(2rem, 5cqi, 3.5rem); } }
+.pfv-callout { max-width: 48rem; padding: clamp(1.25rem, 3cqi, 2rem); border-left: 4px solid var(--pf-accent); border-radius: 0 var(--pf-radius) var(--pf-radius) 0; background: var(--pf-soft-bg); font-size: 1.15rem; line-height: 1.6; overflow-wrap: anywhere; }
+
+/* Skills */
+.pfv-skill-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.pfv-skill-row { display: grid; gap: .6rem 2rem; padding: 1rem 0; border-top: 1px solid var(--pf-border); min-width: 0; }
+.pfv-skill-row:first-child { border-top: 0; padding-top: 0; }
+.pfv-skill-name { font-family: var(--pf-font-mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--pf-muted); overflow-wrap: anywhere; }
+@container (min-width: 40rem) { .pfv-skill-row:not(.is-unnamed) { grid-template-columns: 12rem minmax(0, 1fr); } }
+.pfv-skill-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--pf-card-min) * .8)), 1fr)); }
+.pfv-skill-card { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; min-width: 0; }
+
+/* Case study */
+.pfv-case { display: grid; gap: 1.25rem; max-width: 56rem; min-width: 0; }
+.pfv-case-image { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 24rem; object-fit: cover; border-radius: var(--pf-radius); border: var(--pf-card-border); }
+.pfv-case-title { font-size: clamp(1.5rem, 3.6cqi, 2.2rem); line-height: 1.2; }
+.pfv-case-facts { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 0; }
+.pfv-case-facts > div { padding-left: .8rem; border-left: 2px solid var(--pf-accent); min-width: 0; }
+.pfv-case-facts dt { font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--pf-muted); overflow-wrap: anywhere; }
+.pfv-case-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pfv-case-part { display: grid; gap: .4rem; min-width: 0; }
+.pfv-case-label { font-family: var(--pf-font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); }
+@container (min-width: 48rem) { .pfv-case-part { grid-template-columns: 9rem minmax(0, 1fr); gap: 2rem; } }
+.pfv-case-cols { display: grid; gap: 1.5rem; min-width: 0; }
+.pfv-case-head { display: grid; gap: 1.25rem; align-items: center; }
+.pfv-case-head > div { min-width: 0; }
+.pfv-case-head .pfv-case-image { aspect-ratio: 16 / 9; }
+@container (min-width: 48rem) { .pfv-case-head.has-media { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; } }
+.pfv-case-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.pfv-case-card { display: grid; gap: .5rem; align-content: start; padding: 1.25rem; min-width: 0; }
+
+/* Dated rows (experience, publications by year) and entry cards (experience, education, publications) */
+.pfv-dated-list { display: grid; min-width: 0; }
+.pfv-dated { display: grid; gap: .35rem 2rem; padding: 1.1rem 0; border-top: 1px solid var(--pf-border); min-width: 0; }
+.pfv-dated:first-child { border-top: 0; padding-top: 0; }
+.pfv-dated-when { margin: 0; font-size: .8rem; font-weight: 500; color: var(--pf-muted); overflow-wrap: anywhere; }
+.pfv-dated-body { display: grid; gap: .35rem; align-content: start; min-width: 0; }
+.pfv-stack-list { list-style: none; margin: 0; padding: 0; gap: 1.25rem; }
+@container (min-width: 40rem) { .pfv-dated { grid-template-columns: 10rem minmax(0, 1fr); } }
+.pfv-entry-cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pf-card-min)), 1fr)); }
+.pfv-entry-cards > :only-child { max-width: 46rem; }
+.pfv-entry-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; min-width: 0; }
+
+/* Plain rows (achievements, repositories, resources, links, equipment) and their groups */
+.pfv-plain-list { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
+.pfv-plain-list > li + li { border-top: 1px solid var(--pf-border); }
+.pfv-plain-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: .95rem 0; min-width: 0; color: inherit; text-decoration: none; }
+.pfv-plain-main { display: grid; flex: 1; gap: .25rem; min-width: 0; }
+a.pfv-link-row { padding-inline: .75rem; margin-inline: -.75rem; border-radius: calc(var(--pf-radius) * .7); transition: background-color .15s ease; }
+a.pfv-link-row:hover { background: var(--pf-soft-bg); }
+a.pfv-link-row:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: -2px; }
+a.pfv-link-row:hover .pfv-row-arrow { color: var(--pf-accent); }
+.pfv-repo-meta { display: flex; flex: none; align-items: center; gap: .75rem; font-size: .8rem; }
+.pfv-groups { display: grid; gap: 2rem; min-width: 0; }
+.pfv-group { min-width: 0; }
+.pfv-group-title { margin-bottom: .35rem; padding-bottom: .5rem; border-bottom: 2px solid var(--pf-border); font-family: var(--pf-font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); overflow-wrap: anywhere; }
+.pfv-group .pfv-plain-row:first-child { padding-top: .8rem; }
+
+/* Testimonials */
+.pfv-quotes { display: grid; gap: 1.5rem; min-width: 0; }
+.pfv-quote { margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--pf-accent); min-width: 0; }
+.pfv-quote-text { font-size: clamp(1.1rem, 2.3cqi, 1.45rem); line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.pfv-quote-lead .pfv-quote-text { font-family: var(--pf-font-heading); font-size: clamp(1.35rem, 3.4cqi, 2.1rem); line-height: 1.3; }
+.pfv-quote-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.pfv-quote-card { padding: 1.25rem; border-left: 0; }
+.pfv-quote-card .pfv-quote-text { font-size: 1rem; line-height: 1.5; }
+
+/* Links as buttons */
+.pfv-button-row { display: flex; flex-wrap: wrap; gap: .75rem; min-width: 0; }
+.pfv-link-button { flex-direction: column; align-items: flex-start; gap: .15rem; max-width: 100%; min-width: 0; padding: .7rem 1.1rem; text-align: left; overflow-wrap: anywhere; }
+.pfv-link-note { font-size: .78rem; font-weight: 400; color: var(--pf-muted); }
+
+/* Equipment */
+.pfv-equip-row { align-items: center; flex-wrap: wrap; }
+.pfv-equip-thumb { flex: none; width: 4.5rem; height: 3.5rem; object-fit: cover; border-radius: calc(var(--pf-radius) * .6); }
+.pfv-equip-spec { flex: none; max-width: 40%; font-size: .8rem; text-align: right; overflow-wrap: anywhere; }
+.pfv-equip-row .pfv-plain-main { min-width: 10rem; }
+@container (max-width: 32rem) { .pfv-equip-spec { max-width: 100%; text-align: left; } }
+.pfv-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.pfv-table th, .pfv-table td { padding: .8rem .75rem; border-bottom: 1px solid var(--pf-border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.pfv-table thead th { border-bottom: 2px solid var(--pf-border); font-family: var(--pf-font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pf-muted); font-weight: 500; }
+.pfv-table tbody th { font-weight: 600; }
+.pfv-table-name { display: flex; align-items: center; gap: .75rem; }
+@container (max-width: 39.99rem) {
+  .pfv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pfv-table, .pfv-table tbody, .pfv-table tr, .pfv-table th, .pfv-table td { display: block; }
+  .pfv-table tr { padding: .75rem 0; border-bottom: 1px solid var(--pf-border); }
+  .pfv-table th, .pfv-table td { padding: .15rem 0; border: 0; }
+  .pfv-table td[data-label]::before { content: attr(data-label) ": "; color: var(--pf-muted); }
+  .pfv-table td:empty { display: none; }
+}
+
+/* 3D model */
+.pfv-model { display: grid; gap: 1.25rem; min-width: 0; }
+.pfv-model-below { display: grid; gap: 1.25rem; align-items: start; }
+@container (min-width: 48rem) { .pfv-model-below { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; } }
+.pfv-spec-strip { display: grid; gap: .75rem; margin: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.pfv-spec-tile { padding: .85rem 1rem; min-width: 0; }
+.pfv-spec-tile dt { font-family: var(--pf-font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--pf-muted); overflow-wrap: anywhere; }
+.pfv-spec-tile dd { margin: .2rem 0 0; font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Gallery */
+.pfv-masonry { column-count: 1; column-gap: 1rem; }
+.pfv-masonry-item { display: block; margin: 0 0 1rem; break-inside: avoid; }
+@container (min-width: 36rem) { .pfv-masonry { column-count: 2; } }
+@container (min-width: 64rem) { .pfv-masonry:not(.is-two) { column-count: 3; } }
+.pfv-gallery-lead { display: grid; gap: 1rem; min-width: 0; }
+.pfv-lead-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.pfv-gallery-rest { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 36rem) { .pfv-gallery-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 64rem) { .pfv-gallery-rest:not(.is-two) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Document */
+.pfv-doc-card { display: flex; gap: 1.25rem; align-items: flex-start; max-width: 44rem; padding: 1.5rem; }
+.pfv-doc-icon { display: grid; flex: none; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: calc(var(--pf-radius) * .8); background: var(--pf-soft-bg); color: var(--pf-accent); }
+.pfv-doc-body { display: grid; gap: .6rem; min-width: 0; }
+.pfv-doc-split { display: grid; gap: 1.25rem; min-width: 0; }
+.pfv-doc-text { max-width: 40rem; }
+@container (min-width: 56rem) { .pfv-doc-split.has-text { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 2.5rem; align-items: start; } }
+
+/* Chart */
+.pfv-chart-side { display: grid; gap: 1.25rem; min-width: 0; }
+.pfv-chart-main { min-width: 0; }
+.pfv-kpi-column { display: grid; gap: .75rem; margin: 0; align-content: start; }
+.pfv-kpi { margin: 0; padding: 1rem; min-width: 0; }
+.pfv-kpi dt, .pfv-kpi-strip dt { font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; color: var(--pf-muted); overflow-wrap: anywhere; }
+.pfv-kpi-value { margin: .2rem 0 0; font-family: var(--pf-font-heading); font-weight: var(--pf-heading-weight); font-size: 1.9rem; line-height: 1.1; overflow-wrap: anywhere; }
+.pfv-kpi-note { margin: .25rem 0 0; font-size: .75rem; color: var(--pf-muted); overflow-wrap: anywhere; }
+@container (min-width: 56rem) { .pfv-chart-side.has-kpis { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; } }
+.pfv-kpi-strip { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 0 0 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--pf-border); }
+.pfv-kpi-strip > div { min-width: 8rem; }
+.pfv-kpi-strip .pfv-kpi-value { font-size: clamp(2rem, 5cqi, 3rem); }
+
+/* The hero never grows wider than the page: a very long name, place or address wraps inside its column (markup unchanged). */
+.pf-section[data-hero] .pf-container > *, .pf-section[data-hero] .pf-container > div > * { min-width: 0; }
+.pf-section[data-hero] :is(h1, p, a) { overflow-wrap: anywhere; }
+
+/* On hover a row or button sits on a tint of the accent, where muted text is a little too faint: its muted text turns to the main text colour. */
+a.pfv-contact-row:hover .pfv-row-label, a.pfv-link-row:hover .pf-muted, .pfv-link-button:hover .pfv-link-note { color: var(--pf-fg); }
+
+/* Long unbroken words in the new layouts wrap inside their box. The grid boxes get a shrinkable column so a long word cannot widen them; :where keeps these rules below any column the layouts set themselves. */
+.pf-section[data-variant] :is(p, h3, h4, dt, dd, li, figcaption, footer, span) { overflow-wrap: anywhere; }
+:where(.pfv-case, .pfv-case-cols, .pfv-case-card, .pfv-case-part, .pfv-plain-main, .pfv-entry-card, .pfv-skill-card, .pfv-dated-body, .pfv-doc-body, .pfv-statement-aside, .pfv-model, .pfv-model-below, .pfv-quotes, .pfv-groups) { grid-template-columns: minmax(0, 1fr); }
+/* A tag never grows wider than the box it is in (a long audience or language name wraps). */
+.pf-chip { max-width: 100%; overflow-wrap: anywhere; }
+
+/* Below the width where the two-column layouts start, their single column may shrink, so a long unbroken word wraps instead of widening the page. A heading beside a tag may shrink for the same reason. */
+@container (max-width: 47.99rem) { .pf-split { grid-template-columns: minmax(0, 1fr); } }
+.pf-h3 { min-width: 0; }
+
+/* The columns of a two-column layout, and the items of a wrapping row, may shrink to the width they have, so a long unbroken word wraps instead of pushing the page wider. */
+.pf-split > *, .pf-section .flex.flex-wrap > * { min-width: 0; }
+.pf-section .flex.flex-wrap > * { max-width: 100%; }
+
+/* The label and value of a row in a facts table may shrink, so a long unbroken value wraps beside its label. */
+.pf-section .justify-between > :is(dt, dd) { min-width: 0; overflow-wrap: anywhere; }
+.pf-section[data-hero] p > svg { flex: none; } /* the place icon keeps its size beside a long place name */
+
+/*
+ * Design directions and motion presets. A direction sets page tokens (themes.ts) and the page root carries data-direction; its pictures
+ * use the image tokens below. A motion preset is the page root's data-motion. Every rule for a preset appears here, and
+ * tests/quality-checks.test.ts reads this block: each preset id in skills/motion has rules, every animation is inside a
+ * prefers-reduced-motion: no-preference block, nothing loops, and only opacity, transform and box-shadow are animated.
+ */
+.pf[data-direction] img:where(figure img, .pf-card img, [class*="pfv-"] img) { filter: var(--pf-img-filter, none); box-shadow: var(--pf-img-frame, none); }
+.pf[data-img-radius] img:where(figure img, .pf-card img, [class*="pfv-"] img) { border-radius: var(--pf-img-radius); }
+
+@keyframes pf-in-fade { from { opacity: 0; } }
+@keyframes pf-in-rise { from { opacity: 0; transform: translateY(1.25rem); } }
+@keyframes pf-in-slide { from { opacity: 0; transform: translateX(-1.5rem); } }
+@keyframes pf-in-scale { from { opacity: 0; transform: scale(.96); } }
+@keyframes pf-in-cine { from { opacity: 0; transform: scale(1.015); } }
+@keyframes pf-draw { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf[data-motion="fade"] .pf-section { animation: pf-in-fade .5s ease-out both; }
+  .pf[data-motion="rise"] .pf-section { animation: pf-in-rise .55s ease-out both; }
+  .pf[data-motion="slide"] .pf-section { animation: pf-in-slide .55s ease-out both; }
+  .pf[data-motion="scale"] .pf-section { animation: pf-in-scale .5s ease-out both; }
+  .pf[data-motion="cinematic"] .pf-section { animation: pf-in-cine 1.1s ease-out both; }
+  .pf[data-motion="stagger"] :is(.pf-grid, .pfv-compact, .pfv-entry-cards, .pfv-skill-cards, .pfv-quote-grid, .pfv-spec-strip) > * { animation: pf-in-rise .5s ease-out both; }
+  .pf[data-motion="stagger"] :is(.pf-grid, .pfv-compact, .pfv-entry-cards, .pfv-skill-cards, .pfv-quote-grid, .pfv-spec-strip) > :nth-child(2) { animation-delay: .07s; }
+  .pf[data-motion="stagger"] :is(.pf-grid, .pfv-compact, .pfv-entry-cards, .pfv-skill-cards, .pfv-quote-grid, .pfv-spec-strip) > :nth-child(3) { animation-delay: .14s; }
+  .pf[data-motion="stagger"] :is(.pf-grid, .pfv-compact, .pfv-entry-cards, .pfv-skill-cards, .pfv-quote-grid, .pfv-spec-strip) > :nth-child(4) { animation-delay: .21s; }
+  .pf[data-motion="stagger"] :is(.pf-grid, .pfv-compact, .pfv-entry-cards, .pfv-skill-cards, .pfv-quote-grid, .pfv-spec-strip) > :nth-child(5) { animation-delay: .28s; }
+  .pf[data-motion="stagger"] :is(.pf-grid, .pfv-compact, .pfv-entry-cards, .pfv-skill-cards, .pfv-quote-grid, .pfv-spec-strip) > :nth-child(n+6) { animation-delay: .35s; }
+  /* Where the browser supports it, a section enters as it scrolls into view instead of when the page loads. The hero still enters on load. */
+  @supports (animation-timeline: view()) {
+    .pf[data-motion="fade"] .pf-section:not([data-hero]), .pf[data-motion="rise"] .pf-section:not([data-hero]), .pf[data-motion="slide"] .pf-section:not([data-hero]),
+    .pf[data-motion="scale"] .pf-section:not([data-hero]), .pf[data-motion="cinematic"] .pf-section:not([data-hero]) { animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+  .pf[data-motion="underline"] .pf-section .pf-h2 { position: relative; padding-bottom: .6rem; }
+  .pf[data-motion="underline"] .pf-section .pf-h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 2.5rem; height: 2px; background: var(--pf-accent); transform-origin: left; animation: pf-draw .6s ease-out both; }
+  .pf[data-motion="underline"] .pf-section[data-align="center"] .pf-h2::after { left: 50%; margin-left: -1.25rem; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pf[data-motion="hover-lift"] .pf-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px -16px color-mix(in srgb, var(--pf-accent) 60%, transparent); }
+  .pf[data-motion="hover-lift"] :is(.pf-btn, .pf-btn-ghost):hover { transform: translateY(-3px); }
+  .pf[data-motion="hover-glow"] .pf-card:hover { transform: none; box-shadow: 0 0 0 1px var(--pf-accent), 0 0 28px -8px var(--pf-accent); border-color: var(--pf-accent); }
+  .pf[data-motion="hover-glow"] :is(.pf-btn, .pf-btn-ghost):hover { transform: none; box-shadow: 0 0 0 1px var(--pf-accent), 0 0 22px -6px var(--pf-accent); }
+  .pf[data-motion="underline"] :is(.pf-link, .pf-nav a) { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1px; text-decoration: none; transition: background-size .25s ease; }
+  .pf[data-motion="underline"] :is(.pf-link, .pf-nav a):is(:hover, :focus-visible) { background-size: 100% 1px; }
+}
+/* A page with the still preset has no hover movement either. Nothing here animates, so it needs no motion guard. */
+.pf[data-motion="still"] :is(.pf-card, .pf-btn, .pf-btn-ghost):hover { transform: none; }
+.pf[data-motion="still"] :is(.pf-card, .pf-btn, .pf-btn-ghost, .pf-link, .pf-nav a) { transition: none; }
+@media print { .pf[data-motion] *, .pf[data-motion] *::after { animation: none !important; } }

@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.minimal",
+  "name": "Minimal",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Quiet and airy: one column of calm, generous space, soft buttons and a gentle fade.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "minimal"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.technical",
+  "name": "Technical",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Dense and precise: monospace headings, compact spacing, outlined square buttons and specs up front.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "technical"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

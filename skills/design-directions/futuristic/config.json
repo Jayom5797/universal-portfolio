@@ -1,0 +1,74 @@
+{
+  "themes": [
+    "technical",
+    "showcase"
+  ],
+  "accents": [
+    "teal",
+    "violet",
+    "blue"
+  ],
+  "modes": [
+    "dark"
+  ],
+  "tokens": {
+    "--pf-radius": "0.125rem",
+    "--pf-h2-prefix": "'>'",
+    "--pf-heading-tracking": "0.05em",
+    "--pf-h2-transform": "uppercase",
+    "--pf-h2-size": "1rem",
+    "--pf-card-shadow": "0 0 0 1px var(--pf-border), 0 0 26px -10px var(--pf-accent)"
+  },
+  "headingFont": "mono",
+  "density": "balanced",
+  "rhythm": "punctuated",
+  "align": "left",
+  "cardSize": "medium",
+  "button": {
+    "style": "outline",
+    "shape": "square"
+  },
+  "image": "cinematic",
+  "motion": "hover-glow",
+  "layouts": {
+    "model3d": [
+      "model3d.strip"
+    ],
+    "chart": [
+      "chart.strip"
+    ],
+    "repos": [
+      "repos.by-language"
+    ],
+    "skills": [
+      "skills.rows"
+    ],
+    "hero": [
+      "hero.statement"
+    ],
+    "experience": [
+      "experience.rows"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "text.callout"
+    ],
+    "accents": [
+      "orange"
+    ],
+    "modes": [
+      "light"
+    ],
+    "motion": [
+      "underline"
+    ]
+  },
+  "keywords": [
+    "futuristic",
+    "futurist",
+    "sci fi",
+    "cyber",
+    "neon"
+  ]
+}

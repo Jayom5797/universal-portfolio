@@ -1,0 +1,39 @@
+{
+  "id": "quality.accessibility-contrast",
+  "name": "Accessibility and contrast",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks text and icon contrast of a theme, accent and direction, with a documented keyboard check.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "theme-contrast",
+      "kind": "code",
+      "ref": "checkContrast",
+      "says": "Text, muted text, accent text and button text meet the contrast minimum for the page's theme, mode and accent."
+    },
+    {
+      "id": "keyboard-focus",
+      "kind": "manual",
+      "procedure": "In Chrome, press Tab through each section and confirm every link and button shows a visible focus outline in the same order as the page.",
+      "verified": "Phase 2, 3 and 5 browser runs (published page)",
+      "says": "Links and buttons keep a visible focus outline in reading order."
+    }
+  ]
+}

@@ -89,7 +89,9 @@ export function ModelViewer(props: Props) {
 function Fallback({ posterUrl, message }: { posterUrl?: string | null; message: string }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
-      {posterUrl ? <img src={posterUrl} alt="" className="max-h-[70%] object-contain" /> : null}
+      {/* A signed storage URL, which next/image is not set up for. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {posterUrl ? <img src={posterUrl} alt="" className="max-h-[70%] object-contain" /> : null}
       <p className="pf-muted text-sm">{message}</p>
     </div>
   );

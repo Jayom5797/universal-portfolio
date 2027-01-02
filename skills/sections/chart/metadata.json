@@ -1,0 +1,31 @@
+{
+  "id": "section.chart",
+  "name": "Chart",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a chart and its key numbers are laid out: numbers above the chart, numbers beside it, or numbers in an open strip.",
+  "appliesTo": {
+    "sections": [
+      "chart"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.points"
+    ],
+    "optional": [
+      "data.kpis",
+      "data.source"
+    ]
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "chart.stacked"
+}

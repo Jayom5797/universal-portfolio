@@ -1,0 +1,28 @@
+{
+  "id": "section.achievements",
+  "name": "Achievements",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how certifications, awards and achievements are laid out: cards, compact rows, or grouped by kind.",
+  "appliesTo": {
+    "sections": [
+      "achievements"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "achievements.cards"
+}

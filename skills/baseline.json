@@ -1,0 +1,157 @@
+{
+    "schemaVersion":  1,
+    "kind":  "estimated",
+    "recordedOn":  "2027-01-01",
+    "method":  "The real instruction and prompt text was captured by running the current server code (regenerateSection, systemPrompt) against a fake model that records each request. Sizes are characters; tokens are characters / 4. Nothing was sent to a provider.",
+    "tokenEstimate":  "characters / 4, rounded. An estimate for comparing sizes, not provider-reported usage.",
+    "providerReportedUsage":  null,
+    "document":  "Demo document of the developer template: 7 sections (hero, skills, repos, projects, experience, achievements, contact).",
+    "chat":  {
+                 "route":  "/api/ai/turn",
+                 "systemPromptChars":  13031,
+                 "systemPromptTokensEstimated":  3258,
+                 "parts":  {
+                               "rules":  7365,
+                               "facetCatalog":  3838,
+                               "templateCatalog":  1533,
+                               "themeCatalog":  295
+                           },
+                 "turnContextCharsForDemoDocument":  4064,
+                 "note":  "The system prompt is sent on every chat turn. The catalogs (facet, template, theme) are 5,666 characters of it."
+             },
+    "regenerate":  {
+                       "route":  "/api/ai/regenerate",
+                       "design":  {
+                                      "requests":  7,
+                                      "instructionsChars":  1407,
+                                      "instructionsNote":  "The same fixed instructions for every section type.",
+                                      "promptCharsAverage":  991,
+                                      "totalCharsAverage":  2398,
+                                      "totalTokensEstimatedAverage":  600,
+                                      "modelCallsPerOperation":  "1, or 2 when the first reply is unusable"
+                                  },
+                       "text":  {
+                                    "requests":  6,
+                                    "instructionsCharsAverage":  1402,
+                                    "totalCharsAverage":  2024,
+                                    "totalTokensEstimatedAverage":  506,
+                                    "modelCallsPerOperation":  "not measured"
+                                },
+                       "perSection":  [
+                                          {
+                                              "section":  "hero",
+                                              "flow":  "design",
+                                              "instructionsChars":  1407,
+                                              "promptChars":  791
+                                          },
+                                          {
+                                              "section":  "hero",
+                                              "flow":  "text",
+                                              "instructionsChars":  1584,
+                                              "promptChars":  630
+                                          },
+                                          {
+                                              "section":  "skills",
+                                              "flow":  "design",
+                                              "instructionsChars":  1407,
+                                              "promptChars":  891
+                                          },
+                                          {
+                                              "section":  "skills",
+                                              "flow":  "text",
+                                              "instructionsChars":  842,
+                                              "promptChars":  398
+                                          },
+                                          {
+                                              "section":  "repos",
+                                              "flow":  "design",
+                                              "instructionsChars":  1407,
+                                              "promptChars":  1188
+                                          },
+                                          {
+                                              "section":  "repos",
+                                              "flow":  "text",
+                                              "instructionsChars":  1405,
+                                              "promptChars":  777
+                                          },
+                                          {
+                                              "section":  "projects",
+                                              "flow":  "design",
+                                              "instructionsChars":  1407,
+                                              "promptChars":  1527
+                                          },
+                                          {
+                                              "section":  "projects",
+                                              "flow":  "text",
+                                              "instructionsChars":  1612,
+                                              "promptChars":  959
+                                          },
+                                          {
+                                              "section":  "experience",
+                                              "flow":  "design",
+                                              "instructionsChars":  1407,
+                                              "promptChars":  838
+                                          },
+                                          {
+                                              "section":  "experience",
+                                              "flow":  "text",
+                                              "instructionsChars":  1525,
+                                              "promptChars":  522
+                                          },
+                                          {
+                                              "section":  "achievements",
+                                              "flow":  "design",
+                                              "instructionsChars":  1407,
+                                              "promptChars":  927
+                                          },
+                                          {
+                                              "section":  "contact",
+                                              "flow":  "design",
+                                              "instructionsChars":  1407,
+                                              "promptChars":  772
+                                          },
+                                          {
+                                              "section":  "contact",
+                                              "flow":  "text",
+                                              "instructionsChars":  1441,
+                                              "promptChars":  449
+                                          }
+                                      ]
+                   },
+    "sectionSkillsFile":  {
+                              "file":  "src/lib/ai/section-skills.ts",
+                              "skills":  20,
+                              "totalChars":  9191,
+                              "perSkillChars":  {
+                                                    "hero":  518,
+                                                    "about":  435,
+                                                    "text":  213,
+                                                    "skills":  421,
+                                                    "projects":  1069,
+                                                    "caseStudy":  342,
+                                                    "experience":  937,
+                                                    "education":  843,
+                                                    "achievements":  793,
+                                                    "repos":  206,
+                                                    "equipment":  653,
+                                                    "model3d":  278,
+                                                    "gallery":  106,
+                                                    "document":  224,
+                                                    "chart":  98,
+                                                    "publications":  871,
+                                                    "resources":  679,
+                                                    "testimonials":  108,
+                                                    "links":  87,
+                                                    "contact":  310
+                                                },
+                              "note":  "A text request loads one of these."
+                          },
+    "designHintsChars":  1431,
+    "largestFutureOptimisation":  "Filter the facet, template and theme catalogs in /api/ai/turn so a chat turn carries only what it needs. They are 5,666 of the 13,031 characters of the chat system prompt and are sent on every turn.",
+    "limitations":  [
+                        "Estimated, not provider-reported: the app does not record the usage the provider returns today.",
+                        "Measured on one demo document. The chat turn context and the regenerate prompts depend on the portfolio.",
+                        "Text requests: only the first request of each flow was captured; retries and batches are not counted.",
+                        "Latency was not measured."
+                    ]
+}

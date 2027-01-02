@@ -1,0 +1,21 @@
+{
+  "id": "repos.grid",
+  "name": "Grid",
+  "summary": "Each repository as a card with its description, language and stars.",
+  "whenToUse": "Default. Up to twelve repositories.",
+  "renderer": {
+    "component": "repos",
+    "config": {
+      "variant": "repos.grid"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

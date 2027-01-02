@@ -1,0 +1,7 @@
+{
+  "section": "experience",
+  "variantId": "experience.rows",
+  "overrides": {
+    "density": "balanced"
+  }
+}

@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "public/pdfjs/**",
     "public/draco/**",
     "public/pdf.worker.min.mjs",
+    // Written by scripts/build-skills.mjs.
+    "src/lib/skills/generated/**",
     ".amplify/**",
   ]),
 ]);

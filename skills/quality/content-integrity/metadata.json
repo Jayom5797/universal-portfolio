@@ -1,0 +1,42 @@
+{
+  "id": "quality.content-integrity",
+  "name": "Content integrity",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Shared rules that keep AI-chosen designs and text to what the person actually provided.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": [
+      "profile.name",
+      "profile.links",
+      "profile.email"
+    ]
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "content-unchanged",
+      "kind": "code",
+      "ref": "checkContentUnchanged",
+      "says": "A design operation leaves every word, entry, file and link of the person's content exactly as it was."
+    },
+    {
+      "id": "grounded-operations",
+      "kind": "code",
+      "ref": "groundOps",
+      "says": "Chat operations that add facts not found in the conversation, the portfolio or the attached file are dropped."
+    }
+  ]
+}

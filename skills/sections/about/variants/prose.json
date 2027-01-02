@@ -1,0 +1,20 @@
+{
+  "id": "about.prose",
+  "name": "Prose",
+  "summary": "One readable column of text under the heading.",
+  "whenToUse": "Default. Any length of text, and a single paragraph or several.",
+  "renderer": {
+    "component": "about",
+    "config": {
+      "variant": "about.prose"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.body"
+  ]
+}

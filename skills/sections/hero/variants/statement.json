@@ -1,0 +1,22 @@
+{
+  "id": "hero.statement",
+  "name": "Statement",
+  "summary": "The name set very large, with a rule under it, then the bio on the left and place and links on the right.",
+  "whenToUse": "A short name and a clear headline, with a bio and links to show. Suits a confident, type-led opening.",
+  "renderer": {
+    "component": "hero",
+    "config": {
+      "variant": "hero.statement"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "buttonStyle",
+    "buttonShape"
+  ],
+  "requires": [
+    "profile.name"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "headingFonts": [
+    "sans",
+    "serif",
+    "display",
+    "mono"
+  ],
+  "maxFamilies": 3,
+  "h1Rem": [
+    2.1,
+    6.4
+  ],
+  "h2Rem": [
+    0.95,
+    2.6
+  ]
+}

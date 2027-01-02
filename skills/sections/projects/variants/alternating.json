@@ -1,0 +1,10 @@
+{
+  "id": "projects.alternating",
+  "name": "Alternating rows",
+  "summary": "One full-width row per project, with the image and the text swapping sides.",
+  "whenToUse": "Two to six projects that have images and a paragraph of description each.",
+  "renderer": { "component": "projects", "config": { "variant": "projects.alternating" } },
+  "defaults": {},
+  "allowedOverrides": ["density", "background", "buttonStyle", "buttonShape"],
+  "requires": ["data.items"]
+}

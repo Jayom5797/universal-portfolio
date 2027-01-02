@@ -1,0 +1,20 @@
+{
+  "id": "about.lead",
+  "name": "Lead and columns",
+  "summary": "The first paragraph large as a lead; the others flow in two columns.",
+  "whenToUse": "Three or more paragraphs where the first one says the most. The person's first paragraph is the lead.",
+  "renderer": {
+    "component": "about",
+    "config": {
+      "variant": "about.lead"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.body"
+  ]
+}

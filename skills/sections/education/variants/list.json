@@ -1,0 +1,20 @@
+{
+  "id": "education.list",
+  "name": "List",
+  "summary": "Each entry on a line: degree and institution on the left, dates on the right.",
+  "whenToUse": "Default. One to four entries, in a compact list.",
+  "renderer": {
+    "component": "education",
+    "config": {
+      "variant": "education.list"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

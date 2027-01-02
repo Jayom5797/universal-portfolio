@@ -1,0 +1,32 @@
+{
+  "id": "quality.layout-compatibility",
+  "name": "Layout compatibility",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks that each chosen layout exists, suits its content and is allowed by the direction.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "layout-fits-content",
+      "kind": "code",
+      "ref": "checkLayoutCompatibility",
+      "says": "Each layout is registered for its section, its content requirements are met, and the direction does not avoid it."
+    }
+  ]
+}

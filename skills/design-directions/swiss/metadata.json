@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.swiss",
+  "name": "Swiss",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "International style: strict grid, heavy rules, flush-left grotesque type and no ornament.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "swiss"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

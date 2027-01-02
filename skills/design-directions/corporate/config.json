@@ -1,0 +1,71 @@
+{
+  "themes": [
+    "minimal",
+    "technical"
+  ],
+  "accents": [
+    "blue",
+    "teal",
+    "slate"
+  ],
+  "modes": [
+    "light"
+  ],
+  "tokens": {
+    "--pf-radius": "0.5rem",
+    "--pf-section-rule": "1px solid var(--pf-border)",
+    "--pf-card-border": "1px solid var(--pf-border)",
+    "--pf-card-shadow": "0 1px 2px rgba(0,0,0,.06)"
+  },
+  "headingFont": "sans",
+  "density": "balanced",
+  "rhythm": "alternate",
+  "align": "left",
+  "cardSize": "medium",
+  "button": {
+    "style": "solid",
+    "shape": "rounded"
+  },
+  "image": "natural",
+  "motion": "fade",
+  "layouts": {
+    "experience": [
+      "experience.timeline"
+    ],
+    "skills": [
+      "skills.rows"
+    ],
+    "projects": [
+      "projects.card-grid"
+    ],
+    "achievements": [
+      "achievements.grouped"
+    ],
+    "testimonials": [
+      "testimonials.grid"
+    ],
+    "contact": [
+      "contact.split"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "text.callout"
+    ],
+    "accents": [
+      "rose"
+    ],
+    "modes": [],
+    "motion": [
+      "scale",
+      "cinematic",
+      "stagger"
+    ]
+  },
+  "keywords": [
+    "corporate",
+    "business",
+    "formal",
+    "professional"
+  ]
+}

@@ -5,14 +5,18 @@
   "scripts": {
     "predev": "node scripts/copy-pdf-worker.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/copy-pdf-worker.mjs",
+    "prebuild": "node scripts/copy-pdf-worker.mjs && node scripts/build-skills.mjs --check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "samples": "node scripts/generate-samples.mjs",
-    "dynamodb:setup": "node --env-file-if-exists=.env.local scripts/dynamodb-setup.mjs"
+    "dynamodb:setup": "node --env-file-if-exists=.env.local scripts/dynamodb-setup.mjs",
+    "skills:build": "node scripts/build-skills.mjs",
+    "skills:check": "node scripts/build-skills.mjs --check",
+    "skills:validate": "node scripts/validate-skills.mjs",
+    "skills:bench": "node scripts/benchmark-skills.mjs"
   },
   "dependencies": {
     "@ai-sdk/amazon-bedrock": "^5.0.168",

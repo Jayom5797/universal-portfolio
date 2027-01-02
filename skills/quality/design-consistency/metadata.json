@@ -1,0 +1,32 @@
+{
+  "id": "quality.design-consistency",
+  "name": "Design consistency",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks that a page uses one direction, a few button styles and a steady rhythm.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "one-direction",
+      "kind": "code",
+      "ref": "checkDesignConsistency",
+      "says": "The page has one design direction compatible with its theme, at most two button shapes, and no adjacent strong bands."
+    }
+  ]
+}

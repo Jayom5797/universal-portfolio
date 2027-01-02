@@ -1,0 +1,18 @@
+{
+  "section": "contact",
+  "title": "A fictional person with an email, a location and three links",
+  "data": {
+    "message": "I am looking for a summer internship in web development. Write to me, or find me on GitHub and LinkedIn.",
+    "showEmail": true
+  },
+  "profile": {
+    "name": "Aarav Mehta",
+    "email": "aarav@example.com",
+    "location": "Pune, India",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/example" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/example" },
+      { "label": "Personal site", "url": "https://aarav.example.com/about" }
+    ]
+  }
+}

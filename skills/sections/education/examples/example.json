@@ -1,0 +1,7 @@
+{
+  "section": "education",
+  "variantId": "education.timeline",
+  "overrides": {
+    "density": "compact"
+  }
+}

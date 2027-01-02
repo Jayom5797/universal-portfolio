@@ -1,0 +1,20 @@
+{
+  "id": "testimonials.lead",
+  "name": "Lead quote",
+  "summary": "The first quote large, the others in cards under it.",
+  "whenToUse": "Three or more quotes where the first is the strongest. The person's first quote leads.",
+  "renderer": {
+    "component": "testimonials",
+    "config": {
+      "variant": "testimonials.lead"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

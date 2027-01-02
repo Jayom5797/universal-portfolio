@@ -1,0 +1,21 @@
+{
+  "id": "experience.cards",
+  "name": "Cards",
+  "summary": "One card per role in a grid.",
+  "whenToUse": "Two to six roles with short summaries, or roles without dates.",
+  "renderer": {
+    "component": "experience",
+    "config": {
+      "variant": "experience.cards"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "text.callout",
+  "name": "Callout",
+  "summary": "The text in a panel with an accent edge and slightly larger type.",
+  "whenToUse": "A short text of one to three paragraphs that should stand out, such as a philosophy or a note.",
+  "renderer": {
+    "component": "text",
+    "config": {
+      "variant": "text.callout"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.body"
+  ]
+}

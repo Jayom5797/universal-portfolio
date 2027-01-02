@@ -1,0 +1,78 @@
+{
+  "themes": [
+    "editorial",
+    "minimal"
+  ],
+  "accents": [
+    "orange",
+    "rose",
+    "slate"
+  ],
+  "modes": [
+    "dark",
+    "light"
+  ],
+  "tokens": {
+    "--pf-radius": "0",
+    "--pf-space": "6rem",
+    "--pf-h1-size": "5.2rem",
+    "--pf-heading-weight": "400",
+    "--pf-h2-transform": "uppercase",
+    "--pf-heading-tracking": "0.12em",
+    "--pf-h2-size": "1.1rem",
+    "--pf-card-border": "1px solid var(--pf-border)",
+    "--pf-section-rule": "1px solid var(--pf-border)"
+  },
+  "headingFont": "serif",
+  "density": "spacious",
+  "rhythm": "flat",
+  "align": "left",
+  "cardSize": "medium",
+  "button": {
+    "style": "outline",
+    "shape": "square"
+  },
+  "image": "framed",
+  "motion": "underline",
+  "layouts": {
+    "about": [
+      "about.aside"
+    ],
+    "gallery": [
+      "gallery.lead"
+    ],
+    "testimonials": [
+      "testimonials.stacked"
+    ],
+    "projects": [
+      "projects.featured"
+    ],
+    "experience": [
+      "experience.rows"
+    ],
+    "contact": [
+      "contact.minimal-cta"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "links.buttons",
+      "skills.cards"
+    ],
+    "accents": [
+      "teal"
+    ],
+    "modes": [],
+    "motion": [
+      "scale",
+      "stagger",
+      "slide"
+    ]
+  },
+  "keywords": [
+    "luxury",
+    "luxurious",
+    "premium",
+    "high end"
+  ]
+}

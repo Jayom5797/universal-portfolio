@@ -49,6 +49,10 @@ export const themeSettings = z.object({
   id: themeId.default("minimal"),
   mode: z.enum(["light", "dark"]).default("light"),
   accent: z.enum(accentIds).default("blue"),
+  /** A design direction by id, for example "cinematic". Optional: a theme with none looks as it always has. An id that is not registered is ignored when drawing. */
+  direction: z.string().max(40).regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).optional(),
+  /** A motion preset by id, for example "rise". Optional, and ignored when it is not registered. */
+  motion: z.string().max(40).regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).optional(),
 });
 export type ThemeSettings = z.infer<typeof themeSettings>;
 
@@ -71,6 +75,17 @@ export const blockDesign = z.object({
     label: z.string().trim().min(1).max(40),
     target: z.string().regex(/^(email|link:\d{1,2})$/),
   }).nullable().default(null),
+  /**
+   * A predesigned layout of this section, by id, for example "projects.featured". Optional: a section without one looks
+   * as it always has. The id only has to be well formed here; an id that is not registered for the section is ignored
+   * when the section is drawn, so the section falls back to its default layout.
+   */
+  variant: z.string().max(60).regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).optional(),
+  /**
+   * True when the layout was chosen by Prism AI or a design plan, not by the person. Such a layout may be replaced by a later
+   * plan. A layout without this mark was chosen by the person and is kept unless they ask for another.
+   */
+  auto: z.literal(true).optional(),
 });
 export type BlockDesign = z.infer<typeof blockDesign>;
 
@@ -90,6 +105,8 @@ export const portfolioDoc = z.object({
   /** True when the content is sample data shipped with the product. Shown as a banner when rendered. */
   isDemo: z.boolean().default(false),
   theme: themeSettings,
+  /** The person's profession, by id (for example "photographer"), when they chose one. Used only to recommend a design. */
+  profession: z.string().max(40).regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/).optional(),
   profile: profileSchema,
   blocks: z.array(blockBase).max(60),
 });

@@ -1,0 +1,26 @@
+{
+  "id": "motion.scale",
+  "name": "Scale",
+  "category": "motion",
+  "version": "1.0.0",
+  "description": "Sections grow slightly from a smaller size while fading in, once.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.motion-safety"
+  ],
+  "fallbackVariant": null
+}

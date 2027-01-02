@@ -1,0 +1,29 @@
+{
+  "section": "education",
+  "title": "Three fictional entries, one with notes and no end date",
+  "data": {
+    "items": [
+      {
+        "degree": "B.Tech in Computer Science",
+        "institution": "Example Institute of Technology",
+        "start": "2023",
+        "end": "",
+        "notes": "Relevant courses: databases, operating systems, software engineering."
+      },
+      {
+        "degree": "Higher secondary, science stream",
+        "institution": "Example Junior College",
+        "start": "2021",
+        "end": "2023",
+        "notes": ""
+      },
+      {
+        "degree": "Online course: Web security fundamentals",
+        "institution": "Example Learning",
+        "start": "2024",
+        "end": "2024",
+        "notes": ""
+      }
+    ]
+  }
+}

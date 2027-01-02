@@ -1,0 +1,54 @@
+{
+  "presetIds": [
+    "mechanical"
+  ],
+  "keywords": [
+    "engineer",
+    "mechanical engineer",
+    "civil engineer",
+    "electrical engineer",
+    "manufacturing engineer",
+    "product engineer"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "model3d",
+    "caseStudy",
+    "gallery",
+    "equipment",
+    "document",
+    "skills",
+    "experience",
+    "contact"
+  ],
+  "priorities": [
+    "model3d",
+    "caseStudy",
+    "equipment"
+  ],
+  "layouts": {
+    "model3d": "model3d.strip",
+    "caseStudy": "case-study.columns",
+    "equipment": "equipment.table",
+    "gallery": "gallery.grid",
+    "document": "document.split",
+    "skills": "skills.rows"
+  },
+  "directions": [
+    "technical",
+    "swiss",
+    "futuristic"
+  ],
+  "cta": {
+    "label": "Get in touch",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "model3d": "gallery",
+    "equipment": "skills"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.academic",
+  "name": "Academic",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Scholarly and readable: a narrow serif page, ruled sections, years and citations in order.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "academic"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

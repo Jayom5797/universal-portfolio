@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PrismOrb } from "@/components/ui/prism-orb";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Info, Monitor, Palette, PanelLeftClose, Pencil, PanelLeftOpen, Plus, Smartphone, Sparkles, Undo2, User, LayoutList, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, ExternalLink, Globe, Info, Monitor, Palette, PanelLeftClose, Pencil, PanelLeftOpen, Plus, Smartphone, Redo2, Sparkles, Undo2, User, LayoutList, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blockDefinitions, getBlockDefinition, type BlockCategory, type Field } from "@/blocks/definitions";
 import { FieldForm } from "@/components/editor/field-form";
@@ -17,7 +17,11 @@ import { PortfolioRenderer } from "@/components/portfolio/portfolio-renderer";
 import { applyPatches, blockName, capability, type Patch } from "@/lib/ai/regenerate";
 import { staticResolver } from "@/components/portfolio/assets";
 import { collectAssetKeys, createBlock, isUploadedKey, parseDoc } from "@/lib/doc";
-import { accentIds, newId, themeIds, type Block, type PortfolioDoc, type Profile } from "@/lib/schema";
+import { sameDesign } from "@/lib/design";
+import { accentIds, newId, themeIds, type Block, type BlockDesign, type PortfolioDoc, type Profile } from "@/lib/schema";
+import { lookOf, withLook, type Look } from "@/lib/look";
+import { DirectionControls } from "@/components/editor/direction-controls";
+import { layoutChoices, withLayout } from "@/lib/skills/design-apply";
 import { accents, themeMap } from "@/lib/themes";
 import { withGithubLink } from "@/lib/profile-links";
 import { cn } from "@/lib/utils";
@@ -66,7 +70,13 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
   const [panelWidth, setPanelWidth] = useState(persistence.initialTab === "ai" ? 440 : 360);
   const [collapsed, setCollapsed] = useState(false);
   // Undo history: one entry per Prism AI change set. docRef always holds the latest document synchronously.
-  const [history, setHistory] = useState<{ doc: PortfolioDoc; label: string }[]>([]);
+  // A Prism AI change set is a snapshot of the document before it. A design change (a layout, a reset) is only that section's
+  // design before and after, so undoing it leaves any text typed since untouched. Redo replays what was undone.
+  // A "look" change (theme, mode, accent, direction, motion, profession, and the designs a plan sets) is the look before and after. Like a
+  // design step it is laid over the current document, so undoing it never reverts words typed since.
+  type Step = { kind: "doc"; doc: PortfolioDoc; label: string } | { kind: "design"; blockId: string; before: BlockDesign | undefined; after: BlockDesign | undefined; label: string } | { kind: "look"; before: Look; after: Look; label: string };
+  const [history, setHistory] = useState<Step[]>([]);
+  const [future, setFuture] = useState<Step[]>([]);
   const docRef = useRef<PortfolioDoc>(initial);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -93,6 +103,24 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
   const regenAbort = useRef<AbortController | null>(null);
   useEffect(() => () => regenAbort.current?.abort(), []);
   useEffect(() => { docRef.current = doc; }, [doc]);
+  // Keyboard undo and redo. A text field keeps its own undo; everywhere else the keys move through the editor's history.
+  // Redo is Ctrl+Shift+Z or Ctrl+Y (Windows, Linux), and Shift+Cmd+Z on a Mac.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const key = e.key.toLowerCase();
+      const wantsRedo = (key === "z" && e.shiftKey) || (key === "y" && e.ctrlKey && !e.metaKey && !e.shiftKey);
+      const wantsUndo = key === "z" && !e.shiftKey;
+      if (!wantsUndo && !wantsRedo) return;
+      const el = e.target instanceof HTMLElement ? e.target : null;
+      const typing = !!el && (el.isContentEditable || el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && !/^(checkbox|radio|button|range|submit|reset|file|color)$/i.test((el as HTMLInputElement).type)));
+      if (typing) return;
+      e.preventDefault();
+      setPublishMsg((wantsRedo ? redo() : undo()).message);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   // Debounced autosave of valid documents. Invalid documents are never saved; the error is shown instead.
   useEffect(() => {
     if (doc === lastSaved || !validation.ok) return;
@@ -197,18 +225,84 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
 
   function commitFromAi(next: PortfolioDoc, label: string) {
     const before = docRef.current;
-    setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), { doc: before, label }]);
+    setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), { kind: "doc", doc: before, label }]);
+    setFuture([]);
     docRef.current = next;
     setDoc(next);
   }
-
+  const withDesign = (d: PortfolioDoc, blockId: string, design: BlockDesign | undefined): PortfolioDoc => ({ ...d, blocks: d.blocks.map((b) => (b.id === blockId ? { ...b, design } : b)) });
+  /** Changes one section's design as an undoable step. Choosing a layout, or resetting the design, goes through here and uses no AI. */
+  function commitDesign(blockId: string, after: BlockDesign | undefined, label: string) {
+    const current = docRef.current;
+    const block = current.blocks.find((b) => b.id === blockId);
+    if (!block || sameDesign(block, { design: after })) return;
+    setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), { kind: "design", blockId, before: block.design, after, label }]);
+    setFuture([]);
+    const next = withDesign(current, blockId, after);
+    docRef.current = next;
+    setDoc(next);
+  }
+  function setLayout(blockId: string, layoutId: string | null) {
+    const block = docRef.current.blocks.find((b) => b.id === blockId);
+    if (!block) return;
+    const name = layoutId ? layoutChoices(block.type).find((c) => c.id === layoutId)?.name ?? "layout" : "the default";
+    commitDesign(blockId, withLayout(block, layoutId), `Layout: ${name}`);
+  }
+  /** Changes the theme, direction, motion, profession or section designs as one undoable step. The content of `next` is ignored: only its look is applied. No AI is involved. */
+  function commitLook(next: PortfolioDoc, label: string) {
+    const current = docRef.current;
+    const before = lookOf(current);
+    const after = lookOf(next);
+    if (JSON.stringify(before) === JSON.stringify(after)) return;
+    setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), { kind: "look", before, after, label }]);
+    setFuture([]);
+    const applied = withLook(current, after);
+    docRef.current = applied;
+    setDoc(applied);
+  }
   function undo(): OpOutcome {
     const last = history[history.length - 1];
-    if (!last) return { op: "undo", ok: false, message: "There is no Prism AI change to undo." };
+    if (!last) return { op: "undo", ok: false, message: "There is no change to undo." };
     setHistory((h) => h.slice(0, -1));
-    docRef.current = last.doc;
-    setDoc(last.doc);
+    const current = docRef.current;
+    if (last.kind === "doc") {
+      setFuture((f) => [...f, { kind: "doc", doc: current, label: last.label }]);
+      docRef.current = last.doc;
+      setDoc(last.doc);
+    } else if (last.kind === "look") {
+      setFuture((f) => [...f, last]);
+      const next = withLook(current, last.before);
+      docRef.current = next;
+      setDoc(next);
+    } else {
+      setFuture((f) => [...f, last]);
+      const next = withDesign(current, last.blockId, last.before);
+      docRef.current = next;
+      setDoc(next);
+    }
     return { op: "undo", ok: true, message: `Undid: ${last.label}` };
+  }
+  function redo(): OpOutcome {
+    const step = future[future.length - 1];
+    if (!step) return { op: "redo", ok: false, message: "There is nothing to redo." };
+    setFuture((f) => f.slice(0, -1));
+    const current = docRef.current;
+    if (step.kind === "doc") {
+      setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), { kind: "doc", doc: current, label: step.label }]);
+      docRef.current = step.doc;
+      setDoc(step.doc);
+    } else if (step.kind === "look") {
+      setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), step]);
+      const next = withLook(current, step.after);
+      docRef.current = next;
+      setDoc(next);
+    } else {
+      setHistory((h) => [...h.slice(-(MAX_UNDO - 1)), step]);
+      const next = withDesign(current, step.blockId, step.after);
+      docRef.current = next;
+      setDoc(next);
+    }
+    return { op: "redo", ok: true, message: `Redid: ${step.label}` };
   }
 
   /**
@@ -346,7 +440,8 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
             </button>
           ) : <h1 className="truncate text-sm font-semibold">{heading}</h1>}
           <SaveBadge state={save} guest={persistence.mode === "guest"} />
-          {history.length ? <Button size="sm" variant="ghost" onClick={() => setPublishMsg(undo().message)} title={`Undo: ${history[history.length - 1].label}`}><Undo2 /> Undo</Button> : null}
+          {history.length ? <Button size="sm" variant="ghost" onClick={() => setPublishMsg(undo().message)} aria-keyshortcuts="Control+Z Meta+Z" title={`Undo: ${history[history.length - 1].label} (Ctrl+Z, ?Z on a Mac)`}><Undo2 /> Undo</Button> : null}
+          {future.length ? <Button size="sm" variant="ghost" onClick={() => setPublishMsg(redo().message)} aria-keyshortcuts="Control+Shift+Z Control+Y Meta+Shift+Z" title={`Redo: ${future[future.length - 1].label} (Ctrl+Shift+Z or Ctrl+Y, ??Z on a Mac)`}><Redo2 /> Redo</Button> : null}
           <div className="ml-auto flex items-center gap-1.5">
             <div className="hidden rounded-lg border p-0.5 md:flex" role="group" aria-label="Preview size">
               <Button size="sm" variant={device === "desktop" ? "secondary" : "ghost"} onClick={() => setDevice("desktop")} aria-pressed={device === "desktop"}><Monitor /> Desktop</Button>
@@ -420,8 +515,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
             {tab === "ai" ? (
               <div className="min-h-0 flex-1">
                 {/* The bridge's functions read docRef only inside the panel's event handlers; rendering uses bridge.doc. */}
-                {/* eslint-disable-next-line react-hooks/refs */}
-                {bridge ? <PrismAiPanel bridge={bridge} /> : (
+                    {bridge ? <PrismAiPanel bridge={bridge} /> : (
                   <div className="space-y-3 p-4">
                     <h2 className="text-base font-semibold">Build your Prism with Prism AI</h2>
                     <p className="text-sm text-muted-foreground">Prism AI reads your résumé, asks about your work and fills your facets. It needs a free account so your files and conversation stay private to you. Your guest draft comes with you.</p>
@@ -476,7 +570,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
                   {selected.type === "repos" ? <GithubImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} onImported={addGithubLink} /> : null}
                   {selected.type === "chart" ? <CsvImport block={selected} onChange={(data) => updateBlock(selected.id, { data })} /> : null}
                   {selected.type === "hero" ? <p className="rounded-md bg-muted p-2 text-xs">Name, headline, photo and links come from the Profile tab.</p> : null}
-                  <DesignControls block={selected} profile={doc.profile} hero={selected.type === "hero"} onChange={(design) => updateBlock(selected.id, { design })} />
+                  <DesignControls block={selected} profile={doc.profile} hero={selected.type === "hero"} onChange={(design) => commitDesign(selected.id, design, design === undefined ? "Reset design" : "Section design")} onLayout={(id) => setLayout(selected.id, id)} />
                   <FieldForm fields={getBlockDefinition(selected.type)?.fields ?? []} data={selected.data as Record<string, unknown>} onChange={(data) => updateBlock(selected.id, { data })} path={selected.id} />
                 </div>
               ) : null}
@@ -491,7 +585,7 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
                   <p className="text-xs text-muted-foreground">Themes change only the look. Your content and facet order stay exactly as they are.</p>
                   <div className="grid grid-cols-2 gap-2">
                     {themeIds.map((id) => (
-                      <button key={id} onClick={() => setDoc((d) => ({ ...d, theme: { ...d.theme, id } }))} aria-pressed={doc.theme.id === id}
+                      <button key={id} onClick={() => commitLook({ ...docRef.current, theme: { ...docRef.current.theme, id } }, `Theme: ${themeMap[id].name}`)} aria-pressed={doc.theme.id === id}
                         className={cn("rounded-lg border p-2.5 text-left", doc.theme.id === id && "border-primary ring-1 ring-primary")}>
                         <span className="block text-sm font-semibold" style={{ fontFamily: themeMap[id].fonts.heading }}>{themeMap[id].name}</span>
                         <span className="block text-[11px] text-muted-foreground">{themeMap[id].description}</span>
@@ -501,18 +595,19 @@ export function Builder({ initial, persistence, heading }: { initial: PortfolioD
                   <div>
                     <p className="mb-1.5 text-xs font-medium">Mode</p>
                     <div className="flex gap-2">
-                      {(["light", "dark"] as const).map((m) => <Button key={m} size="sm" variant={doc.theme.mode === m ? "secondary" : "outline"} aria-pressed={doc.theme.mode === m} onClick={() => setDoc((d) => ({ ...d, theme: { ...d.theme, mode: m } }))} className="capitalize">{m}</Button>)}
+                      {(["light", "dark"] as const).map((m) => <Button key={m} size="sm" variant={doc.theme.mode === m ? "secondary" : "outline"} aria-pressed={doc.theme.mode === m} onClick={() => commitLook({ ...docRef.current, theme: { ...docRef.current.theme, mode: m } }, `Mode: ${m}`)} className="capitalize">{m}</Button>)}
                     </div>
                   </div>
                   <div>
                     <p className="mb-1.5 text-xs font-medium">Accent colour</p>
                     <div className="flex flex-wrap gap-2">
                       {accentIds.map((a) => (
-                        <button key={a} title={accents[a].label} aria-label={accents[a].label} aria-pressed={doc.theme.accent === a} onClick={() => setDoc((d) => ({ ...d, theme: { ...d.theme, accent: a } }))}
+                        <button key={a} title={accents[a].label} aria-label={accents[a].label} aria-pressed={doc.theme.accent === a} onClick={() => commitLook({ ...docRef.current, theme: { ...docRef.current.theme, accent: a } }, `Accent: ${accents[a].label}`)}
                           className={cn("h-8 w-8 rounded-full border-2", doc.theme.accent === a ? "border-foreground" : "border-transparent")} style={{ background: accents[a].light }} />
                       ))}
                     </div>
                   </div>
+                  <DirectionControls doc={doc} onApply={commitLook} />
                   {doc.isDemo ? (
                     <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
                       <p>This Prism contains fictional sample content and shows a demo banner.</p>

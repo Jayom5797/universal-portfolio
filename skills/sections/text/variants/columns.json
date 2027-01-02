@@ -1,0 +1,20 @@
+{
+  "id": "text.columns",
+  "name": "Columns",
+  "summary": "The text flows in two columns on a wide page.",
+  "whenToUse": "Long text of four or more paragraphs, such as notes or a statement.",
+  "renderer": {
+    "component": "text",
+    "config": {
+      "variant": "text.columns"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.body"
+  ]
+}

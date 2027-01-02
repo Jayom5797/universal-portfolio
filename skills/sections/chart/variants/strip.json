@@ -1,0 +1,20 @@
+{
+  "id": "chart.strip",
+  "name": "Number strip",
+  "summary": "The key numbers large in an open row, then the chart.",
+  "whenToUse": "Three or more short key numbers that should read as headline results.",
+  "renderer": {
+    "component": "chart",
+    "config": {
+      "variant": "chart.strip"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.points"
+  ]
+}

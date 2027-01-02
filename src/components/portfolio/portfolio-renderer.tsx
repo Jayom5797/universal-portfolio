@@ -9,7 +9,7 @@ import { BlockBoundary } from "@/components/portfolio/block-boundary";
 import { BackToTop, PortfolioHeader } from "@/components/portfolio/portfolio-header";
 import { pageNav, shownBlocks } from "@/lib/nav";
 import type { Block, PortfolioDoc } from "@/lib/schema";
-import { themeStyle } from "@/lib/themes";
+import { themeAttrs, themeStyle } from "@/lib/themes";
 
 interface Props {
   doc: PortfolioDoc;
@@ -30,7 +30,7 @@ export function PortfolioRenderer({ doc, resolver, signedUrls, device = "desktop
   const nav = pageNav(doc, !!hideEmpty);
   return (
     <AssetProvider value={resolve}>
-      <div className="pf" data-theme={doc.theme.id} data-mode={doc.theme.mode} data-device={device} style={themeStyle(doc.theme)}>
+      <div className="pf" data-theme={doc.theme.id} data-mode={doc.theme.mode} data-device={device} {...themeAttrs(doc.theme)} style={themeStyle(doc.theme)}>
         {doc.isDemo ? <div className="pf-banner" role="note">Demo Prism Profile: the person and the content below are fictional sample data.</div> : null}
         <PortfolioHeader name={doc.profile.name} nav={nav} />
         <main>

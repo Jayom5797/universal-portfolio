@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.cinematic",
+  "name": "Cinematic",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Dark, wide and dramatic: huge type, deep shadows, graded images and a slow fade.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "cinematic"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

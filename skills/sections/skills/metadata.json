@@ -1,0 +1,28 @@
+{
+  "id": "section.skills",
+  "name": "Skills",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how skill groups are laid out: groups in a grid, one row per group, or one card per group.",
+  "appliesTo": {
+    "sections": [
+      "skills"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.groups"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "skills.groups"
+}

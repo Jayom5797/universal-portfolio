@@ -1,0 +1,53 @@
+{
+  "section": "resources",
+  "title": "Five fictional resources for three audiences, with a PDF, a link, both and neither",
+  "data": {
+    "items": [
+      {
+        "title": "SQL indexes in one page",
+        "audience": "First-year students",
+        "description": "A one-page handout with three worked examples.",
+        "file": {
+          "key": "samples/lesson-sample.pdf",
+          "name": "lesson-sample.pdf",
+          "mime": "application/pdf",
+          "size": 1000
+        },
+        "url": ""
+      },
+      {
+        "title": "Booking rules template",
+        "audience": "Lab coordinators",
+        "description": "The format I use to write rules down so they can be tested.",
+        "file": null,
+        "url": "https://example.com/templates/rules"
+      },
+      {
+        "title": "Deployment checklist",
+        "audience": "First-year students",
+        "description": "",
+        "file": {
+          "key": "samples/plan-sample.pdf",
+          "name": "plan-sample.pdf",
+          "mime": "application/pdf",
+          "size": 1000
+        },
+        "url": "https://example.com/checklist"
+      },
+      {
+        "title": "Reading list",
+        "audience": "Anyone",
+        "description": "Books and articles that shaped how I work.",
+        "file": null,
+        "url": ""
+      },
+      {
+        "title": "Workshop slides",
+        "audience": "Anyone",
+        "description": "Slides from a short talk on small tools.",
+        "file": null,
+        "url": "https://example.com/slides"
+      }
+    ]
+  }
+}

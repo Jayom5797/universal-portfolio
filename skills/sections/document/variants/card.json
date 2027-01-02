@@ -1,0 +1,20 @@
+{
+  "id": "document.card",
+  "name": "Card",
+  "summary": "A card with the file name, the description and buttons to open or download it.",
+  "whenToUse": "A long PDF that is better opened in its own tab, or a page with several documents.",
+  "renderer": {
+    "component": "document",
+    "config": {
+      "variant": "document.card"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "buttonStyle",
+    "buttonShape"
+  ],
+  "requires": []
+}

@@ -1,0 +1,78 @@
+{
+  "themes": [
+    "technical",
+    "minimal"
+  ],
+  "accents": [
+    "orange",
+    "rose",
+    "slate"
+  ],
+  "modes": [
+    "light"
+  ],
+  "tokens": {
+    "--pf-radius": "0",
+    "--pf-h1-size": "4.6rem",
+    "--pf-heading-weight": "800",
+    "--pf-heading-tracking": "-0.04em",
+    "--pf-h2-transform": "uppercase",
+    "--pf-card-border": "3px solid var(--pf-fg)",
+    "--pf-card-shadow": "6px 6px 0 var(--pf-fg)",
+    "--pf-section-rule": "3px solid var(--pf-fg)"
+  },
+  "headingFont": "display",
+  "density": "compact",
+  "rhythm": "flat",
+  "align": "left",
+  "cardSize": "large",
+  "button": {
+    "style": "solid",
+    "shape": "square"
+  },
+  "image": "grayscale",
+  "motion": "still",
+  "layouts": {
+    "skills": [
+      "skills.cards"
+    ],
+    "links": [
+      "links.buttons"
+    ],
+    "projects": [
+      "projects.card-grid"
+    ],
+    "repos": [
+      "repos.list"
+    ],
+    "experience": [
+      "experience.cards"
+    ],
+    "achievements": [
+      "achievements.cards"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "gallery.lead"
+    ],
+    "accents": [],
+    "modes": [
+      "dark"
+    ],
+    "motion": [
+      "fade",
+      "rise",
+      "slide",
+      "scale",
+      "stagger",
+      "cinematic"
+    ]
+  },
+  "keywords": [
+    "brutalist",
+    "brutalism",
+    "raw",
+    "stark"
+  ]
+}

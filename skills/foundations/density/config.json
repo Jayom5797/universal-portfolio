@@ -1,0 +1,16 @@
+{
+  "levels": {
+    "compact": {
+      "spacing": "compact",
+      "cardSize": "small"
+    },
+    "balanced": {
+      "spacing": "regular",
+      "cardSize": "medium"
+    },
+    "spacious": {
+      "spacing": "roomy",
+      "cardSize": "large"
+    }
+  }
+}

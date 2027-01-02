@@ -1,0 +1,20 @@
+{
+  "id": "experience.rows",
+  "name": "Dated rows",
+  "summary": "The dates in a column on the left, the role, organisation and summary beside them.",
+  "whenToUse": "Three or more roles with dates, for a resume-like list that is easy to scan.",
+  "renderer": {
+    "component": "experience",
+    "config": {
+      "variant": "experience.rows"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

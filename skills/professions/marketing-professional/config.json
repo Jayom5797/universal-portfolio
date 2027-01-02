@@ -1,0 +1,50 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "marketing",
+    "marketer",
+    "brand manager",
+    "growth",
+    "seo",
+    "social media"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "chart",
+    "caseStudy",
+    "projects",
+    "testimonials",
+    "achievements",
+    "links",
+    "contact"
+  ],
+  "priorities": [
+    "caseStudy",
+    "chart",
+    "testimonials"
+  ],
+  "layouts": {
+    "chart": "chart.strip",
+    "caseStudy": "case-study.narrative",
+    "projects": "projects.featured",
+    "testimonials": "testimonials.lead",
+    "achievements": "achievements.cards",
+    "links": "links.buttons"
+  },
+  "directions": [
+    "creative",
+    "corporate",
+    "bento"
+  ],
+  "cta": {
+    "label": "Let us talk",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "chart": "caseStudy"
+  }
+}

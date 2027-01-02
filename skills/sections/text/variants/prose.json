@@ -1,0 +1,20 @@
+{
+  "id": "text.prose",
+  "name": "Prose",
+  "summary": "One readable column of text.",
+  "whenToUse": "Default. Any length of text.",
+  "renderer": {
+    "component": "text",
+    "config": {
+      "variant": "text.prose"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.body"
+  ]
+}

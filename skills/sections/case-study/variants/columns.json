@@ -1,0 +1,21 @@
+{
+  "id": "case-study.columns",
+  "name": "Three columns",
+  "summary": "The title and image first, then context, approach and outcome side by side in cards.",
+  "whenToUse": "Three short written parts of similar length that read well side by side.",
+  "renderer": {
+    "component": "caseStudy",
+    "config": {
+      "variant": "case-study.columns"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background",
+    "cardSize"
+  ],
+  "requires": [
+    "data.heading"
+  ]
+}

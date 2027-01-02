@@ -1,0 +1,47 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "consultant",
+    "consulting",
+    "advisor",
+    "strategy",
+    "management consultant"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "experience",
+    "caseStudy",
+    "achievements",
+    "testimonials",
+    "publications",
+    "contact"
+  ],
+  "priorities": [
+    "caseStudy",
+    "experience",
+    "testimonials"
+  ],
+  "layouts": {
+    "caseStudy": "case-study.split",
+    "experience": "experience.timeline",
+    "testimonials": "testimonials.lead",
+    "achievements": "achievements.grouped",
+    "contact": "contact.split"
+  },
+  "directions": [
+    "corporate",
+    "luxury",
+    "minimal"
+  ],
+  "cta": {
+    "label": "Request a call",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "caseStudy": "experience"
+  }
+}

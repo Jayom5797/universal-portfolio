@@ -1,0 +1,3230 @@
+{
+  "schemaVersion": 1,
+  "sourceHash": "1455e83573b1b4a9",
+  "skills": [
+    {
+      "id": "design-direction.academic",
+      "name": "Academic",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Scholarly and readable: a narrow serif page, ruled sections, years and citations in order.",
+      "path": "skills/design-directions/academic",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "academic"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.bento",
+      "name": "Bento",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Modular tiles: rounded cards of similar weight in compact grids with a gentle settle.",
+      "path": "skills/design-directions/bento",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "bento"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.brutalist",
+      "name": "Brutalist",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Raw and stark: thick black borders, hard offset shadows, uppercase headings and no motion.",
+      "path": "skills/design-directions/brutalist",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "brutalist"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.cinematic",
+      "name": "Cinematic",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Dark, wide and dramatic: huge type, deep shadows, graded images and a slow fade.",
+      "path": "skills/design-directions/cinematic",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "cinematic"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.corporate",
+      "name": "Corporate",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Clear and dependable: ruled sections, modest corners, solid buttons and steady structure.",
+      "path": "skills/design-directions/corporate",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "corporate"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.creative",
+      "name": "Creative",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Bold and expressive: very large display type, big radii, pill buttons and a rising entrance.",
+      "path": "skills/design-directions/creative",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "creative"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.editorial",
+      "name": "Editorial",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "A magazine feel: large serif headlines, ruled sections and story-led layouts.",
+      "path": "skills/design-directions/editorial",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "editorial"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.elegant",
+      "name": "Elegant",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Graceful and centred: light serif type, soft shadows, pill buttons and an unhurried rise.",
+      "path": "skills/design-directions/elegant",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "elegant"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.futuristic",
+      "name": "Futuristic",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "A dark terminal-like look: monospace uppercase headings, accent glow and thin outlines.",
+      "path": "skills/design-directions/futuristic",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "futuristic"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.luxury",
+      "name": "Luxury",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Restrained and rich: wide margins, thin rules, spaced capitals and understated underlines.",
+      "path": "skills/design-directions/luxury",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "luxury"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.minimal",
+      "name": "Minimal",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Quiet and airy: one column of calm, generous space, soft buttons and a gentle fade.",
+      "path": "skills/design-directions/minimal",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "minimal"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.monochrome",
+      "name": "Monochrome",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Black and white with one neutral accent: grayscale pictures, thin lines and no colour.",
+      "path": "skills/design-directions/monochrome",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "monochrome"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.playful",
+      "name": "Playful",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Friendly and lively: big rounded cards, thick outlines, pill buttons and items that rise in turn.",
+      "path": "skills/design-directions/playful",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "playful"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.swiss",
+      "name": "Swiss",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "International style: strict grid, heavy rules, flush-left grotesque type and no ornament.",
+      "path": "skills/design-directions/swiss",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "swiss"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "design-direction.technical",
+      "name": "Technical",
+      "category": "design-direction",
+      "version": "1.0.0",
+      "description": "Dense and precise: monospace headings, compact spacing, outlined square buttons and specs up front.",
+      "path": "skills/design-directions/technical",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "technical"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "foundation.density",
+        "foundation.image-treatment",
+        "foundation.rhythm"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.color",
+      "name": "Color",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "Contrast minimums and the limit on strong colour bands, enforced by code.",
+      "path": "skills/foundations/color",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.composition",
+      "name": "Composition",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "The visual shape of each layout, so neighbouring sections do not repeat the same composition.",
+      "path": "skills/foundations/composition",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.density",
+      "name": "Density",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "How compact, balanced or spacious maps onto section spacing and card size.",
+      "path": "skills/foundations/density",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.grid",
+      "name": "Grid",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "Card widths, column limits and the container breakpoints the layouts use.",
+      "path": "skills/foundations/grid",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.hierarchy",
+      "name": "Hierarchy",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "Heading and button rules that keep a page readable: one h1, h2 sections, one primary button.",
+      "path": "skills/foundations/hierarchy",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.image-treatment",
+      "name": "Image treatment",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "How pictures are drawn: natural, sharp, grayscale, framed, soft or cinematic.",
+      "path": "skills/foundations/image-treatment",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.responsive",
+      "name": "Responsive",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "The widths every design must work at, and the rule that nothing scrolls sideways.",
+      "path": "skills/foundations/responsive",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.rhythm",
+      "name": "Rhythm",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "Background patterns that give a page its pace, with the rules on tints and strong bands.",
+      "path": "skills/foundations/rhythm",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.spacing",
+      "name": "Spacing",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "The scale that turns a section's spacing option into vertical padding, equal to the stylesheet.",
+      "path": "skills/foundations/spacing",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "foundation.typography",
+      "name": "Typography",
+      "category": "foundation",
+      "version": "1.0.0",
+      "description": "The fonts a design may use, and the size ranges of headings, enforced by code.",
+      "path": "skills/foundations/typography",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.cinematic",
+      "name": "Cinematic",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "A slow, soft fade with a slight settle, once.",
+      "path": "skills/motion/cinematic",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.fade",
+      "name": "Fade",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Sections fade in once as they come into view.",
+      "path": "skills/motion/fade",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.hover-glow",
+      "name": "Hover glow",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Cards and buttons gain a soft accent glow when pointed at.",
+      "path": "skills/motion/hover-glow",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.hover-lift",
+      "name": "Hover lift",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Cards and buttons rise slightly when pointed at, with no entrance animation.",
+      "path": "skills/motion/hover-lift",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.rise",
+      "name": "Rise",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Sections rise a short way while fading in, once.",
+      "path": "skills/motion/rise",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.scale",
+      "name": "Scale",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Sections grow slightly from a smaller size while fading in, once.",
+      "path": "skills/motion/scale",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.slide",
+      "name": "Slide",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Sections slide in from the side while fading, once.",
+      "path": "skills/motion/slide",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.stagger",
+      "name": "Stagger",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Cards and list items rise one after another, each a fraction of a second apart.",
+      "path": "skills/motion/stagger",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.still",
+      "name": "Still",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "No movement at all: no entrance, no hover lift, no transitions.",
+      "path": "skills/motion/still",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "motion.underline",
+      "name": "Underline",
+      "category": "motion",
+      "version": "1.0.0",
+      "description": "Links and nav items draw an underline on hover, and headings draw a short rule.",
+      "path": "skills/motion/underline",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.motion-safety"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.architect",
+      "name": "Architect",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Projects shown large, drawings and models, in a restrained luxury or monochrome design.",
+      "path": "skills/professions/architect",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "architect"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.consultant",
+      "name": "Consultant",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Engagements, voices of clients and credentials first, in a corporate design.",
+      "path": "skills/professions/consultant",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "consultant"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.content-creator",
+      "name": "Content creator",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Links to channels, visual highlights and a friendly tone.",
+      "path": "skills/professions/content-creator",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "content-creator"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.data-scientist",
+      "name": "Data scientist",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Analysis, key numbers and repositories first, in a technical design.",
+      "path": "skills/professions/data-scientist",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "data-scientist"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.educator",
+      "name": "Educator",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Subjects, resources and voices of learners first, in a warm and academic design.",
+      "path": "skills/professions/educator",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "educator"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.engineer",
+      "name": "Engineer",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Models, case studies and equipment first, in a technical or Swiss design.",
+      "path": "skills/professions/engineer",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "engineer"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.entrepreneur",
+      "name": "Entrepreneur",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Ventures, key numbers and voices of others first, in a corporate or bold design.",
+      "path": "skills/professions/entrepreneur",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "entrepreneur"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.freelancer",
+      "name": "Freelancer",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Selected work and client voices first, with a clear way to hire.",
+      "path": "skills/professions/freelancer",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "freelancer"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.graphic-designer",
+      "name": "Graphic designer",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "A bold gallery and a few featured projects, in a creative or Swiss design.",
+      "path": "skills/professions/graphic-designer",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "graphic-designer"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.marketing-professional",
+      "name": "Marketing professional",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Campaign case studies, key numbers and client words first, in a bold corporate design.",
+      "path": "skills/professions/marketing-professional",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "marketing-professional"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.photographer",
+      "name": "Photographer",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "A large gallery and a few stories first, in a dark and cinematic or monochrome design.",
+      "path": "skills/professions/photographer",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "photographer"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.researcher",
+      "name": "Researcher",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Publications, projects and education first, in an academic design.",
+      "path": "skills/professions/researcher",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "researcher"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.software-developer",
+      "name": "Software developer",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Projects, repositories and skills first, in a technical and quiet design.",
+      "path": "skills/professions/software-developer",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "software-developer"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.student",
+      "name": "Student",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Education, projects and skills first, in a friendly and simple design.",
+      "path": "skills/professions/student",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "student"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "profession.ux-designer",
+      "name": "UX and UI designer",
+      "category": "profession",
+      "version": "1.0.0",
+      "description": "Case studies and visual work first, in an editorial or Swiss design.",
+      "path": "skills/professions/ux-designer",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "ux-designer"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.accessibility-contrast",
+      "name": "Accessibility and contrast",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks text and icon contrast of a theme, accent and direction, with a documented keyboard check.",
+      "path": "skills/quality/accessibility-contrast",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.content-integrity",
+      "name": "Content integrity",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Shared rules that keep AI-chosen designs and text to what the person actually provided.",
+      "path": "skills/quality/content-integrity",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [
+        "profile.name",
+        "profile.links",
+        "profile.email"
+      ],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.content-overflow",
+      "name": "Content overflow",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks a portfolio's text for words and lists that could break a layout, with a documented edge-content run.",
+      "path": "skills/quality/content-overflow",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.design-consistency",
+      "name": "Design consistency",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks that a page uses one direction, a few button styles and a steady rhythm.",
+      "path": "skills/quality/design-consistency",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.layout-compatibility",
+      "name": "Layout compatibility",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks that each chosen layout exists, suits its content and is allowed by the direction.",
+      "path": "skills/quality/layout-compatibility",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.motion-safety",
+      "name": "Motion safety",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks the motion presets in the stylesheet: reduced-motion guard, nothing infinite, one-shot entrances.",
+      "path": "skills/quality/motion-safety",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.performance-effects",
+      "name": "Performance effects",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks that effects animate only cheap properties and use no permanent hints.",
+      "path": "skills/quality/performance-effects",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.pinned-layouts",
+      "name": "Pinned layouts",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks that a design plan never replaces a layout the person chose by hand.",
+      "path": "skills/quality/pinned-layouts",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.responsive-behavior",
+      "name": "Responsive behavior",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks that layout rules use container queries at known breakpoints, with a documented browser matrix.",
+      "path": "skills/quality/responsive-behavior",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "quality.typography-consistency",
+      "name": "Typography consistency",
+      "category": "quality",
+      "version": "1.0.0",
+      "description": "Checks the number of font families and the size range of headings.",
+      "path": "skills/quality/typography-consistency",
+      "sections": [
+        "*"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [],
+      "dependencies": [],
+      "fallbackVariant": null,
+      "variants": []
+    },
+    {
+      "id": "section.about",
+      "name": "About",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how the about text is laid out: plain prose, the heading beside the text, or a large lead paragraph with columns.",
+      "path": "skills/sections/about",
+      "sections": [
+        "about"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.body"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "about.prose",
+      "variants": [
+        {
+          "id": "about.aside",
+          "name": "Heading aside",
+          "summary": "The heading in a narrow column on the left, the text in a wider column beside it.",
+          "whenToUse": "Two or more paragraphs in a calm, editorial style. Needs a wide page to show.",
+          "renderer": {
+            "component": "about",
+            "config": {
+              "variant": "about.aside"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.body"
+          ]
+        },
+        {
+          "id": "about.lead",
+          "name": "Lead and columns",
+          "summary": "The first paragraph large as a lead; the others flow in two columns.",
+          "whenToUse": "Three or more paragraphs where the first one says the most. The person's first paragraph is the lead.",
+          "renderer": {
+            "component": "about",
+            "config": {
+              "variant": "about.lead"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.body"
+          ]
+        },
+        {
+          "id": "about.prose",
+          "name": "Prose",
+          "summary": "One readable column of text under the heading.",
+          "whenToUse": "Default. Any length of text, and a single paragraph or several.",
+          "renderer": {
+            "component": "about",
+            "config": {
+              "variant": "about.prose"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.body"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.achievements",
+      "name": "Achievements",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how certifications, awards and achievements are laid out: cards, compact rows, or grouped by kind.",
+      "path": "skills/sections/achievements",
+      "sections": [
+        "achievements"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "achievements.cards",
+      "variants": [
+        {
+          "id": "achievements.cards",
+          "name": "Cards",
+          "summary": "Each credential in a card with its kind as a tag.",
+          "whenToUse": "Default. Two to eight credentials of any kind.",
+          "renderer": {
+            "component": "achievements",
+            "config": {
+              "variant": "achievements.cards"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "achievements.grouped",
+          "name": "Grouped by kind",
+          "summary": "Separate lists for certifications, awards and achievements.",
+          "whenToUse": "Credentials of two or more kinds, four or more in total.",
+          "renderer": {
+            "component": "achievements",
+            "config": {
+              "variant": "achievements.grouped"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "achievements.list",
+          "name": "Rows",
+          "summary": "Compact rows with the kind as a tag at the end of each.",
+          "whenToUse": "Many credentials, or ones with short details, for a dense list.",
+          "renderer": {
+            "component": "achievements",
+            "config": {
+              "variant": "achievements.list"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.case-study",
+      "name": "Case study",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a case study is laid out: text with a side column of image and facts, a top-to-bottom narrative, or three columns.",
+      "path": "skills/sections/case-study",
+      "sections": [
+        "caseStudy"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.heading"
+      ],
+      "optional": [
+        "data.role",
+        "data.context",
+        "data.approach",
+        "data.outcome",
+        "data.tools",
+        "data.image",
+        "data.facts"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "case-study.split",
+      "variants": [
+        {
+          "id": "case-study.columns",
+          "name": "Three columns",
+          "summary": "The title and image first, then context, approach and outcome side by side in cards.",
+          "whenToUse": "Three short written parts of similar length that read well side by side.",
+          "renderer": {
+            "component": "caseStudy",
+            "config": {
+              "variant": "case-study.columns"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.heading"
+          ]
+        },
+        {
+          "id": "case-study.narrative",
+          "name": "Narrative",
+          "summary": "The image across the top, a facts strip, then each part with its label beside it.",
+          "whenToUse": "A longer story of three written parts, told top to bottom. Works with or without an image.",
+          "renderer": {
+            "component": "caseStudy",
+            "config": {
+              "variant": "case-study.narrative"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.heading"
+          ]
+        },
+        {
+          "id": "case-study.split",
+          "name": "Split",
+          "summary": "The story in a wide column, with the image and a table of facts beside it.",
+          "whenToUse": "Default. A case study with an image and a few facts, and written parts of moderate length.",
+          "renderer": {
+            "component": "caseStudy",
+            "config": {
+              "variant": "case-study.split"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.heading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.chart",
+      "name": "Chart",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a chart and its key numbers are laid out: numbers above the chart, numbers beside it, or numbers in an open strip.",
+      "path": "skills/sections/chart",
+      "sections": [
+        "chart"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.points"
+      ],
+      "optional": [
+        "data.kpis",
+        "data.source"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "chart.stacked",
+      "variants": [
+        {
+          "id": "chart.side",
+          "name": "Chart and column",
+          "summary": "The chart on the left and the key numbers stacked in a column on the right.",
+          "whenToUse": "Two to four key numbers with notes, on a wide page.",
+          "renderer": {
+            "component": "chart",
+            "config": {
+              "variant": "chart.side"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.points"
+          ]
+        },
+        {
+          "id": "chart.stacked",
+          "name": "Stacked",
+          "summary": "The key numbers in cards above the chart.",
+          "whenToUse": "Default. Up to four key numbers and a chart.",
+          "renderer": {
+            "component": "chart",
+            "config": {
+              "variant": "chart.stacked"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.points"
+          ]
+        },
+        {
+          "id": "chart.strip",
+          "name": "Number strip",
+          "summary": "The key numbers large in an open row, then the chart.",
+          "whenToUse": "Three or more short key numbers that should read as headline results.",
+          "renderer": {
+            "component": "chart",
+            "config": {
+              "variant": "chart.strip"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.points"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.contact",
+      "name": "Contact",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how the closing contact section of a portfolio is laid out: a minimal call to action, a split with details, or a full-width banner.",
+      "path": "skills/sections/contact",
+      "sections": [
+        "contact"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [
+        "data.message",
+        "data.showEmail",
+        "profile.email",
+        "profile.links",
+        "profile.location"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "contact.minimal-cta",
+      "variants": [
+        {
+          "id": "contact.banner",
+          "name": "Banner",
+          "summary": "A full-width accent band with a large centred message and inverted buttons.",
+          "whenToUse": "A one or two sentence message and up to three actions, for a confident closing section.",
+          "renderer": {
+            "component": "contact",
+            "config": {
+              "variant": "contact.banner"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "buttonShape"
+          ],
+          "requires": []
+        },
+        {
+          "id": "contact.minimal-cta",
+          "name": "Minimal call to action",
+          "summary": "A short message with the email and profile links as buttons underneath.",
+          "whenToUse": "Default. A short message with one or two ways to reach the person.",
+          "renderer": {
+            "component": "contact",
+            "config": {
+              "variant": "contact.minimal-cta"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape"
+          ],
+          "requires": []
+        },
+        {
+          "id": "contact.split",
+          "name": "Split with details",
+          "summary": "The message on one side and a card listing email, location and links on the other.",
+          "whenToUse": "Three or more ways to reach the person (email, location, several links), or a longer message.",
+          "renderer": {
+            "component": "contact",
+            "config": {
+              "variant": "contact.split"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape"
+          ],
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "section.document",
+      "name": "Document",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a PDF is presented: an embedded viewer, a card with an open button, or a description beside the viewer.",
+      "path": "skills/sections/document",
+      "sections": [
+        "document"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [
+        "data.file",
+        "data.description"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "document.viewer",
+      "variants": [
+        {
+          "id": "document.card",
+          "name": "Card",
+          "summary": "A card with the file name, the description and buttons to open or download it.",
+          "whenToUse": "A long PDF that is better opened in its own tab, or a page with several documents.",
+          "renderer": {
+            "component": "document",
+            "config": {
+              "variant": "document.card"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape"
+          ],
+          "requires": []
+        },
+        {
+          "id": "document.split",
+          "name": "Split",
+          "summary": "The description in a narrow column beside the viewer.",
+          "whenToUse": "A PDF with a description of a paragraph or more, on a wide page.",
+          "renderer": {
+            "component": "document",
+            "config": {
+              "variant": "document.split"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": []
+        },
+        {
+          "id": "document.viewer",
+          "name": "Viewer",
+          "summary": "The description above an embedded PDF viewer.",
+          "whenToUse": "Default. A PDF the visitor should read on the page, such as a drawing or a paper.",
+          "renderer": {
+            "component": "document",
+            "config": {
+              "variant": "document.viewer"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "section.education",
+      "name": "Education",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how education is laid out: a simple list, one card per entry, or a vertical timeline.",
+      "path": "skills/sections/education",
+      "sections": [
+        "education"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "education.list",
+      "variants": [
+        {
+          "id": "education.cards",
+          "name": "Cards",
+          "summary": "One card per entry in a grid.",
+          "whenToUse": "Two to six entries, or entries with notes that deserve room.",
+          "renderer": {
+            "component": "education",
+            "config": {
+              "variant": "education.cards"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "education.list",
+          "name": "List",
+          "summary": "Each entry on a line: degree and institution on the left, dates on the right.",
+          "whenToUse": "Default. One to four entries, in a compact list.",
+          "renderer": {
+            "component": "education",
+            "config": {
+              "variant": "education.list"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "education.timeline",
+          "name": "Timeline",
+          "summary": "A vertical line with a dot for each entry, the degree and dates on the same line.",
+          "whenToUse": "Three or more entries with dates, told in the order the person gave.",
+          "renderer": {
+            "component": "education",
+            "config": {
+              "variant": "education.timeline"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.equipment",
+      "name": "Equipment",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how machines and equipment are laid out: picture cards, rows with specifications, or a table.",
+      "path": "skills/sections/equipment",
+      "sections": [
+        "equipment"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [
+        "data.intro"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "equipment.grid",
+      "variants": [
+        {
+          "id": "equipment.grid",
+          "name": "Grid",
+          "summary": "Picture cards with the name, specification and notes.",
+          "whenToUse": "Default. Machines with photos, two to twelve of them.",
+          "renderer": {
+            "component": "equipment",
+            "config": {
+              "variant": "equipment.grid"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "equipment.list",
+          "name": "Rows",
+          "summary": "One row per machine: a small picture, name and notes, the specification at the end.",
+          "whenToUse": "Machines with notes, with or without photos.",
+          "renderer": {
+            "component": "equipment",
+            "config": {
+              "variant": "equipment.list"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "equipment.table",
+          "name": "Table",
+          "summary": "A table with a column for the machine, its specification and its notes.",
+          "whenToUse": "Six or more machines that are compared by specification.",
+          "renderer": {
+            "component": "equipment",
+            "config": {
+              "variant": "equipment.table"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.experience",
+      "name": "Experience",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how work experience is laid out: a vertical timeline, dated rows, or one card per role.",
+      "path": "skills/sections/experience",
+      "sections": [
+        "experience"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "experience.timeline",
+      "variants": [
+        {
+          "id": "experience.cards",
+          "name": "Cards",
+          "summary": "One card per role in a grid.",
+          "whenToUse": "Two to six roles with short summaries, or roles without dates.",
+          "renderer": {
+            "component": "experience",
+            "config": {
+              "variant": "experience.cards"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "experience.rows",
+          "name": "Dated rows",
+          "summary": "The dates in a column on the left, the role, organisation and summary beside them.",
+          "whenToUse": "Three or more roles with dates, for a resume-like list that is easy to scan.",
+          "renderer": {
+            "component": "experience",
+            "config": {
+              "variant": "experience.rows"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "experience.timeline",
+          "name": "Timeline",
+          "summary": "A vertical line with a dot for each role, the role and dates on the same line.",
+          "whenToUse": "Default. Any number of roles in the order the person gave.",
+          "renderer": {
+            "component": "experience",
+            "config": {
+              "variant": "experience.timeline"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.gallery",
+      "name": "Gallery",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a gallery is laid out: an even grid, a masonry of natural proportions, or one large lead image over a grid.",
+      "path": "skills/sections/gallery",
+      "sections": [
+        "gallery"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [
+        "data.columns"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "gallery.grid",
+      "variants": [
+        {
+          "id": "gallery.grid",
+          "name": "Grid",
+          "summary": "Images cropped to the same shape in two or three columns.",
+          "whenToUse": "Default. Images of mixed shapes that should look tidy.",
+          "renderer": {
+            "component": "gallery",
+            "config": {
+              "variant": "gallery.grid"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "gallery.lead",
+          "name": "Lead image",
+          "summary": "The first image wide across the top, the rest in a grid under it.",
+          "whenToUse": "Three or more images where the first one sets the scene. The person's first image leads.",
+          "renderer": {
+            "component": "gallery",
+            "config": {
+              "variant": "gallery.lead"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "gallery.masonry",
+          "name": "Masonry",
+          "summary": "Images kept at their own proportions and packed into columns.",
+          "whenToUse": "Images with different proportions that must not be cropped, such as drawings and renders.",
+          "renderer": {
+            "component": "gallery",
+            "config": {
+              "variant": "gallery.masonry"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.hero",
+      "name": "Hero",
+      "category": "section",
+      "version": "1.1.0",
+      "description": "Chooses how the first section of a portfolio presents the person's name, headline, bio and links.",
+      "path": "skills/sections/hero",
+      "sections": [
+        "hero"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "profile.name"
+      ],
+      "optional": [
+        "profile.headline",
+        "profile.bio",
+        "profile.location",
+        "profile.email",
+        "profile.links",
+        "profile.avatar",
+        "data.ctaLabel",
+        "data.ctaUrl"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "hero.split",
+      "variants": [
+        {
+          "id": "hero.centered",
+          "name": "Centered",
+          "summary": "Everything centred; the photo is a small circle above the name.",
+          "whenToUse": "A short or missing bio, a strong one-line headline, or one main link.",
+          "renderer": {
+            "component": "hero",
+            "config": {
+              "variant": "hero.centered"
+            }
+          },
+          "legacyLayout": "center",
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape"
+          ],
+          "requires": [
+            "profile.name"
+          ]
+        },
+        {
+          "id": "hero.split",
+          "name": "Split",
+          "summary": "Name and headline on one side, bio and buttons on the other; a photo sits beside the text.",
+          "whenToUse": "Default. A longer bio or headline, or a profile with a photo.",
+          "renderer": {
+            "component": "hero",
+            "config": {
+              "variant": "hero.split"
+            }
+          },
+          "legacyLayout": "split",
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape"
+          ],
+          "requires": [
+            "profile.name"
+          ]
+        },
+        {
+          "id": "hero.statement",
+          "name": "Statement",
+          "summary": "The name set very large, with a rule under it, then the bio on the left and place and links on the right.",
+          "whenToUse": "A short name and a clear headline, with a bio and links to show. Suits a confident, type-led opening.",
+          "renderer": {
+            "component": "hero",
+            "config": {
+              "variant": "hero.statement"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape"
+          ],
+          "requires": [
+            "profile.name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.links",
+      "name": "Links",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a list of links is laid out: cards, rows with the address shown, or a row of buttons.",
+      "path": "skills/sections/links",
+      "sections": [
+        "links"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "links.grid",
+      "variants": [
+        {
+          "id": "links.buttons",
+          "name": "Buttons",
+          "summary": "Every link as a button in a wrapping row, with its description inside.",
+          "whenToUse": "Three to eight short links, such as profiles and projects.",
+          "renderer": {
+            "component": "links",
+            "config": {
+              "variant": "links.buttons"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonShape"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "links.grid",
+          "name": "Grid",
+          "summary": "Each link as a card with its description.",
+          "whenToUse": "Default. Up to twelve links with descriptions.",
+          "renderer": {
+            "component": "links",
+            "config": {
+              "variant": "links.grid"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "links.list",
+          "name": "Rows",
+          "summary": "One row per link with the description and the address in small type.",
+          "whenToUse": "Links whose destination a visitor wants to see, such as articles, talks and repositories.",
+          "renderer": {
+            "component": "links",
+            "config": {
+              "variant": "links.list"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.model3d",
+      "name": "3D model",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a 3D model section is laid out: viewer with a side column, viewer with details below, or viewer with a strip of specifications.",
+      "path": "skills/sections/model3d",
+      "sections": [
+        "model3d"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [],
+      "optional": [
+        "data.model",
+        "data.caption",
+        "data.specs"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "model3d.side",
+      "variants": [
+        {
+          "id": "model3d.side",
+          "name": "Side column",
+          "summary": "The viewer on the left, the caption and specifications in a column on the right.",
+          "whenToUse": "Default. A model with a caption and up to six specifications.",
+          "renderer": {
+            "component": "model3d",
+            "config": {
+              "variant": "model3d.side"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": []
+        },
+        {
+          "id": "model3d.stacked",
+          "name": "Stacked",
+          "summary": "The viewer across the full width, the caption and specifications side by side under it.",
+          "whenToUse": "A model that needs room to be seen, with a longer caption and a few specifications.",
+          "renderer": {
+            "component": "model3d",
+            "config": {
+              "variant": "model3d.stacked"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": []
+        },
+        {
+          "id": "model3d.strip",
+          "name": "Spec strip",
+          "summary": "The caption above, the viewer, then the specifications as a strip of tiles.",
+          "whenToUse": "Four or more short specifications, such as material, mass and tolerance.",
+          "renderer": {
+            "component": "model3d",
+            "config": {
+              "variant": "model3d.strip"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "section.projects",
+      "name": "Projects",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a portfolio's projects are laid out: a card grid, one featured project, or alternating image and text rows.",
+      "path": "skills/sections/projects",
+      "sections": [
+        "projects"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "projects.card-grid",
+      "variants": [
+        {
+          "id": "projects.alternating",
+          "name": "Alternating rows",
+          "summary": "One full-width row per project, with the image and the text swapping sides.",
+          "whenToUse": "Two to six projects that have images and a paragraph of description each.",
+          "renderer": {
+            "component": "projects",
+            "config": {
+              "variant": "projects.alternating"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "projects.card-grid",
+          "name": "Card grid",
+          "summary": "Every project is a card in a responsive grid: image on top, then title, summary and links.",
+          "whenToUse": "Default. Any number of projects, short summaries, or projects without images.",
+          "renderer": {
+            "component": "projects",
+            "config": {
+              "variant": "projects.card-grid"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "projects.featured",
+          "name": "Featured",
+          "summary": "The first project is shown large, with the others in smaller cards below it.",
+          "whenToUse": "Two to seven projects where the first listed is the main work. The person's order decides; nothing is ranked.",
+          "renderer": {
+            "component": "projects",
+            "config": {
+              "variant": "projects.featured"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "buttonStyle",
+            "buttonShape",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.publications",
+      "name": "Publications",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how publications are laid out: a numbered list, grouped by year, or one card per publication.",
+      "path": "skills/sections/publications",
+      "sections": [
+        "publications"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "publications.list",
+      "variants": [
+        {
+          "id": "publications.by-year",
+          "name": "By year",
+          "summary": "Publications under their year, with the year in a column on the left.",
+          "whenToUse": "Five or more publications across two or more years.",
+          "renderer": {
+            "component": "publications",
+            "config": {
+              "variant": "publications.by-year"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "publications.cards",
+          "name": "Cards",
+          "summary": "One card per publication in a grid.",
+          "whenToUse": "Two to six publications with short details.",
+          "renderer": {
+            "component": "publications",
+            "config": {
+              "variant": "publications.cards"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "publications.list",
+          "name": "List",
+          "summary": "Each publication with its authors, venue, summary and links, one after another.",
+          "whenToUse": "Default. Any number of publications.",
+          "renderer": {
+            "component": "publications",
+            "config": {
+              "variant": "publications.list"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.repos",
+      "name": "Repositories",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how GitHub repositories are laid out: a card grid, rows with details, or groups by language.",
+      "path": "skills/sections/repos",
+      "sections": [
+        "repos"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [
+        "data.username",
+        "data.importedAt"
+      ],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "repos.grid",
+      "variants": [
+        {
+          "id": "repos.by-language",
+          "name": "By language",
+          "summary": "Repositories listed under the language they are written in.",
+          "whenToUse": "Six or more repositories in two or more languages.",
+          "renderer": {
+            "component": "repos",
+            "config": {
+              "variant": "repos.by-language"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "repos.grid",
+          "name": "Grid",
+          "summary": "Each repository as a card with its description, language and stars.",
+          "whenToUse": "Default. Up to twelve repositories.",
+          "renderer": {
+            "component": "repos",
+            "config": {
+              "variant": "repos.grid"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "repos.list",
+          "name": "Rows",
+          "summary": "One row per repository: name and description, language and stars at the end.",
+          "whenToUse": "Repositories with descriptions that are worth reading in full.",
+          "renderer": {
+            "component": "repos",
+            "config": {
+              "variant": "repos.list"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.resources",
+      "name": "Resources",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how shared resources are laid out: a card grid, compact rows, or groups by audience.",
+      "path": "skills/sections/resources",
+      "sections": [
+        "resources"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "resources.grid",
+      "variants": [
+        {
+          "id": "resources.by-audience",
+          "name": "By audience",
+          "summary": "Resources listed under the audience they are for.",
+          "whenToUse": "Five or more resources for two or more audiences.",
+          "renderer": {
+            "component": "resources",
+            "config": {
+              "variant": "resources.by-audience"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "resources.grid",
+          "name": "Grid",
+          "summary": "Each resource as a card with its audience tag, description and links.",
+          "whenToUse": "Default. Up to twelve resources.",
+          "renderer": {
+            "component": "resources",
+            "config": {
+              "variant": "resources.grid"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "resources.list",
+          "name": "Rows",
+          "summary": "One row per resource with its links and audience at the end.",
+          "whenToUse": "Many resources with short descriptions, in a dense list.",
+          "renderer": {
+            "component": "resources",
+            "config": {
+              "variant": "resources.list"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.skills",
+      "name": "Skills",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how skill groups are laid out: groups in a grid, one row per group, or one card per group.",
+      "path": "skills/sections/skills",
+      "sections": [
+        "skills"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.groups"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "skills.groups",
+      "variants": [
+        {
+          "id": "skills.cards",
+          "name": "Cards",
+          "summary": "Each group in its own card.",
+          "whenToUse": "Two to six groups that each deserve a visual box, such as tools, languages and methods.",
+          "renderer": {
+            "component": "skills",
+            "config": {
+              "variant": "skills.cards"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background",
+            "cardSize"
+          ],
+          "requires": [
+            "data.groups"
+          ]
+        },
+        {
+          "id": "skills.groups",
+          "name": "Groups",
+          "summary": "Group names above their skill tags, in two columns on a wide page.",
+          "whenToUse": "Default. Any number of groups.",
+          "renderer": {
+            "component": "skills",
+            "config": {
+              "variant": "skills.groups"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.groups"
+          ]
+        },
+        {
+          "id": "skills.rows",
+          "name": "Rows",
+          "summary": "One row per group: the group name on the left, its skills beside it.",
+          "whenToUse": "Three or more named groups with several skills each, for a tidy, scannable list.",
+          "renderer": {
+            "component": "skills",
+            "config": {
+              "variant": "skills.rows"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.groups"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.testimonials",
+      "name": "Testimonials",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how quotes from other people are laid out: a card grid, a single stacked column, or one large lead quote over a grid.",
+      "path": "skills/sections/testimonials",
+      "sections": [
+        "testimonials"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.items"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "testimonials.grid",
+      "variants": [
+        {
+          "id": "testimonials.grid",
+          "name": "Grid",
+          "summary": "Quotes in cards, two columns on a wide page.",
+          "whenToUse": "Default. Two to six quotes of similar length.",
+          "renderer": {
+            "component": "testimonials",
+            "config": {
+              "variant": "testimonials.grid"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "testimonials.lead",
+          "name": "Lead quote",
+          "summary": "The first quote large, the others in cards under it.",
+          "whenToUse": "Three or more quotes where the first is the strongest. The person's first quote leads.",
+          "renderer": {
+            "component": "testimonials",
+            "config": {
+              "variant": "testimonials.lead"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        },
+        {
+          "id": "testimonials.stacked",
+          "name": "Stacked",
+          "summary": "One large quote per row with an accent edge.",
+          "whenToUse": "One to three quotes that are worth reading in full.",
+          "renderer": {
+            "component": "testimonials",
+            "config": {
+              "variant": "testimonials.stacked"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.items"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section.text",
+      "name": "Text",
+      "category": "section",
+      "version": "1.0.0",
+      "description": "Chooses how a free text section is laid out: plain prose, flowing columns, or a callout panel.",
+      "path": "skills/sections/text",
+      "sections": [
+        "text"
+      ],
+      "professions": [
+        "*"
+      ],
+      "directions": [
+        "*"
+      ],
+      "required": [
+        "data.body"
+      ],
+      "optional": [],
+      "dependencies": [
+        "quality.content-integrity"
+      ],
+      "fallbackVariant": "text.prose",
+      "variants": [
+        {
+          "id": "text.callout",
+          "name": "Callout",
+          "summary": "The text in a panel with an accent edge and slightly larger type.",
+          "whenToUse": "A short text of one to three paragraphs that should stand out, such as a philosophy or a note.",
+          "renderer": {
+            "component": "text",
+            "config": {
+              "variant": "text.callout"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.body"
+          ]
+        },
+        {
+          "id": "text.columns",
+          "name": "Columns",
+          "summary": "The text flows in two columns on a wide page.",
+          "whenToUse": "Long text of four or more paragraphs, such as notes or a statement.",
+          "renderer": {
+            "component": "text",
+            "config": {
+              "variant": "text.columns"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.body"
+          ]
+        },
+        {
+          "id": "text.prose",
+          "name": "Prose",
+          "summary": "One readable column of text.",
+          "whenToUse": "Default. Any length of text.",
+          "renderer": {
+            "component": "text",
+            "config": {
+              "variant": "text.prose"
+            }
+          },
+          "defaults": {},
+          "allowedOverrides": [
+            "density",
+            "background"
+          ],
+          "requires": [
+            "data.body"
+          ]
+        }
+      ]
+    }
+  ]
+}

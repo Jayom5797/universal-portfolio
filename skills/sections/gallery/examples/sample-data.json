@@ -1,0 +1,54 @@
+{
+  "section": "gallery",
+  "title": "Five fictional images, two without a caption",
+  "data": {
+    "columns": "3",
+    "items": [
+      {
+        "image": {
+          "key": "samples/arch-render-1.svg",
+          "name": "arch-render-1.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        },
+        "caption": "Courtyard elevation"
+      },
+      {
+        "image": {
+          "key": "samples/arch-render-2.svg",
+          "name": "arch-render-2.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        },
+        "caption": ""
+      },
+      {
+        "image": {
+          "key": "samples/cad-bracket.svg",
+          "name": "cad-bracket.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        },
+        "caption": "Bracket, exploded view"
+      },
+      {
+        "image": {
+          "key": "samples/cad-section.svg",
+          "name": "cad-section.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        },
+        "caption": "Section through the housing, with a long caption that keeps going to check wrapping"
+      },
+      {
+        "image": {
+          "key": "samples/cad-fixture.svg",
+          "name": "cad-fixture.svg",
+          "mime": "image/svg+xml",
+          "size": 1000
+        },
+        "caption": ""
+      }
+    ]
+  }
+}

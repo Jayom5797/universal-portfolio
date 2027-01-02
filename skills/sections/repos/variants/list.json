@@ -1,0 +1,20 @@
+{
+  "id": "repos.list",
+  "name": "Rows",
+  "summary": "One row per repository: name and description, language and stars at the end.",
+  "whenToUse": "Repositories with descriptions that are worth reading in full.",
+  "renderer": {
+    "component": "repos",
+    "config": {
+      "variant": "repos.list"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

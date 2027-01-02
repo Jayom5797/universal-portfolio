@@ -1,0 +1,30 @@
+{
+  "id": "section.gallery",
+  "name": "Gallery",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a gallery is laid out: an even grid, a masonry of natural proportions, or one large lead image over a grid.",
+  "appliesTo": {
+    "sections": [
+      "gallery"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": [
+      "data.columns"
+    ]
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "gallery.grid"
+}

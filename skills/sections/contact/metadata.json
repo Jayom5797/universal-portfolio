@@ -1,0 +1,18 @@
+{
+  "id": "section.contact",
+  "name": "Contact",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how the closing contact section of a portfolio is laid out: a minimal call to action, a split with details, or a full-width banner.",
+  "appliesTo": {
+    "sections": ["contact"],
+    "professions": ["*"],
+    "directions": ["*"]
+  },
+  "inputs": {
+    "required": [],
+    "optional": ["data.message", "data.showEmail", "profile.email", "profile.links", "profile.location"]
+  },
+  "dependencies": ["quality.content-integrity"],
+  "fallbackVariant": "contact.minimal-cta"
+}

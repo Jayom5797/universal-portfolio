@@ -1,0 +1,39 @@
+{
+  "id": "quality.content-overflow",
+  "name": "Content overflow",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks a portfolio's text for words and lists that could break a layout, with a documented edge-content run.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "long-words",
+      "kind": "code",
+      "ref": "checkContentOverflow",
+      "says": "Headings and short fields contain no unbroken word longer than 30 characters, and lists stay within their limits."
+    },
+    {
+      "id": "edge-content",
+      "kind": "manual",
+      "procedure": "Render a page whose text starts with a 44-character unbroken word and whose lists are full, at 375, 768 and 1440 pixels, and confirm nothing overflows.",
+      "verified": "Phase 2 browser run",
+      "says": "Very long words and full lists do not overflow any layout."
+    }
+  ]
+}

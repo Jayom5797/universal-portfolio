@@ -1,0 +1,28 @@
+{
+  "id": "section.publications",
+  "name": "Publications",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how publications are laid out: a numbered list, grouped by year, or one card per publication.",
+  "appliesTo": {
+    "sections": [
+      "publications"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "publications.list"
+}

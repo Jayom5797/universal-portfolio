@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.luxury",
+  "name": "Luxury",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Restrained and rich: wide margins, thin rules, spaced capitals and understated underlines.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "luxury"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

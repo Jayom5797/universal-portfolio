@@ -1,0 +1,26 @@
+{
+  "id": "motion.rise",
+  "name": "Rise",
+  "category": "motion",
+  "version": "1.0.0",
+  "description": "Sections rise a short way while fading in, once.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "quality.motion-safety"
+  ],
+  "fallbackVariant": null
+}

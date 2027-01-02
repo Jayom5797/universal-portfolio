@@ -1,0 +1,7 @@
+{
+  "section": "document",
+  "variantId": "document.card",
+  "overrides": {
+    "buttonShape": "pill"
+  }
+}

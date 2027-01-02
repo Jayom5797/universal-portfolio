@@ -1,0 +1,70 @@
+{
+  "themes": [
+    "technical",
+    "minimal"
+  ],
+  "accents": [
+    "teal",
+    "blue",
+    "slate"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "tokens": {
+    "--pf-card-min": "15rem",
+    "--pf-space": "3.5rem"
+  },
+  "headingFont": "mono",
+  "density": "compact",
+  "rhythm": "flat",
+  "align": "left",
+  "cardSize": "small",
+  "button": {
+    "style": "outline",
+    "shape": "square"
+  },
+  "image": "sharp",
+  "motion": "hover-lift",
+  "layouts": {
+    "repos": [
+      "repos.by-language"
+    ],
+    "equipment": [
+      "equipment.table"
+    ],
+    "chart": [
+      "chart.side"
+    ],
+    "model3d": [
+      "model3d.side"
+    ],
+    "skills": [
+      "skills.rows"
+    ],
+    "experience": [
+      "experience.rows"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "text.callout",
+      "testimonials.stacked"
+    ],
+    "accents": [
+      "rose"
+    ],
+    "modes": [],
+    "motion": [
+      "cinematic",
+      "stagger"
+    ]
+  },
+  "keywords": [
+    "technical",
+    "engineering",
+    "precise",
+    "specs"
+  ]
+}

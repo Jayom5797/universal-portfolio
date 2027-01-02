@@ -1,0 +1,70 @@
+{
+  "themes": [
+    "minimal",
+    "editorial"
+  ],
+  "accents": [
+    "slate",
+    "blue"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "tokens": {
+    "--pf-space": "5rem",
+    "--pf-section-rule": "0",
+    "--pf-card-shadow": "none",
+    "--pf-card-border": "1px solid var(--pf-border)"
+  },
+  "headingFont": "sans",
+  "density": "spacious",
+  "rhythm": "flat",
+  "align": "left",
+  "cardSize": "medium",
+  "button": {
+    "style": "soft",
+    "shape": "rounded"
+  },
+  "image": "natural",
+  "motion": "fade",
+  "layouts": {
+    "about": [
+      "about.prose"
+    ],
+    "skills": [
+      "skills.groups"
+    ],
+    "experience": [
+      "experience.timeline"
+    ],
+    "projects": [
+      "projects.card-grid"
+    ],
+    "contact": [
+      "contact.minimal-cta"
+    ],
+    "testimonials": [
+      "testimonials.stacked"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "text.callout",
+      "contact.banner"
+    ],
+    "accents": [],
+    "modes": [],
+    "motion": [
+      "cinematic",
+      "stagger"
+    ]
+  },
+  "keywords": [
+    "minimal",
+    "minimalist",
+    "clean",
+    "simple",
+    "quiet"
+  ]
+}

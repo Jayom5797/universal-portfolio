@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.editorial",
+  "name": "Editorial",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "A magazine feel: large serif headlines, ruled sections and story-led layouts.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "editorial"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

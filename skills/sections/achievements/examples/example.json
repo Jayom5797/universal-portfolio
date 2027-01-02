@@ -1,0 +1,7 @@
+{
+  "section": "achievements",
+  "variantId": "achievements.grouped",
+  "overrides": {
+    "density": "balanced"
+  }
+}

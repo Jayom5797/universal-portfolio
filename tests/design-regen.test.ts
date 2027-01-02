@@ -137,6 +137,24 @@ describe("regenerateSection with design", () => {
     expect(applied.applied).toBe(1);
     expect(find(applied.doc, "contact").design).toMatchObject({ background: "accent", cta: { label: "Get in touch", target: "email" } });
   });
+  it("keeps the layout the person chose, whatever the new design says", async () => {
+    const doc = withDesign(makeDoc(), "contact", D({ variant: "contact.split" }));
+    const s = scripted(answer({ background: "tint", spacing: "roomy" }));
+    const r = await regenerateSection(doc, find(doc, "contact"), s.generate, { text: false, design: true });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const after = r.patches[0].after as BlockDesign;
+    expect(after).toMatchObject({ background: "tint", spacing: "roomy", variant: "contact.split" });
+    expect(find(applyPatches(doc, r.patches).doc, "contact").design?.variant).toBe("contact.split");
+    // The banner draws its own background, so a background the model picks for it is not kept.
+    const banner = withDesign(makeDoc(), "contact", D({ variant: "contact.banner" }));
+    const rb = await regenerateSection(banner, find(banner, "contact"), scripted(answer({ background: "tint", spacing: "roomy" })).generate, { text: false, design: true });
+    expect(rb.ok && (rb.patches[0].after as BlockDesign)).toMatchObject({ background: "plain", spacing: "roomy", variant: "contact.banner" });
+    // A section that never had a layout gets none.
+    const plain = makeDoc();
+    const r2 = await regenerateSection(plain, find(plain, "contact"), scripted(answer({ background: "tint" })).generate, { text: false, design: true });
+    expect(r2.ok && (r2.patches[0].after as BlockDesign).variant).toBeUndefined();
+  });
   it("works for a section whose text it cannot write", async () => {
     const doc = makeDoc();
     const s = scripted(answer({ background: "contrast", spacing: "roomy", cardSize: "large" }));
@@ -153,7 +171,7 @@ describe("regenerateSection with design", () => {
     expect(after.background).toBe("tint");
     expect(after.cta).toBeNull();
   });
-  it("falls back to rules when the model fails twice or answers nonsense", async () => {
+  it("falls back to rules, after one call, when the model fails or answers nonsense", async () => {
     const doc = makeDoc();
     for (const s of [scripted(new Error("down")), scripted("I think a blue background would look nice.")]) {
       const r = await regenerateSection(doc, find(doc, "contact"), s.generate, { text: false, design: true });
@@ -161,7 +179,9 @@ describe("regenerateSection with design", () => {
       if (!r.ok) continue;
       expect(r.summary).toMatch(/standard design/);
       expect((r.patches[0].after as BlockDesign).background).toBe("accent");
-      expect(s.calls()).toBe(2);
+      // The rules are enough, so no second paid call is made.
+      expect(s.calls()).toBe(1);
+      expect(r.metrics).toMatchObject({ calls: 1, fallback: true });
     }
   });
   it("rethrows when the request was cancelled", async () => {

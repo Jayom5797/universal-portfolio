@@ -1,0 +1,20 @@
+{
+  "id": "equipment.list",
+  "name": "Rows",
+  "summary": "One row per machine: a small picture, name and notes, the specification at the end.",
+  "whenToUse": "Machines with notes, with or without photos.",
+  "renderer": {
+    "component": "equipment",
+    "config": {
+      "variant": "equipment.list"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

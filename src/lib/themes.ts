@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { mix } from "@/lib/color";
+import { directionTokens, motionIds } from "@/lib/skills/generated/tokens.generated";
 import type { designBackgrounds, ThemeId, ThemeSettings } from "@/lib/schema";
 
 /** A visual theme: tokens only. It never touches content, so switching themes cannot lose data. */
@@ -25,7 +26,7 @@ export const themes: ThemeDefinition[] = [
     description: "Neutral, generous whitespace, clear type.",
     fonts: { heading: FONT_SANS, body: FONT_SANS, chip: FONT_SANS },
     tokens: {
-      "--pf-width": "72rem", "--pf-space": "4.5rem", "--pf-radius": "0.75rem", "--pf-h1-size": "3.4rem", "--pf-h2-size": "1.5rem",
+      "--pf-width": "120rem", "--pf-space": "4.5rem", "--pf-radius": "0.75rem", "--pf-h1-size": "3.4rem", "--pf-h2-size": "1.5rem",
       "--pf-heading-weight": "650", "--pf-heading-tracking": "-0.02em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
       "--pf-card-min": "17rem", "--pf-section-rule": "0",
     },
@@ -40,7 +41,7 @@ export const themes: ThemeDefinition[] = [
     description: "Serif headlines, strong hierarchy, story-led.",
     fonts: { heading: FONT_SERIF, body: FONT_SANS, chip: FONT_SANS },
     tokens: {
-      "--pf-width": "64rem", "--pf-space": "5rem", "--pf-radius": "0.25rem", "--pf-h1-size": "4.4rem", "--pf-h2-size": "2.1rem",
+      "--pf-width": "120rem", "--pf-space": "5rem", "--pf-radius": "0.25rem", "--pf-h1-size": "4.4rem", "--pf-h2-size": "2.1rem",
       "--pf-heading-weight": "500", "--pf-heading-tracking": "-0.015em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
       "--pf-card-min": "20rem", "--pf-section-rule": "1px solid var(--pf-border)",
     },
@@ -55,7 +56,7 @@ export const themes: ThemeDefinition[] = [
     description: "Precise grid, mono labels, specs up front.",
     fonts: { heading: FONT_DISPLAY, body: FONT_SANS, chip: FONT_MONO },
     tokens: {
-      "--pf-width": "80rem", "--pf-space": "3.75rem", "--pf-radius": "0.25rem", "--pf-h1-size": "3.6rem", "--pf-h2-size": "0.95rem",
+      "--pf-width": "120rem", "--pf-space": "3.75rem", "--pf-radius": "0.25rem", "--pf-h1-size": "3.6rem", "--pf-h2-size": "0.95rem",
       "--pf-heading-weight": "600", "--pf-heading-tracking": "0.06em", "--pf-h2-transform": "uppercase", "--pf-h2-prefix": "'//'",
       "--pf-card-min": "16rem", "--pf-section-rule": "1px dashed var(--pf-border)",
     },
@@ -70,7 +71,7 @@ export const themes: ThemeDefinition[] = [
     description: "Big imagery, bold display type, visual-first.",
     fonts: { heading: FONT_DISPLAY, body: FONT_SANS, chip: FONT_SANS },
     tokens: {
-      "--pf-width": "84rem", "--pf-space": "5.5rem", "--pf-radius": "1.25rem", "--pf-h1-size": "5rem", "--pf-h2-size": "2.4rem",
+      "--pf-width": "120rem", "--pf-space": "5.5rem", "--pf-radius": "1.25rem", "--pf-h1-size": "5rem", "--pf-h2-size": "2.4rem",
       "--pf-heading-weight": "700", "--pf-heading-tracking": "-0.035em", "--pf-h2-transform": "none", "--pf-h2-prefix": "''",
       "--pf-card-min": "22rem", "--pf-section-rule": "0",
     },
@@ -154,19 +155,39 @@ export function bandPalette(settings: ThemeSettings, background: (typeof designB
   return { ...other, "--pf-soft-bg": mix(a2, other["--pf-bg"], 0.14), "--pf-accent": a2, "--pf-accent-2": dark ? partner.light : partner.dark, "--pf-accent-fg": dark ? "#ffffff" : "#0b0b0b" };
 }
 
+const FONT_BY_KEY: Record<string, string> = { sans: FONT_SANS, serif: FONT_SERIF, display: FONT_DISPLAY, mono: FONT_MONO };
+/** The direction a theme names, when it is a registered one. An unknown id is ignored, so the theme is drawn as it is. */
+function directionOf(settings: Pick<ThemeSettings, "direction">) {
+  return settings.direction && Object.hasOwn(directionTokens, settings.direction) ? directionTokens[settings.direction] : null;
+}
+/** The motion preset in force: the one the theme names, else the direction's own, and only if it is registered. */
+export function motionOf(settings: Pick<ThemeSettings, "direction" | "motion">): string | null {
+  const id = settings.motion && motionIds.includes(settings.motion) ? settings.motion : directionOf(settings)?.motion;
+  return id && motionIds.includes(id) ? id : null;
+}
+/** The attributes the page root carries for a direction and a motion preset; the stylesheet's motion and picture rules key on them. Empty for a theme with neither. */
+export function themeAttrs(settings: Pick<ThemeSettings, "direction" | "motion">): Record<string, string> {
+  const dir = directionOf(settings);
+  const motion = motionOf(settings);
+  return { ...(dir ? { "data-direction": settings.direction as string } : {}), ...(dir && dir.image.radius !== "inherit" ? { "data-img-radius": "" } : {}), ...(motion ? { "data-motion": motion } : {}) };
+}
 export function themeStyle(settings: ThemeSettings): CSSProperties {
   const t = themeMap[settings.id] ?? themes[0];
+  const dir = directionOf(settings);
   const mode = settings.mode === "dark" ? t.dark : t.light;
   const accent = accents[settings.accent] ?? accents.blue;
   const a = settings.mode === "dark" ? accent.dark : accent.light;
   return {
     ...t.tokens,
     ...mode,
+    // A direction's page tokens come after the theme's and the mode's. None of them is a colour, so contrast is unchanged.
+    ...(dir ? dir.tokens : {}),
+    ...(dir ? { "--pf-img-filter": dir.image.filter, "--pf-img-frame": dir.image.frame, ...(dir.image.radius !== "inherit" ? { "--pf-img-radius": dir.image.radius } : {}) } : {}),
     "--pf-accent": a,
     "--pf-accent-2": (accentPartners[settings.accent] ?? accentPartners.blue)[settings.mode === "dark" ? "dark" : "light"],
     "--pf-accent-fg": settings.mode === "dark" ? "#0b0b0b" : "#ffffff",
     "--pf-soft-bg": mix(a, mode["--pf-bg"], 0.14),
-    "--pf-font-heading": t.fonts.heading,
+    "--pf-font-heading": dir?.headingFont ? FONT_BY_KEY[dir.headingFont] ?? t.fonts.heading : t.fonts.heading,
     "--pf-font-body": t.fonts.body,
     "--pf-font-chip": t.fonts.chip,
     "--pf-font-mono": FONT_MONO,

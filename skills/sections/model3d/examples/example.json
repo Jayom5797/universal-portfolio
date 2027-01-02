@@ -1,0 +1,7 @@
+{
+  "section": "model3d",
+  "variantId": "model3d.strip",
+  "overrides": {
+    "density": "spacious"
+  }
+}

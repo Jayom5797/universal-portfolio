@@ -1,0 +1,44 @@
+{
+  "section": "publications",
+  "title": "Four fictional publications, two in the same year, one without a link",
+  "data": {
+    "items": [
+      {
+        "title": "Booking rules as data: notes from a campus lab system",
+        "authors": "A. Mehta, R. Sharma",
+        "venue": "Example Student Conference",
+        "year": "2025",
+        "doi": "10.1234/example.2025.01",
+        "url": "https://example.com/papers/1",
+        "summary": "How written rules became tests that the coordinators could read and change."
+      },
+      {
+        "title": "Why our first schedule failed",
+        "authors": "A. Mehta",
+        "venue": "Example Workshop",
+        "year": "2025",
+        "doi": "",
+        "url": "https://example.com/papers/2",
+        "summary": ""
+      },
+      {
+        "title": "A small guide to SQL indexes for first-year students",
+        "authors": "A. Mehta",
+        "venue": "Example University Press",
+        "year": "2024",
+        "doi": "",
+        "url": "",
+        "summary": "A short teaching note with worked examples."
+      },
+      {
+        "title": "Measuring lab usage without tracking people",
+        "authors": "R. Sharma, A. Mehta",
+        "venue": "",
+        "year": "2023",
+        "doi": "10.1234/example.2023.07",
+        "url": "",
+        "summary": ""
+      }
+    ]
+  }
+}

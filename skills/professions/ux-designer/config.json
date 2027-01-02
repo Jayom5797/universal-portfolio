@@ -1,0 +1,48 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "ux designer",
+    "ui designer",
+    "product designer",
+    "ux researcher",
+    "interaction designer"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "caseStudy",
+    "projects",
+    "gallery",
+    "skills",
+    "experience",
+    "testimonials",
+    "contact"
+  ],
+  "priorities": [
+    "caseStudy",
+    "projects",
+    "gallery"
+  ],
+  "layouts": {
+    "caseStudy": "case-study.narrative",
+    "projects": "projects.alternating",
+    "gallery": "gallery.masonry",
+    "testimonials": "testimonials.lead",
+    "skills": "skills.groups"
+  },
+  "directions": [
+    "editorial",
+    "swiss",
+    "creative"
+  ],
+  "cta": {
+    "label": "Start a conversation",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "caseStudy": "projects"
+  }
+}

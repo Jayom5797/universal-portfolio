@@ -1,0 +1,7 @@
+{
+  "section": "skills",
+  "variantId": "skills.rows",
+  "overrides": {
+    "density": "compact"
+  }
+}

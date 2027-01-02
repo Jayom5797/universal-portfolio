@@ -1,0 +1,20 @@
+{
+  "id": "case-study.narrative",
+  "name": "Narrative",
+  "summary": "The image across the top, a facts strip, then each part with its label beside it.",
+  "whenToUse": "A longer story of three written parts, told top to bottom. Works with or without an image.",
+  "renderer": {
+    "component": "caseStudy",
+    "config": {
+      "variant": "case-study.narrative"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.heading"
+  ]
+}

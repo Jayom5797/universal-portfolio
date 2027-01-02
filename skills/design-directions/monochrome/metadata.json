@@ -1,0 +1,28 @@
+{
+  "id": "design-direction.monochrome",
+  "name": "Monochrome",
+  "category": "design-direction",
+  "version": "1.0.0",
+  "description": "Black and white with one neutral accent: grayscale pictures, thin lines and no colour.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "monochrome"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [
+    "foundation.density",
+    "foundation.image-treatment",
+    "foundation.rhythm"
+  ],
+  "fallbackVariant": null
+}

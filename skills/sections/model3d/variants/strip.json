@@ -1,0 +1,18 @@
+{
+  "id": "model3d.strip",
+  "name": "Spec strip",
+  "summary": "The caption above, the viewer, then the specifications as a strip of tiles.",
+  "whenToUse": "Four or more short specifications, such as material, mass and tolerance.",
+  "renderer": {
+    "component": "model3d",
+    "config": {
+      "variant": "model3d.strip"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": []
+}

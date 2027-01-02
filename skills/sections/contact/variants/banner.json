@@ -1,0 +1,10 @@
+{
+  "id": "contact.banner",
+  "name": "Banner",
+  "summary": "A full-width accent band with a large centred message and inverted buttons.",
+  "whenToUse": "A one or two sentence message and up to three actions, for a confident closing section.",
+  "renderer": { "component": "contact", "config": { "variant": "contact.banner" } },
+  "defaults": {},
+  "allowedOverrides": ["density", "buttonShape"],
+  "requires": []
+}

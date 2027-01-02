@@ -1,0 +1,31 @@
+{
+  "id": "section.repos",
+  "name": "Repositories",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how GitHub repositories are laid out: a card grid, rows with details, or groups by language.",
+  "appliesTo": {
+    "sections": [
+      "repos"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.items"
+    ],
+    "optional": [
+      "data.username",
+      "data.importedAt"
+    ]
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "repos.grid"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "skills.groups",
+  "name": "Groups",
+  "summary": "Group names above their skill tags, in two columns on a wide page.",
+  "whenToUse": "Default. Any number of groups.",
+  "renderer": {
+    "component": "skills",
+    "config": {
+      "variant": "skills.groups"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.groups"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "presetIds": [
+    "developer"
+  ],
+  "keywords": [
+    "software developer",
+    "software engineer",
+    "web developer",
+    "programmer",
+    "full stack",
+    "backend developer",
+    "frontend developer"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "skills",
+    "projects",
+    "repos",
+    "experience",
+    "education",
+    "achievements",
+    "contact"
+  ],
+  "priorities": [
+    "projects",
+    "repos",
+    "skills"
+  ],
+  "layouts": {
+    "projects": "projects.featured",
+    "repos": "repos.by-language",
+    "skills": "skills.rows",
+    "experience": "experience.timeline",
+    "achievements": "achievements.list",
+    "contact": "contact.minimal-cta"
+  },
+  "directions": [
+    "technical",
+    "minimal",
+    "futuristic"
+  ],
+  "cta": {
+    "label": "Get in touch",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "projects": "repos",
+    "repos": "projects"
+  }
+}

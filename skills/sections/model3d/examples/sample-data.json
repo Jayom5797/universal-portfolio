@@ -1,0 +1,34 @@
+{
+  "section": "model3d",
+  "title": "A fictional model with a caption and four specs",
+  "data": {
+    "model": {
+      "key": "samples/gear-assembly.glb",
+      "name": "gear-assembly.glb",
+      "mime": "model/gltf-binary",
+      "size": 1000
+    },
+    "poster": null,
+    "caption": "A two-stage gear reducer.\n\nRotate the model to see the housing and the gear train.",
+    "color": "",
+    "autoRotate": false,
+    "specs": [
+      {
+        "label": "Reduction",
+        "value": "12:1"
+      },
+      {
+        "label": "Material",
+        "value": "6061-T6 aluminium"
+      },
+      {
+        "label": "Mass",
+        "value": "0.8 kg"
+      },
+      {
+        "label": "Tolerance class",
+        "value": "IT7 on bearing seats"
+      }
+    ]
+  }
+}

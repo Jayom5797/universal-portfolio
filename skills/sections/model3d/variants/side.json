@@ -1,0 +1,18 @@
+{
+  "id": "model3d.side",
+  "name": "Side column",
+  "summary": "The viewer on the left, the caption and specifications in a column on the right.",
+  "whenToUse": "Default. A model with a caption and up to six specifications.",
+  "renderer": {
+    "component": "model3d",
+    "config": {
+      "variant": "model3d.side"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": []
+}

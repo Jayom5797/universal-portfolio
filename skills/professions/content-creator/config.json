@@ -1,0 +1,48 @@
+{
+  "presetIds": [],
+  "keywords": [
+    "content creator",
+    "youtuber",
+    "blogger",
+    "podcaster",
+    "influencer",
+    "writer"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "links",
+    "gallery",
+    "projects",
+    "testimonials",
+    "resources",
+    "contact"
+  ],
+  "priorities": [
+    "links",
+    "gallery",
+    "projects"
+  ],
+  "layouts": {
+    "links": "links.buttons",
+    "gallery": "gallery.grid",
+    "projects": "projects.card-grid",
+    "testimonials": "testimonials.grid",
+    "resources": "resources.grid"
+  },
+  "directions": [
+    "playful",
+    "creative",
+    "bento"
+  ],
+  "cta": {
+    "label": "Follow along",
+    "targets": [
+      "link",
+      "email"
+    ]
+  },
+  "fallbacks": {
+    "gallery": "projects"
+  }
+}

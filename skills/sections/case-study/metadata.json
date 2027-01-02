@@ -1,0 +1,36 @@
+{
+  "id": "section.case-study",
+  "name": "Case study",
+  "category": "section",
+  "version": "1.0.0",
+  "description": "Chooses how a case study is laid out: text with a side column of image and facts, a top-to-bottom narrative, or three columns.",
+  "appliesTo": {
+    "sections": [
+      "caseStudy"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [
+      "data.heading"
+    ],
+    "optional": [
+      "data.role",
+      "data.context",
+      "data.approach",
+      "data.outcome",
+      "data.tools",
+      "data.image",
+      "data.facts"
+    ]
+  },
+  "dependencies": [
+    "quality.content-integrity"
+  ],
+  "fallbackVariant": "case-study.split"
+}

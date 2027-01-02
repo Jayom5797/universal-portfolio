@@ -1,0 +1,32 @@
+{
+  "id": "quality.performance-effects",
+  "name": "Performance effects",
+  "category": "quality",
+  "version": "1.0.0",
+  "description": "Checks that effects animate only cheap properties and use no permanent hints.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null,
+  "checks": [
+    {
+      "id": "cheap-effects",
+      "kind": "code",
+      "ref": "checkPerformanceCss",
+      "says": "Motion keyframes animate only opacity and transform, every transition uses a cheap property (colour, transform, shadow, filter), and nothing sets will-change."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "model3d.stacked",
+  "name": "Stacked",
+  "summary": "The viewer across the full width, the caption and specifications side by side under it.",
+  "whenToUse": "A model that needs room to be seen, with a longer caption and a few specifications.",
+  "renderer": {
+    "component": "model3d",
+    "config": {
+      "variant": "model3d.stacked"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": []
+}

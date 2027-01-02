@@ -1,0 +1,7 @@
+{
+  "section": "chart",
+  "variantId": "chart.strip",
+  "overrides": {
+    "density": "balanced"
+  }
+}

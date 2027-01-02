@@ -1,0 +1,52 @@
+{
+  "presetIds": [
+    "finance"
+  ],
+  "keywords": [
+    "data scientist",
+    "data analyst",
+    "machine learning",
+    "analytics",
+    "data engineer"
+  ],
+  "sections": [
+    "hero",
+    "about",
+    "skills",
+    "chart",
+    "caseStudy",
+    "projects",
+    "repos",
+    "publications",
+    "experience",
+    "contact"
+  ],
+  "priorities": [
+    "caseStudy",
+    "chart",
+    "projects"
+  ],
+  "layouts": {
+    "chart": "chart.side",
+    "caseStudy": "case-study.columns",
+    "projects": "projects.card-grid",
+    "skills": "skills.rows",
+    "repos": "repos.by-language"
+  },
+  "directions": [
+    "technical",
+    "futuristic",
+    "minimal"
+  ],
+  "cta": {
+    "label": "Get in touch",
+    "targets": [
+      "email",
+      "link"
+    ]
+  },
+  "fallbacks": {
+    "chart": "caseStudy",
+    "caseStudy": "projects"
+  }
+}

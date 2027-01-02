@@ -1,0 +1,7 @@
+{
+  "section": "resources",
+  "variantId": "resources.by-audience",
+  "overrides": {
+    "density": "balanced"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "resources.by-audience",
+  "name": "By audience",
+  "summary": "Resources listed under the audience they are for.",
+  "whenToUse": "Five or more resources for two or more audiences.",
+  "renderer": {
+    "component": "resources",
+    "config": {
+      "variant": "resources.by-audience"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

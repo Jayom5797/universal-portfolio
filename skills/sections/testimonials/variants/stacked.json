@@ -1,0 +1,20 @@
+{
+  "id": "testimonials.stacked",
+  "name": "Stacked",
+  "summary": "One large quote per row with an accent edge.",
+  "whenToUse": "One to three quotes that are worth reading in full.",
+  "renderer": {
+    "component": "testimonials",
+    "config": {
+      "variant": "testimonials.stacked"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

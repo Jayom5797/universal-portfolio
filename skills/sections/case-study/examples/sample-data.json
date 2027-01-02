@@ -1,0 +1,40 @@
+{
+  "section": "caseStudy",
+  "title": "A fictional case study with an image and four facts",
+  "data": {
+    "heading": "Campus lab booking platform",
+    "role": "Lead developer",
+    "context": "Four labs shared one paper sheet for slot booking. Double bookings were common and nobody could see usage by week.\n\nThe coordinators wanted something they could change themselves.",
+    "approach": "I interviewed the four coordinators, wrote their rules down as tests, and built the booking rules as plain data they could read.\n\nEach release was checked against the written rules before it went live.",
+    "outcome": "Double bookings stopped in the first month. Coordinators now edit the rules without my help.",
+    "tools": [
+      "Next.js",
+      "PostgreSQL",
+      "Playwright"
+    ],
+    "image": {
+      "key": "samples/project-lab.svg",
+      "name": "project-lab.svg",
+      "mime": "image/svg+xml",
+      "size": 1000
+    },
+    "facts": [
+      {
+        "label": "Labs",
+        "value": "4"
+      },
+      {
+        "label": "Users",
+        "value": "About 300 students"
+      },
+      {
+        "label": "Duration",
+        "value": "One semester"
+      },
+      {
+        "label": "Team",
+        "value": "Me and two coordinators"
+      }
+    ]
+  }
+}

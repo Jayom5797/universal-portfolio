@@ -1,0 +1,20 @@
+{
+  "id": "publications.list",
+  "name": "List",
+  "summary": "Each publication with its authors, venue, summary and links, one after another.",
+  "whenToUse": "Default. Any number of publications.",
+  "renderer": {
+    "component": "publications",
+    "config": {
+      "variant": "publications.list"
+    }
+  },
+  "defaults": {},
+  "allowedOverrides": [
+    "density",
+    "background"
+  ],
+  "requires": [
+    "data.items"
+  ]
+}

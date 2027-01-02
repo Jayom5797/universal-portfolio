@@ -1,0 +1,14 @@
+{
+  "section": "document",
+  "title": "A fictional PDF with a description",
+  "data": {
+    "file": {
+      "key": "samples/report-sample.pdf",
+      "name": "report-sample.pdf",
+      "mime": "application/pdf",
+      "size": 1000
+    },
+    "description": "The final report for the lab booking project: the rules, the test results and what I would change.",
+    "allowDownload": true
+  }
+}

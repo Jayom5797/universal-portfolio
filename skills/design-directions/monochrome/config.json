@@ -1,0 +1,68 @@
+{
+  "themes": [
+    "minimal",
+    "editorial",
+    "technical"
+  ],
+  "accents": [
+    "slate"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "tokens": {
+    "--pf-radius": "0.25rem",
+    "--pf-card-shadow": "none",
+    "--pf-section-rule": "1px solid var(--pf-border)"
+  },
+  "headingFont": "display",
+  "density": "balanced",
+  "rhythm": "alternate",
+  "align": "left",
+  "cardSize": "medium",
+  "button": {
+    "style": "outline",
+    "shape": "square"
+  },
+  "image": "grayscale",
+  "motion": "fade",
+  "layouts": {
+    "projects": [
+      "projects.alternating"
+    ],
+    "gallery": [
+      "gallery.masonry"
+    ],
+    "about": [
+      "about.aside"
+    ],
+    "skills": [
+      "skills.rows"
+    ],
+    "experience": [
+      "experience.rows"
+    ]
+  },
+  "avoid": {
+    "layouts": [],
+    "accents": [
+      "blue",
+      "teal",
+      "orange",
+      "rose",
+      "violet"
+    ],
+    "modes": [],
+    "motion": [
+      "hover-glow",
+      "cinematic"
+    ]
+  },
+  "keywords": [
+    "monochrome",
+    "black and white",
+    "greyscale",
+    "grayscale"
+  ]
+}

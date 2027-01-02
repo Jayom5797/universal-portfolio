@@ -1,0 +1,24 @@
+{
+  "id": "foundation.image-treatment",
+  "name": "Image treatment",
+  "category": "foundation",
+  "version": "1.0.0",
+  "description": "How pictures are drawn: natural, sharp, grayscale, framed, soft or cinematic.",
+  "appliesTo": {
+    "sections": [
+      "*"
+    ],
+    "professions": [
+      "*"
+    ],
+    "directions": [
+      "*"
+    ]
+  },
+  "inputs": {
+    "required": [],
+    "optional": []
+  },
+  "dependencies": [],
+  "fallbackVariant": null
+}

@@ -1,0 +1,75 @@
+{
+  "themes": [
+    "showcase",
+    "editorial"
+  ],
+  "accents": [
+    "violet",
+    "rose",
+    "orange"
+  ],
+  "modes": [
+    "dark"
+  ],
+  "tokens": {
+    "--pf-radius": "0.25rem",
+    "--pf-h1-size": "5.8rem",
+    "--pf-heading-tracking": "-0.045em",
+    "--pf-space": "6.5rem",
+    "--pf-card-shadow": "0 28px 60px -30px rgba(0,0,0,.75)",
+    "--pf-card-border": "0"
+  },
+  "headingFont": "display",
+  "density": "spacious",
+  "rhythm": "punctuated",
+  "align": "left",
+  "cardSize": "large",
+  "button": {
+    "style": "solid",
+    "shape": "rounded"
+  },
+  "image": "cinematic",
+  "motion": "cinematic",
+  "layouts": {
+    "hero": [
+      "hero.statement"
+    ],
+    "projects": [
+      "projects.featured"
+    ],
+    "gallery": [
+      "gallery.lead"
+    ],
+    "model3d": [
+      "model3d.stacked"
+    ],
+    "testimonials": [
+      "testimonials.stacked"
+    ],
+    "about": [
+      "about.lead"
+    ]
+  },
+  "avoid": {
+    "layouts": [
+      "equipment.table"
+    ],
+    "accents": [
+      "slate"
+    ],
+    "modes": [
+      "light"
+    ],
+    "motion": [
+      "still",
+      "underline"
+    ]
+  },
+  "keywords": [
+    "cinematic",
+    "cinema",
+    "film",
+    "dramatic",
+    "moody"
+  ]
+}
